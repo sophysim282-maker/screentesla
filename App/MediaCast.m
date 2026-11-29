@@ -49,7 +49,7 @@ static NSString *SLOtherSound(void){
     NSArray<NSNumber *> *_sourceHeights;
     NSUInteger _requestID,_command;
     BOOL _active,_paused,_readyToPlay;
-    double _position,_duration,_start,_fraction,_heartbeat,_rate,_seekPosition;
+    double _position,_duration,_start,_fraction,_heartbeat,_rate,_seekPosition,_endedAt;
     NSString *_commandKind;
     NSString *_error,*_eventState;
     // Build 149: read-ahead store. While the internet is good the phone downloads the next pieces of the
@@ -263,7 +263,11 @@ static NSData *SLWholeFile(NSString *location){@synchronized(MediaCast.class){re
     if(error.length && ![error isEqual:_error]){_error=[error substringToIndex:MIN(error.length,240)];newError=_error;}
     NSString *next=[report[@"ended"] boolValue]?@"stopped":(_readyToPlay?([report[@"paused"] boolValue]?@"paused":@"playing"):@"loading");
     if(![next isEqual:_eventState]){_eventState=next;event=next;session=_appleSession;}
-    if([next isEqual:@"stopped"])_active=NO;[_ready unlock];
+    // Build 172: a video that played to its end looks finished to YouTube (position at the end, not playing),
+    // so YouTube's Autoplay can send the next video.
+    BOOL endedNow=[next isEqual:@"stopped"]&&event!=nil;
+    if([next isEqual:@"stopped"]){_active=NO;_readyToPlay=NO;_rate=0;if(_duration>0)_position=_duration;if(endedNow)_endedAt=NSProcessInfo.processInfo.systemUptime;}[_ready unlock];
+    if(endedNow)[self log:@"VIDEO ENDED on the car. Waiting for YouTube to send the next video (YouTube Autoplay must be ON in YouTube's settings)."];
     if(newError)[self log:[@"MEDIA BROWSER ERROR: " stringByAppendingString:newError]];
     if(event){NSString *carEvent=event;dispatch_async(dispatch_get_main_queue(),^{[NSNotificationCenter.defaultCenter postNotificationName:@"SLCarVideoEvent" object:carEvent];});[self sendEvent:@{@"category":@"video",@"state":event} session:session];[self log:[NSString stringWithFormat:@"MEDIA BROWSER %@: video-only playback state reported.",event.uppercaseString]];}
 }
@@ -304,6 +308,8 @@ static NSData *SLWholeFile(NSString *location){@synchronized(MediaCast.class){re
         if(!location){NSString *text=[[NSString alloc]initWithData:body encoding:NSUTF8StringEncoding];for(NSString *line in [text componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet])if([line hasPrefix:@"Content-Location:"])location=[[line substringFromIndex:17] stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];}
         NSURL *target=[NSURL URLWithString:location?:@""];
         if(!session.length || session.length>128 || [session rangeOfCharacterFromSet:NSCharacterSet.newlineCharacterSet].location!=NSNotFound || (!webURL(target)&&!virtualURL(target))){[self log:[NSString stringWithFormat:@"MEDIA PLAY REJECTED: session %@, content URL scheme %@, plist keys %@.",session.length?@"present":@"missing",target.scheme?:@"missing",[[plist.allKeys sortedArrayUsingSelector:@selector(compare:)] componentsJoinedByString:@", "]?:@"none"]];[self reply:response status:400 type:nil data:nil];return YES;}
+        [_ready lock];double sinceEnd=_endedAt>0?NSProcessInfo.processInfo.systemUptime-_endedAt:-1;_endedAt=0;[_ready unlock];
+        if(sinceEnd>=0&&sinceEnd<120)[self log:[NSString stringWithFormat:@"AUTOPLAY: YouTube sent the next video %.0f s after the last one ended.",sinceEnd]];
         [_ready lock];_active=YES;_readyToPlay=NO;_paused=NO;_position=0;_duration=0;_heartbeat=0;_rate=1;_command=0;_commandKind=@"rate";_seekPosition=0;_start=MAX(0,[plist[@"Start-Position-Seconds"] doubleValue]);_fraction=MAX(0,MIN(1,[plist[@"Start-Position"] doubleValue]));_error=nil;_eventState=@"loading";_appleSession=session;_sourceHeights=@[];_primary=target.absoluteString;_uuid=[plist[@"uuid"] isKindOfClass:NSString.class]?plist[@"uuid"]:NSUUID.UUID.UUIDString;_epoch=NSUUID.UUID.UUIDString;[_resources removeAllObjects];[_identifiers removeAllObjects];[_playlistLinks removeAllObjects];[_playlistTimes removeAllObjects];[_inflight removeAllObjects];[_retiredLinks removeAllObjects];[_selectedPlaylists removeAllObjects];[_cache removeAllObjects];[_pending removeAllObjects];[_prefetch removeAllObjects];[_warm removeAllObjects];[_warming removeAllObjects];[_warmTargets removeAllObjects];_warmBytes=0;_warmLogged=NO;[_ready broadcast];[_ready unlock];
         [self reply:response status:200 type:nil data:nil];
         [self log:@"MEDIA PLAY REQUEST: native video-only handoff received. Open the hotspot viewer; its video player will show only the playing media."];
@@ -339,7 +345,8 @@ static NSData *SLWholeFile(NSString *location){@synchronized(MediaCast.class){re
         [self reply:response status:501 type:nil data:nil];[self log:@"MEDIA: sender requested an unsupported playlist action. Copy test log if playback stops here."];return YES;
     }
     if([path isEqual:@"/playback-info"]){
-        [_ready lock];double duration=_duration,position=_position;BOOL ready=_readyToPlay;double rate=_paused?0:_rate;[_ready unlock];
+        [_ready lock];double duration=_duration,position=_position;BOOL ready=_readyToPlay,active=_active;double rate=_paused?0:_rate;[_ready unlock];
+        if(!active){[self reply:response status:200 type:@"text/x-apple-plist+xml" data:plistData(@{})];return YES;}
         NSDictionary *info=@{@"duration":@(duration),@"position":@(position),@"rate":@(rate),@"readyToPlay":@(ready),@"playbackBufferEmpty":@(!ready),@"playbackBufferFull":@(ready),@"playbackLikelyToKeepUp":@(ready),@"loadedTimeRanges":@[@{@"start":@(position),@"duration":@(MAX(0,duration-position))}],@"seekableTimeRanges":@[@{@"start":@0,@"duration":@(duration)}]};[self reply:response status:200 type:@"text/x-apple-plist+xml" data:plistData(info)];return YES;
     }
     if([path isEqual:@"/scrub"]){

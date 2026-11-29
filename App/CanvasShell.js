@@ -782,7 +782,16 @@ let miniDrag=null,miniDragged=false;
  document.addEventListener('pointercancel',()=>{if(miniDrag){miniDrag=null;mini.style.transform='';mini.style.transition='';}});}catch{}})();
 $('mapMini').addEventListener('click',()=>{if(miniDragged)return;if(document.body.classList.contains('map-big'))return;document.body.classList.toggle('map-big');mapReplace();renderMapUi(mapBgState,mapShown());setTimeout(()=>{if(jsPose)carMapFrame(jsPose);},560);});
 $('mapMini').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(document.body.classList.contains('map-big'))return;e.preventDefault();document.body.classList.toggle('map-big');renderMapUi(mapBgState,mapShown());}});
-$('mediaCanvas').addEventListener('click',e=>{if(document.body.classList.contains('map-big')){document.body.classList.remove('map-big');e.stopPropagation();renderMapUi(mapBgState,mapShown());}},true);
+// Build 172: on the big map, drag the small video to any of the 4 corners too; it stays there next time.
+let vidDrag=null,vidDragged=false;
+(()=>{try{const v=$('mediaCanvas'),body=document.body;if(!v||!document.addEventListener)return;const put=c=>{for(const k of ['tl','tr','bl','br'])body.classList.toggle('vid-'+k,k===c);};
+ try{const c=localStorage.getItem('screenlink-video-corner');if(['tl','tr','bl','br'].includes(c))put(c);}catch{}
+ v.addEventListener('pointerdown',e=>{if(!body.classList.contains('map-big'))return;vidDrag={x:e.clientX,y:e.clientY,moved:false};});
+ document.addEventListener('pointermove',e=>{const d=vidDrag;if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.moved&&Math.hypot(dx,dy)<14)return;d.moved=true;v.style.transition='none';v.style.transform='translate('+dx+'px,'+dy+'px)';});
+ document.addEventListener('pointerup',()=>{const d=vidDrag;vidDrag=null;if(!d||!d.moved)return;vidDragged=true;const r=v.getBoundingClientRect(),c=(r.top+r.height/2<innerHeight/2?'t':'b')+(r.left+r.width/2<innerWidth/2?'l':'r');
+  v.style.transform='';v.style.transition='';put(c);try{localStorage.setItem('screenlink-video-corner',c);}catch{}setTimeout(()=>{vidDragged=false;},300);});
+ document.addEventListener('pointercancel',()=>{if(vidDrag){vidDrag=null;v.style.transform='';v.style.transition='';}});}catch{}})();
+$('mediaCanvas').addEventListener('click',e=>{if(vidDragged){e.stopPropagation();return;}if(document.body.classList.contains('map-big')){document.body.classList.remove('map-big');e.stopPropagation();renderMapUi(mapBgState,mapShown());}},true);
 // Build 115: "My waiting screen". The phone lists files the user chose (/waiting/list). They are shown
 // while no video plays and while one is loading, and change to the video with the chosen transition.
 // A waiting video is stopped on its picture the moment a YouTube video starts loading, so the car never
