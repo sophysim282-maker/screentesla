@@ -182,6 +182,7 @@ static void SLActivityFinish(void) {
         [owner append:@"BACKGROUND RUNTIME ENDED: receiver, viewer link and media session retained. iOS may suspend this app without PiP. Returning to ScreenLink resumes the existing receiver; Start is not required to rebuild it."];
         if(!owner.preview.active&&!owner.youtubePiP.active && UIApplication.sharedApplication.applicationState==UIApplicationStateBackground)[owner beginGrace];
     };
+    [self append:@"Version 0.23 / build 177: Home uses the Tesla app colours: flat dark grey, a cooler circle around the car and a soft dark teal light under it. Includes build 176."];
     [self append:@"Version 0.23 / build 176: Home on the big screen is one dark background like the Tesla app (no separate left panel); the Now on the car card is a soft highlight. Includes the build 175 widget."];
     [self append:@"Version 0.23 / build 175: widget in the plain dark Tesla style with a bigger car; the big widget is simple: a big car and two rows of buttons (back 10, play, forward 10, sound; Connect, Disconnect, small window, Open)."];
     [self append:@"Version 0.23 / build 174: new Car Player widget in the Tesla app style: dark card, ScreenLink name and progress bar, your car picture, and a row of four buttons (back 10, play/pause, forward 10, sound). Includes build 173."];

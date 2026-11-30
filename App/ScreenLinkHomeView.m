@@ -115,7 +115,7 @@ static CGFloat SLMix(CGFloat a,CGFloat b,CGFloat t){return a+(b-a)*MAX(0,MIN(1,t
 @implementation SLCarStudioView
 - (instancetype)initWithFrame:(CGRect)frame {
  if((self=[super initWithFrame:frame])){
-  self.backgroundColor=[UIColor colorWithRed:.067 green:.075 blue:.086 alpha:1];self.userInteractionEnabled=NO;self.clipsToBounds=YES;
+  self.backgroundColor=[UIColor colorWithRed:.086 green:.090 blue:.094 alpha:1];self.userInteractionEnabled=NO;self.clipsToBounds=YES;
   self.room=[CAGradientLayer layer];self.room.type=kCAGradientLayerRadial;[self.layer addSublayer:self.room];
   self.floorGlow=[CAGradientLayer layer];self.floorGlow.type=kCAGradientLayerRadial;[self.layer addSublayer:self.floorGlow];
   self.reflection=[UIImageView new];self.reflection.contentMode=UIViewContentModeScaleAspectFit;self.reflection.alpha=.24;[self addSubview:self.reflection];
@@ -131,8 +131,11 @@ static UIColor *SLShade(UIColor *c,CGFloat bri,CGFloat satScale){CGFloat h,s,b;i
  if(!tint)tint=[UIColor colorWithHue:.56 saturation:.45 brightness:.34 alpha:1];
  BOOL alpha=car.CGImage&&CGImageGetAlphaInfo(car.CGImage)!=kCGImageAlphaNone&&CGImageGetAlphaInfo(car.CGImage)!=kCGImageAlphaNoneSkipLast&&CGImageGetAlphaInfo(car.CGImage)!=kCGImageAlphaNoneSkipFirst;
  self.carView.image=car;self.reflection.image=car;self.carView.layer.mask=alpha?nil:self.softEdge;self.reflection.hidden=!alpha;
- self.room.colors=@[(id)SLShade(tint,.30,1).CGColor,(id)SLShade(tint,.15,.9).CGColor,(id)[UIColor colorWithRed:.067 green:.075 blue:.086 alpha:1].CGColor];self.room.locations=@[@0,@.5,@1];
- self.floorGlow.colors=@[(id)[SLShade(tint,.42,1) colorWithAlphaComponent:.55].CGColor,(id)UIColor.clearColor.CGColor];
+ // Build 177: the Tesla app's colours. Flat dark grey everywhere, a slightly cooler circle around the car
+ // and a very soft dark teal light on the floor under it (measured from the user's Tesla app screenshot).
+ UIColor *base=[UIColor colorWithRed:.086 green:.090 blue:.094 alpha:1];
+ self.room.colors=@[(id)[UIColor colorWithRed:.075 green:.094 blue:.106 alpha:1].CGColor,(id)[UIColor colorWithRed:.078 green:.092 blue:.100 alpha:1].CGColor,(id)base.CGColor];self.room.locations=@[@0,@.55,@1];
+ self.floorGlow.colors=@[(id)[UIColor colorWithRed:.078 green:.15 blue:.18 alpha:1].CGColor,(id)[UIColor colorWithRed:.078 green:.13 blue:.155 alpha:.6].CGColor,(id)[UIColor colorWithRed:.078 green:.12 blue:.14 alpha:0].CGColor];self.floorGlow.locations=@[@0,@.45,@1];
  [self setNeedsLayout];
 }
 - (void)layoutSubviews {
