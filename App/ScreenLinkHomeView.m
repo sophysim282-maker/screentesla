@@ -761,7 +761,7 @@ static UIColor *SLPremiumCard(void){return [UIColor colorWithRed:.13 green:.137 
  self.stageSpacer=[UIView new];self.spacerHeight=[self.stageSpacer.heightAnchor constraintEqualToConstant:0];self.spacerHeight.active=YES;[side addArrangedSubview:self.stageSpacer];
  self.narrowActions=[self pActionRow];[side addArrangedSubview:self.narrowActions];[side setCustomSpacing:18 afterView:self.narrowActions];
  // Now on the car.
- UIView *card=[UIView new];card.layer.cornerRadius=14;card.layer.cornerCurve=kCACornerCurveContinuous;card.clipsToBounds=YES;UIVisualEffectView *cardGlass=[self glassBox:14];cardGlass.userInteractionEnabled=NO;[self fill:cardGlass in:card inset:UIEdgeInsetsZero];
+ UIView *card=[UIView new];card.layer.cornerRadius=16;card.layer.cornerCurve=kCACornerCurveContinuous;card.clipsToBounds=YES;card.backgroundColor=[UIColor colorWithWhite:1 alpha:.05];
  UILabel *nowTitle=[self pLabel:@"Now on the car" size:15 weight:UIFontWeightMedium grey:NO];self.pNowTime=[self pLabel:@"–" size:13 weight:UIFontWeightRegular grey:YES];self.pNowTime.textAlignment=NSTextAlignmentRight;
  UIStackView *nowTop=[[UIStackView alloc]initWithArrangedSubviews:@[nowTitle,self.pNowTime]];
  self.pProgress=[[UIProgressView alloc]initWithProgressViewStyle:UIProgressViewStyleDefault];self.pProgress.progressTintColor=UIColor.whiteColor;self.pProgress.trackTintColor=[UIColor colorWithWhite:1 alpha:.15];
@@ -820,7 +820,8 @@ static UIColor *SLPremiumCard(void){return [UIColor colorWithRed:.13 green:.137 
  self.overlayNarrowHeight.constant=96;
  CGFloat stageH=MIN(self.bounds.size.width*.62,300);self.spacerHeight.constant=wide?0:stageH;self.stageSpacer.hidden=wide;self.narrowActions.hidden=wide;
  self.stageInfo.hidden=!wide;self.stageActions.hidden=!wide;self.stageButtons.hidden=!wide;self.stageOverlay.userInteractionEnabled=wide;
- self.premiumStageSide.alpha=wide?1:0;
+ // Build 176: one dark background for the whole screen, like the Tesla app (no separate left panel).
+ self.premiumStageSide.alpha=0;
  BOOL home=!self.premiumPage.hidden;self.stageOverlay.hidden=!home||!wide;self.premiumStageSide.hidden=!home;
  self.tabBarView.hidden=wide&&home;
  CGFloat sideW=wide?CGRectGetMaxX(self.premiumPage.frame):0;
