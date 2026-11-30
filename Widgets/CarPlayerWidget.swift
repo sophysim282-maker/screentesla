@@ -244,8 +244,8 @@ struct CarPlayerWidgetView: View {
     }
     private func squareFace(_ symbol: String, _ title: String) -> some View {
         VStack(spacing: 3) {
-            Image(systemName: symbol).font(.system(size: 18, weight: .semibold))
-            Text(title).font(.system(size: 10, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
+            Image(systemName: symbol).font(.system(size: 22, weight: .semibold))
+            Text(title).font(.system(size: 11, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
         }
     }
     private func sq(_ action: CarPlayerAction, _ symbol: String, _ title: String, on: Bool = false) -> some View {
@@ -273,20 +273,15 @@ struct CarPlayerWidgetView: View {
                                          : [linkKey(startURL, "power", "Start ScreenLink", tint: accent), linkKey(openURL, "iphone", "Open ScreenLink")]).frame(height: 38)
                 }
             case .systemLarge:
-                // Build 175: big widget. Name and car on top, then 4 x 4 square buttons:
-                // player, sound, quality, and Connect / Disconnect / Open / car light.
-                VStack(spacing: 10) {
-                    HStack(alignment: .top, spacing: 0) {
-                        nameBlock.frame(maxWidth: 175, alignment: .leading)
-                        Spacer(minLength: 0)
-                        carView.frame(width: 170, height: 84).offset(x: 8)
-                    }
-                    Grid(horizontalSpacing: 7, verticalSpacing: 7) {
+                // Build 175: simple big widget: name, a big car, then two rows of big square buttons.
+                VStack(spacing: 8) {
+                    HStack(alignment: .top) { nameBlock; Spacer(minLength: 0); timeNote.padding(.top, 8) }
+                    carView.frame(maxWidth: .infinity, maxHeight: .infinity)
+                    Grid(horizontalSpacing: 8, verticalSpacing: 8) {
                         GridRow { sq(.back, "gobackward.10", "−10 s"); sq(.playPause, playSymbol, (state?.paused ?? true) ? "Play" : "Pause"); sq(.forward, "goforward.10", "+10 s"); sq(.toggleMute, muted ? "speaker.slash.fill" : "speaker.wave.2.fill", muted ? "Muted" : "Sound", on: muted) }
-                        GridRow { sq(.volumeDown, "speaker.minus.fill", "Vol −"); sq(.volumeUp, "speaker.plus.fill", "Vol +"); sq(.normalSound, "waveform", "Normal", on: running && (state?.eq ?? "normal") != "music"); sq(.music, "music.note", "Music", on: state?.eq == "music") }
-                        GridRow { sq(.auto, "a.circle", "Auto", on: running && (state?.quality ?? "auto") == "auto"); sq(.hd720, "tv", "720p", on: state?.quality == "720"); sq(.hd1080, "sparkles.tv", "1080p", on: state?.quality == "1080"); sqLink(URL(string: "screenlink://resume")!, "pip.enter", "Window") }
-                        GridRow { sqLink(startURL, "power", running ? "Reconnect" : "Connect", tint: accent); sqLink(stopURL, "xmark.circle.fill", "Disconnect", tint: Color(red: 1, green: 0.42, blue: 0.4)); sqLink(openURL, "iphone", "Open"); carLight }
+                        GridRow { sqLink(startURL, "power", running ? "Reconnect" : "Connect", tint: accent); sqLink(stopURL, "xmark.circle.fill", "Disconnect", tint: Color(red: 1, green: 0.42, blue: 0.4)); sqLink(URL(string: "screenlink://resume")!, "pip.enter", "Window"); sqLink(openURL, "iphone", "Open") }
                     }
+                    .frame(height: 150)
                 }
             default:
                 // Build 175: bigger car, it reaches past the edge of the name side like the Tesla widget.
