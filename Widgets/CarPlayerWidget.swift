@@ -138,20 +138,6 @@ enum CarPicture {
     }()
 }
 
-/// Build 175: "water glass" background: deep blue-grey glass, a light shine in the top corner,
-/// a soft diagonal glare and a thin bright edge.
-private struct GlassCard: View {
-    var body: some View {
-        ZStack {
-            LinearGradient(colors: [Color(red: 0.20, green: 0.25, blue: 0.33), Color(red: 0.08, green: 0.10, blue: 0.14)], startPoint: .topLeading, endPoint: .bottomTrailing)
-            RadialGradient(colors: [Color.white.opacity(0.22), .clear], center: .topLeading, startRadius: 0, endRadius: 260)
-            RadialGradient(colors: [Color(red: 0.45, green: 0.65, blue: 0.95).opacity(0.18), .clear], center: .bottomTrailing, startRadius: 0, endRadius: 280)
-            LinearGradient(stops: [.init(color: .clear, location: 0.35), .init(color: Color.white.opacity(0.07), location: 0.5), .init(color: .clear, location: 0.62)], startPoint: .topLeading, endPoint: .bottomTrailing)
-            ContainerRelativeShape().strokeBorder(LinearGradient(colors: [Color.white.opacity(0.45), Color.white.opacity(0.05), Color.white.opacity(0.18)], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1.2)
-        }
-    }
-}
-
 /// One square in the Tesla-style button row.
 private struct TeslaKey<C: View>: View {
     let content: C
@@ -169,8 +155,7 @@ private struct KeyRow: View {
                 if i < keys.count - 1 { Rectangle().fill(Color.white.opacity(0.10)).frame(width: 1) }
             }
         }
-        .background(LinearGradient(colors: [Color.white.opacity(0.14), Color.white.opacity(0.03)], startPoint: .top, endPoint: .bottom), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(LinearGradient(colors: [Color.white.opacity(0.35), Color.white.opacity(0.06)], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Color.white.opacity(0.10), lineWidth: 1))
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 }
@@ -241,20 +226,8 @@ struct CarPlayerWidgetView: View {
             else { Image(systemName: "car.side.fill").resizable().aspectRatio(contentMode: .fit).foregroundStyle(grey).padding(12) }
         }
     }
-    /// Build 175: the car floats above a glass floor: a soft shadow below it and a faint reflection.
     private var carView: some View {
-        GeometryReader { geo in
-            let h = geo.size.height
-            ZStack {
-                Ellipse().fill(Color.black.opacity(0.55)).frame(width: geo.size.width * 0.78, height: h * 0.13)
-                    .blur(radius: 7).offset(y: h * 0.40)
-                carPicture.scaleEffect(x: 1, y: -1).opacity(0.22).frame(height: h * 0.80).offset(y: h * 0.62)
-                    .mask(LinearGradient(colors: [.white, .clear], startPoint: .top, endPoint: .center))
-                carPicture.frame(height: h * 0.80).offset(y: -h * 0.06)
-                    .shadow(color: .black.opacity(0.45), radius: 10, x: 0, y: 10)
-            }
-            .frame(width: geo.size.width, height: h)
-        }
+        carPicture.shadow(color: .black.opacity(0.55), radius: 8, x: 0, y: 6)
     }
 
     private var timeNote: some View {
@@ -265,8 +238,8 @@ struct CarPlayerWidgetView: View {
     private func square<C: View>(_ content: C, on: Bool = false, tint: Color? = nil) -> some View {
         content.frame(maxWidth: .infinity, maxHeight: .infinity)
             .foregroundStyle(on ? Color.black : (tint ?? grey))
-            .background(on ? AnyShapeStyle(accent) : AnyShapeStyle(LinearGradient(colors: [Color.white.opacity(0.16), Color.white.opacity(0.04)], startPoint: .top, endPoint: .bottom)), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(LinearGradient(colors: [Color.white.opacity(0.35), Color.white.opacity(0.06)], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1))
+            .background(on ? accent : Color.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Color.white.opacity(0.10), lineWidth: 1))
             .contentShape(Rectangle())
     }
     private func squareFace(_ symbol: String, _ title: String) -> some View {
@@ -331,7 +304,7 @@ struct CarPlayerWidgetView: View {
                 }
             }
         }
-        .containerBackground(for: .widget) { GlassCard() }
+        .containerBackground(for: .widget) { card }
         .widgetURL(openURL)
     }
 }

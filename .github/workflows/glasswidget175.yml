@@ -1,5 +1,5 @@
-name: Build175 glass widget
-# Build 175: glass widget, floating car, 4x4 buttons.
+name: Build175 Tesla widget
+# Build 175: dark Tesla style widget, bigger car, 4x4 buttons. Run 2.
 on:
   push:
     branches: ['release/build175-glass-widget']
