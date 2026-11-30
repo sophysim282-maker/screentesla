@@ -1,5 +1,5 @@
 name: Xcode probe
-# Run 6: read the camera-accessory (outside screen) and hinge docs, list iPhone Duo simulators.
+# Run 7: every scene accessory kind in the iOS 27.1 SDK (SwiftUI + UIKit).
 on:
   push:
     branches: ['release/xcode-probe']
@@ -14,10 +14,9 @@ jobs:
       - run: |
           sudo xcode-select -s /Applications/Xcode_27.1.app/Contents/Developer
           SDK="$(xcrun --sdk iphoneos --show-sdk-path)"; F="$SDK/System/Library/Frameworks"
-          echo "=== CameraCaptureAccessory"; grep -rn -B12 -A6 "CameraCaptureAccessory" "$F/UIKit.framework/Headers" | head -120
-          echo "=== other frameworks"; grep -rlE "CameraCaptureAccessory|captureAccessory|UIHinge|outerDisplay" "$F"/*/Headers 2>/dev/null | head
-          grep -rn -B6 -A10 -iE "captureAccessory" "$F/AVFoundation.framework/Headers" "$F/AVKit.framework/Headers" 2>/dev/null | head -80
-          echo "=== swift"; find "$F/UIKit.framework" -name "*.swiftinterface" | head -1 | xargs grep -n -B3 -A3 -iE "cameraCaptureAccessory|UIHinge" | head -60
-          echo "=== UIHinge"; sed -n 1,80p "$F/UIKit.framework/Headers/UIHinge.h"; ls "$F/UIKit.framework/Headers" | grep -i hinge
-          echo "=== simulators"; xcrun simctl list devicetypes | grep -iE "duo|fold|17|18|19|Air" 
-          xcrun simctl list runtimes
+          for m in SwiftUI UIKit AVKit AVFoundation; do
+            echo "===== $m"
+            find "$F/$m.framework" -name "arm64e-apple-ios.swiftinterface" -o -name "arm64-apple-ios.swiftinterface" | head -1 | xargs grep -n -iE "accessory" 2>/dev/null | grep -iE "scene|capture|display|outer|external|availability" | grep -v "inputAccessory\|accessoryView\|accessoryType\|toolbar\|keyboard" | head -80
+          done
+          echo "===== UIKit headers"; grep -rn -iE "SceneAccessory|CaptureAccessory|AccessoryRegistration" "$F/UIKit.framework/Headers" | head -60
+          for h in $(grep -rl -iE "SceneAccessory" "$F/UIKit.framework/Headers"); do echo "----- $h"; sed -n 1,200p "$h"; done | head -400
