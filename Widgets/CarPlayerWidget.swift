@@ -138,6 +138,20 @@ enum CarPicture {
     }()
 }
 
+/// Build 175: "water glass" background: deep blue-grey glass, a light shine in the top corner,
+/// a soft diagonal glare and a thin bright edge.
+private struct GlassCard: View {
+    var body: some View {
+        ZStack {
+            LinearGradient(colors: [Color(red: 0.20, green: 0.25, blue: 0.33), Color(red: 0.08, green: 0.10, blue: 0.14)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            RadialGradient(colors: [Color.white.opacity(0.22), .clear], center: .topLeading, startRadius: 0, endRadius: 260)
+            RadialGradient(colors: [Color(red: 0.45, green: 0.65, blue: 0.95).opacity(0.18), .clear], center: .bottomTrailing, startRadius: 0, endRadius: 280)
+            LinearGradient(stops: [.init(color: .clear, location: 0.35), .init(color: Color.white.opacity(0.07), location: 0.5), .init(color: .clear, location: 0.62)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            ContainerRelativeShape().strokeBorder(LinearGradient(colors: [Color.white.opacity(0.45), Color.white.opacity(0.05), Color.white.opacity(0.18)], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1.2)
+        }
+    }
+}
+
 /// One square in the Tesla-style button row.
 private struct TeslaKey<C: View>: View {
     let content: C
@@ -155,7 +169,8 @@ private struct KeyRow: View {
                 if i < keys.count - 1 { Rectangle().fill(Color.white.opacity(0.10)).frame(width: 1) }
             }
         }
-        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Color.white.opacity(0.10), lineWidth: 1))
+        .background(LinearGradient(colors: [Color.white.opacity(0.14), Color.white.opacity(0.03)], startPoint: .top, endPoint: .bottom), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(LinearGradient(colors: [Color.white.opacity(0.35), Color.white.opacity(0.06)], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1))
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 }
@@ -220,17 +235,58 @@ struct CarPlayerWidgetView: View {
         }
     }
 
-    private var carView: some View {
+    private var carPicture: some View {
         Group {
             if let car = CarPicture.image { Image(uiImage: car).resizable().aspectRatio(contentMode: .fit) }
             else { Image(systemName: "car.side.fill").resizable().aspectRatio(contentMode: .fit).foregroundStyle(grey).padding(12) }
         }
-        .shadow(color: .black.opacity(0.55), radius: 8, x: 0, y: 6)
+    }
+    /// Build 175: the car floats above a glass floor: a soft shadow below it and a faint reflection.
+    private var carView: some View {
+        GeometryReader { geo in
+            let h = geo.size.height
+            ZStack {
+                Ellipse().fill(Color.black.opacity(0.55)).frame(width: geo.size.width * 0.78, height: h * 0.13)
+                    .blur(radius: 7).offset(y: h * 0.40)
+                carPicture.scaleEffect(x: 1, y: -1).opacity(0.22).frame(height: h * 0.80).offset(y: h * 0.62)
+                    .mask(LinearGradient(colors: [.white, .clear], startPoint: .top, endPoint: .center))
+                carPicture.frame(height: h * 0.80).offset(y: -h * 0.06)
+                    .shadow(color: .black.opacity(0.45), radius: 10, x: 0, y: 10)
+            }
+            .frame(width: geo.size.width, height: h)
+        }
     }
 
     private var timeNote: some View {
         Text(running && state?.active == true ? "\(clock(state?.position ?? 0)) of \(clock(state?.duration ?? 0))" : "ScreenLink car")
             .font(.system(size: 12, weight: .semibold).monospacedDigit()).foregroundStyle(grey)
+    }
+
+    private func square<C: View>(_ content: C, on: Bool = false, tint: Color? = nil) -> some View {
+        content.frame(maxWidth: .infinity, maxHeight: .infinity)
+            .foregroundStyle(on ? Color.black : (tint ?? grey))
+            .background(on ? AnyShapeStyle(accent) : AnyShapeStyle(LinearGradient(colors: [Color.white.opacity(0.16), Color.white.opacity(0.04)], startPoint: .top, endPoint: .bottom)), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(LinearGradient(colors: [Color.white.opacity(0.35), Color.white.opacity(0.06)], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1))
+            .contentShape(Rectangle())
+    }
+    private func squareFace(_ symbol: String, _ title: String) -> some View {
+        VStack(spacing: 3) {
+            Image(systemName: symbol).font(.system(size: 18, weight: .semibold))
+            Text(title).font(.system(size: 10, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
+        }
+    }
+    private func sq(_ action: CarPlayerAction, _ symbol: String, _ title: String, on: Bool = false) -> some View {
+        Button(intent: CarPlayerIntent(action)) { square(squareFace(symbol, title), on: on) }.buttonStyle(.plain).accessibilityLabel(Text(title))
+    }
+    private func sqLink(_ url: URL, _ symbol: String, _ title: String, tint: Color? = nil) -> some View {
+        Link(destination: url) { square(squareFace(symbol, title), tint: tint) }.accessibilityLabel(Text(title))
+    }
+    private var carLight: some View {
+        let color: Color = !running ? Color(white: 0.4) : (state?.car == true ? accent : .orange)
+        return square(VStack(spacing: 4) {
+            Circle().fill(color).frame(width: 14, height: 14).shadow(color: color.opacity(0.8), radius: 5)
+            Text(!running ? "Off" : (state?.car == true ? "Car OK" : "No car")).font(.system(size: 10, weight: .semibold)).lineLimit(1)
+        })
     }
 
     var body: some View {
@@ -244,29 +300,38 @@ struct CarPlayerWidgetView: View {
                                          : [linkKey(startURL, "power", "Start ScreenLink", tint: accent), linkKey(openURL, "iphone", "Open ScreenLink")]).frame(height: 38)
                 }
             case .systemLarge:
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack(alignment: .top) { nameBlock; Spacer(minLength: 0) }
-                    carView.frame(maxWidth: .infinity).frame(height: 150)
-                    HStack { Spacer(); timeNote }
-                    KeyRow(keys: keys).frame(height: 56)
-                    if running {
-                        KeyRow(keys: [intentKey(.volumeDown, "speaker.minus.fill", "Volume down"), intentKey(.auto, "a.circle", "Auto quality"),
-                                      intentKey(.hd1080, "sparkles.tv", "1080p"), intentKey(.volumeUp, "speaker.plus.fill", "Volume up")]).frame(height: 56)
+                // Build 175: big widget. Name and car on top, then 4 x 4 square buttons:
+                // player, sound, quality, and Connect / Disconnect / Open / car light.
+                VStack(spacing: 10) {
+                    HStack(alignment: .top, spacing: 0) {
+                        nameBlock.frame(maxWidth: 175, alignment: .leading)
+                        Spacer(minLength: 0)
+                        carView.frame(width: 170, height: 84).offset(x: 8)
+                    }
+                    Grid(horizontalSpacing: 7, verticalSpacing: 7) {
+                        GridRow { sq(.back, "gobackward.10", "−10 s"); sq(.playPause, playSymbol, (state?.paused ?? true) ? "Play" : "Pause"); sq(.forward, "goforward.10", "+10 s"); sq(.toggleMute, muted ? "speaker.slash.fill" : "speaker.wave.2.fill", muted ? "Muted" : "Sound", on: muted) }
+                        GridRow { sq(.volumeDown, "speaker.minus.fill", "Vol −"); sq(.volumeUp, "speaker.plus.fill", "Vol +"); sq(.normalSound, "waveform", "Normal", on: running && (state?.eq ?? "normal") != "music"); sq(.music, "music.note", "Music", on: state?.eq == "music") }
+                        GridRow { sq(.auto, "a.circle", "Auto", on: running && (state?.quality ?? "auto") == "auto"); sq(.hd720, "tv", "720p", on: state?.quality == "720"); sq(.hd1080, "sparkles.tv", "1080p", on: state?.quality == "1080"); sqLink(URL(string: "screenlink://resume")!, "pip.enter", "Window") }
+                        GridRow { sqLink(startURL, "power", running ? "Reconnect" : "Connect", tint: accent); sqLink(stopURL, "xmark.circle.fill", "Disconnect", tint: Color(red: 1, green: 0.42, blue: 0.4)); sqLink(openURL, "iphone", "Open"); carLight }
                     }
                 }
             default:
-                VStack(spacing: 8) {
-                    HStack(alignment: .top, spacing: 6) {
-                        nameBlock.layoutPriority(1)
-                        Spacer(minLength: 0)
-                        carView.frame(maxWidth: 170, maxHeight: 78)
+                // Build 175: bigger car, it reaches past the edge of the name side like the Tesla widget.
+                VStack(spacing: 6) {
+                    ZStack(alignment: .topLeading) {
+                        HStack(spacing: 0) {
+                            Spacer(minLength: 0)
+                            carView.frame(width: 215, height: 104).offset(x: 10, y: -4)
+                        }
+                        nameBlock.frame(maxWidth: 170, alignment: .leading)
+                        VStack { Spacer(minLength: 0); HStack { Spacer(); timeNote } }
                     }
-                    HStack { Spacer(); timeNote }.padding(.top, -6)
+                    .frame(maxHeight: .infinity)
                     KeyRow(keys: keys).frame(height: 46)
                 }
             }
         }
-        .containerBackground(for: .widget) { card }
+        .containerBackground(for: .widget) { GlassCard() }
         .widgetURL(openURL)
     }
 }
