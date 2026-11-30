@@ -1,4 +1,6 @@
+import ImageIO
 import SwiftUI
+import UIKit
 import WidgetKit
 
 // Build 84: live Car Player widget. Shows On/Off, car connection, playing state,
@@ -111,139 +113,160 @@ private struct OffView: View {
     }
 }
 
+// Build 174: Tesla-app style widget. Dark card, big name and status on the left, the user's car on the
+// right (the Car-*.png pictures added to the user's own app file, the "53" car first), and a row of four
+// square buttons along the bottom.
+private let card = Color(red: 0.11, green: 0.11, blue: 0.12)
+private let grey = Color(white: 0.62)
+
+enum CarPicture {
+    /// The car picture from the ScreenLink app (the widget lives inside it), made small for the widget.
+    static let image: UIImage? = {
+        let app = Bundle.main.bundleURL.deletingLastPathComponent().deletingLastPathComponent()
+        var files = ((try? FileManager.default.contentsOfDirectory(at: app, includingPropertiesForKeys: nil)) ?? [])
+            .filter { $0.lastPathComponent.hasPrefix("Car-") && $0.pathExtension.lowercased() == "png" }
+            .sorted { a, b in
+                let a53 = a.lastPathComponent.contains("53"), b53 = b.lastPathComponent.contains("53")
+                return a53 != b53 ? a53 : a.lastPathComponent < b.lastPathComponent
+            }
+        if files.isEmpty { files = [app.appendingPathComponent("CarPoster.jpg")] }
+        guard let url = files.first, let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        let options: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: 720,
+                                        kCGImageSourceCreateThumbnailWithTransform: true]
+        guard let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
+        return UIImage(cgImage: cg)
+    }()
+}
+
+/// One square in the Tesla-style button row.
+private struct TeslaKey<C: View>: View {
+    let content: C
+    var body: some View {
+        content.font(.system(size: 22, weight: .semibold)).foregroundStyle(grey)
+            .frame(maxWidth: .infinity, maxHeight: .infinity).contentShape(Rectangle())
+    }
+}
+private struct KeyRow: View {
+    let keys: [AnyView]
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(keys.indices, id: \.self) { i in
+                keys[i]
+                if i < keys.count - 1 { Rectangle().fill(Color.white.opacity(0.10)).frame(width: 1) }
+            }
+        }
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Color.white.opacity(0.10), lineWidth: 1))
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+}
+
 struct CarPlayerWidgetView: View {
     let entry: CarPlayerEntry
     @Environment(\.widgetFamily) private var family
 
     private var state: CarPlayerState? { entry.state }
+    private var running: Bool { state?.running == true }
     private var playSymbol: String { (state?.paused ?? true) ? "play.fill" : "pause.fill" }
     private var muted: Bool { (state?.volume ?? 1) <= 0.001 }
-
-    private var header: some View {
-        HStack(spacing: 6) {
-            Image(systemName: "airplayvideo").foregroundStyle(accent)
-            Text(family == .systemSmall ? "Car" : "ScreenLink Car").font(.subheadline.weight(.bold)).lineLimit(1)
-            Spacer(minLength: 4)
-            StatusPill(state: state)
-        }
+    private var fraction: Double {
+        guard let d = state?.duration, d > 0 else { return 0 }
+        return min(1, max(0, (state?.position ?? 0) / d))
+    }
+    private var statusText: String {
+        guard let state, state.running else { return "Off" }
+        if !state.active { return "Waiting for YouTube" }
+        if !state.car { return "Waiting for car" }
+        return state.paused ? "Paused" : "Playing"
+    }
+    private var detailText: String {
+        guard running, state?.active == true else { return running ? "Choose a video in YouTube" : "Tap Start to connect" }
+        let q = (state?.quality ?? "auto") == "auto" ? "Auto" : "\(state?.quality ?? "")p"
+        return "\(q) · \(muted ? "Muted" : "Volume \(Int(((state?.volume ?? 1) * 100).rounded()))%")"
     }
 
-    private var info: some View {
+    private func intentKey(_ action: CarPlayerAction, _ symbol: String, _ title: String) -> AnyView {
+        AnyView(Button(intent: CarPlayerIntent(action)) { TeslaKey(content: Image(systemName: symbol)) }
+            .buttonStyle(.plain).accessibilityLabel(Text(title)))
+    }
+    private func linkKey(_ url: URL, _ symbol: String, _ title: String, tint: Color? = nil) -> AnyView {
+        AnyView(Link(destination: url) { TeslaKey(content: Image(systemName: symbol).foregroundStyle(tint ?? grey)) }
+            .accessibilityLabel(Text(title)))
+    }
+    private var keys: [AnyView] {
+        if !running { return [linkKey(startURL, "power", "Start ScreenLink", tint: accent), linkKey(URL(string: "screenlink://resume")!, "pip.enter", "Resume small window"),
+                              linkKey(openURL, "iphone", "Open ScreenLink"), linkKey(stopURL, "xmark", "Stop")] }
+        return [intentKey(.back, "gobackward.10", "Back 10 seconds"), intentKey(.playPause, playSymbol, "Play or pause"),
+                intentKey(.forward, "goforward.10", "Forward 10 seconds"), intentKey(.toggleMute, muted ? "speaker.slash.fill" : "speaker.wave.2.fill", "Mute or unmute")]
+    }
+
+    /// Like Tesla's battery bar: a small rounded bar that fills with the video's progress.
+    private var bar: some View {
         HStack(spacing: 8) {
-            Text("\(clock(state?.position ?? 0)) / \(clock(state?.duration ?? 0))").font(.caption.monospacedDigit())
-            Spacer(minLength: 0)
-            Text((state?.quality ?? "auto") == "auto" ? "Auto" : "\(state?.quality ?? "")p").font(.caption2.weight(.bold))
-                .padding(.horizontal, 6).padding(.vertical, 2).background(.white.opacity(0.14), in: Capsule())
-            Label(muted ? "Muted" : "\(Int(((state?.volume ?? 1) * 100).rounded()))%",
-                  systemImage: muted ? "speaker.slash.fill" : "speaker.wave.2.fill").font(.caption2)
-        }
-        .foregroundStyle(.white.opacity(0.85))
-    }
-
-    private var progress: some View {
-        let fraction = (state?.duration ?? 0) > 0 ? min(1, max(0, (state?.position ?? 0) / (state?.duration ?? 1))) : 0
-        return GeometryReader { geo in
             ZStack(alignment: .leading) {
-                Capsule().fill(.white.opacity(0.15))
-                Capsule().fill(accent).frame(width: geo.size.width * fraction)
-            }
-        }
-        .frame(height: 5)
-    }
-
-    private var transport: some View {
-        HStack(spacing: 6) {
-            ControlButton(action: .back, symbol: "gobackward.10", title: "Back 10 seconds")
-            ControlButton(action: .playPause, symbol: playSymbol, title: "Play or pause", selected: true)
-            ControlButton(action: .forward, symbol: "goforward.10", title: "Forward 10 seconds")
+                RoundedRectangle(cornerRadius: 4).fill(Color.white.opacity(0.10))
+                RoundedRectangle(cornerRadius: 4).fill(running && state?.active == true ? Color(white: 0.55) : Color(white: 0.35))
+                    .frame(width: max(8, 64 * fraction))
+            }.frame(width: 64, height: 16)
+            Text(running && state?.active == true ? clock(state?.position ?? 0) : statusText)
+                .font(.system(size: 20, weight: .medium).monospacedDigit()).foregroundStyle(grey).lineLimit(1).minimumScaleFactor(0.6)
         }
     }
 
-    private var volume: some View {
-        HStack(spacing: 6) {
-            ControlButton(action: .volumeDown, symbol: "speaker.minus.fill", title: "Volume down")
-            ControlButton(action: .toggleMute, symbol: muted ? "speaker.slash.fill" : "speaker.fill", title: "Mute or unmute", selected: muted)
-            ControlButton(action: .volumeUp, symbol: "speaker.plus.fill", title: "Volume up")
+    private var nameBlock: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("ScreenLink").font(.system(size: family == .systemSmall ? 20 : 26, weight: .bold)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.7)
+            bar
+            Text(family == .systemSmall ? statusText : "\(statusText) · \(detailText)").font(.system(size: 13, weight: .medium)).foregroundStyle(grey).lineLimit(1).minimumScaleFactor(0.7)
         }
     }
 
-    private var quality: some View {
-        HStack(spacing: 6) {
-            ControlButton(action: .auto, symbol: nil, title: "Auto", selected: (state?.quality ?? "auto") == "auto")
-            ControlButton(action: .hd720, symbol: nil, title: "720p", selected: state?.quality == "720")
-            ControlButton(action: .hd1080, symbol: nil, title: "1080p", selected: state?.quality == "1080")
+    private var carView: some View {
+        Group {
+            if let car = CarPicture.image { Image(uiImage: car).resizable().aspectRatio(contentMode: .fit) }
+            else { Image(systemName: "car.side.fill").resizable().aspectRatio(contentMode: .fit).foregroundStyle(grey).padding(12) }
         }
+        .shadow(color: .black.opacity(0.55), radius: 8, x: 0, y: 6)
     }
 
-    private var sound: some View {
-        HStack(spacing: 6) {
-            ControlButton(action: .normalSound, symbol: nil, title: "Normal", selected: (state?.eq ?? "normal") != "music")
-            ControlButton(action: .music, symbol: nil, title: "Music", selected: state?.eq == "music")
-        }
-    }
-
-    private var sessionRow: some View {
-        HStack(spacing: 6) {
-            Link(destination: openURL) {
-                Label("Open", systemImage: "iphone").font(.caption.weight(.semibold))
-                    .frame(maxWidth: .infinity, minHeight: 28).background(.white.opacity(0.14), in: Capsule())
-            }
-            Link(destination: stopURL) {
-                Label("Stop", systemImage: "power").font(.caption.weight(.semibold))
-                    .frame(maxWidth: .infinity, minHeight: 28).foregroundStyle(.white)
-                    .background(Color.red.opacity(0.55), in: Capsule())
-            }
-        }
+    private var timeNote: some View {
+        Text(running && state?.active == true ? "\(clock(state?.position ?? 0)) of \(clock(state?.duration ?? 0))" : "ScreenLink car")
+            .font(.system(size: 12, weight: .semibold).monospacedDigit()).foregroundStyle(grey)
     }
 
     var body: some View {
         Group {
-            if state?.running != true {
-                VStack(alignment: .leading, spacing: 6) { header; OffView() }
-            } else {
-                switch family {
-                case .systemSmall:
-                    VStack(spacing: 8) {
-                        header
-                        Text("\(clock(state?.position ?? 0)) / \(clock(state?.duration ?? 0))").font(.caption2.monospacedDigit())
-                            .foregroundStyle(.white.opacity(0.8)).frame(maxWidth: .infinity, alignment: .leading)
-                        ControlButton(action: .playPause, symbol: playSymbol, title: "Play or pause", selected: true, big: true)
-                        HStack(spacing: 6) {
-                            ControlButton(action: .volumeDown, symbol: "speaker.minus.fill", title: "Volume down")
-                            ControlButton(action: .volumeUp, symbol: "speaker.plus.fill", title: "Volume up")
-                        }
+            switch family {
+            case .systemSmall:
+                VStack(alignment: .leading, spacing: 4) {
+                    nameBlock
+                    carView.frame(maxWidth: .infinity, maxHeight: .infinity)
+                    KeyRow(keys: running ? [intentKey(.playPause, playSymbol, "Play or pause"), intentKey(.toggleMute, muted ? "speaker.slash.fill" : "speaker.wave.2.fill", "Mute or unmute")]
+                                         : [linkKey(startURL, "power", "Start ScreenLink", tint: accent), linkKey(openURL, "iphone", "Open ScreenLink")]).frame(height: 38)
+                }
+            case .systemLarge:
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(alignment: .top) { nameBlock; Spacer(minLength: 0) }
+                    carView.frame(maxWidth: .infinity).frame(height: 150)
+                    HStack { Spacer(); timeNote }
+                    KeyRow(keys: keys).frame(height: 56)
+                    if running {
+                        KeyRow(keys: [intentKey(.volumeDown, "speaker.minus.fill", "Volume down"), intentKey(.auto, "a.circle", "Auto quality"),
+                                      intentKey(.hd1080, "sparkles.tv", "1080p"), intentKey(.volumeUp, "speaker.plus.fill", "Volume up")]).frame(height: 56)
                     }
-                case .systemLarge:
-                    VStack(alignment: .leading, spacing: 9) {
-                        header; info; progress; transport; volume
-                        Text("Quality").font(.caption2.weight(.semibold)).foregroundStyle(.white.opacity(0.6))
-                        quality
-                        Text("Sound").font(.caption2.weight(.semibold)).foregroundStyle(.white.opacity(0.6))
-                        sound
+                }
+            default:
+                VStack(spacing: 8) {
+                    HStack(alignment: .top, spacing: 6) {
+                        nameBlock.layoutPriority(1)
                         Spacer(minLength: 0)
-                        sessionRow
+                        carView.frame(maxWidth: 170, maxHeight: 78)
                     }
-                default:
-                    VStack(alignment: .leading, spacing: 7) {
-                        header; info
-                        HStack(spacing: 6) {
-                            ControlButton(action: .back, symbol: "gobackward.10", title: "Back 10 seconds")
-                            ControlButton(action: .playPause, symbol: playSymbol, title: "Play or pause", selected: true)
-                            ControlButton(action: .forward, symbol: "goforward.10", title: "Forward 10 seconds")
-                            ControlButton(action: .volumeDown, symbol: "speaker.minus.fill", title: "Volume down")
-                            ControlButton(action: .toggleMute, symbol: muted ? "speaker.slash.fill" : "speaker.fill", title: "Mute or unmute", selected: muted)
-                            ControlButton(action: .volumeUp, symbol: "speaker.plus.fill", title: "Volume up")
-                        }
-                        quality
-                    }
+                    HStack { Spacer(); timeNote }.padding(.top, -6)
+                    KeyRow(keys: keys).frame(height: 46)
                 }
             }
         }
-        .foregroundStyle(.white)
-        .containerBackground(for: .widget) {
-            LinearGradient(colors: [Color(red: 0.03, green: 0.06, blue: 0.10), Color(red: 0.05, green: 0.22, blue: 0.20)],
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
-        }
+        .containerBackground(for: .widget) { card }
         .widgetURL(openURL)
     }
 }

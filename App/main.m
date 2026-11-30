@@ -182,6 +182,7 @@ static void SLActivityFinish(void) {
         [owner append:@"BACKGROUND RUNTIME ENDED: receiver, viewer link and media session retained. iOS may suspend this app without PiP. Returning to ScreenLink resumes the existing receiver; Start is not required to rebuild it."];
         if(!owner.preview.active&&!owner.youtubePiP.active && UIApplication.sharedApplication.applicationState==UIApplicationStateBackground)[owner beginGrace];
     };
+    [self append:@"Version 0.23 / build 174: new Car Player widget in the Tesla app style: dark card, ScreenLink name and progress bar, your car picture, and a row of four buttons (back 10, play/pause, forward 10, sound). Includes build 173."];
     [self append:@"Version 0.23 / build 173: YouTube Autoplay on the car: when a video ends, ScreenLink tells YouTube it finished so YouTube sends the next video (Autoplay must be ON in YouTube). On the big map, drag the small video to any of the 4 corners. Same design as build 169 with more glass."];
     [self append:@"Version 0.23 / build 172: same design as build 169, with clear Liquid Glass on the bottom bar, cards and side panel."];
     [self append:@"Version 0.22.2 / build 169: Choose car now also has Paint color (Original, Black, White, Grey, Red, Blue, Green, Purple: the car body is repainted, stripes, windows and wheels stay) and Room light (Auto follows the paint, or Blue, Red, Purple, Orange, Green, White). Includes build 168."];
