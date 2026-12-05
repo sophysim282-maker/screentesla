@@ -110,6 +110,8 @@ static const double SLAheadSeconds=180;static const long long SLAheadBudget=900L
 static __weak MediaCast *SLCurrentCast;
 static NSMutableDictionary<NSString *,NSData *> *SLFiles;static NSMutableArray<NSString *> *SLFileOrder;static NSMutableSet<NSString *> *SLFileLoading;
 static NSData *SLWholeFile(NSString *location){@synchronized(MediaCast.class){return location?SLFiles[location]:nil;}}
+// Build 178: "Play the next YouTube video" switch (Home → Auto). On by default.
+static BOOL SLAutoNext(void){id v=[NSUserDefaults.standardUserDefaults objectForKey:@"autoNextVideo"];return v?[v boolValue]:YES;}
 @implementation MediaCast
 + (NSDictionary *)currentProgress {
     MediaCast *cast=SLCurrentCast;if(!cast)return @{};
@@ -266,8 +268,9 @@ static NSData *SLWholeFile(NSString *location){@synchronized(MediaCast.class){re
     // Build 172: a video that played to its end looks finished to YouTube (position at the end, not playing),
     // so YouTube's Autoplay can send the next video.
     BOOL endedNow=[next isEqual:@"stopped"]&&event!=nil;
-    if([next isEqual:@"stopped"]){_active=NO;_readyToPlay=NO;_rate=0;if(_duration>0)_position=_duration;if(endedNow)_endedAt=NSProcessInfo.processInfo.systemUptime;}[_ready unlock];
-    if(endedNow)[self log:@"VIDEO ENDED on the car. Waiting for YouTube to send the next video (YouTube Autoplay must be ON in YouTube's settings)."];
+    BOOL autoNext=SLAutoNext();
+    if([next isEqual:@"stopped"]){_active=NO;if(autoNext){_readyToPlay=NO;_rate=0;if(_duration>0)_position=_duration;}if(endedNow)_endedAt=NSProcessInfo.processInfo.systemUptime;}[_ready unlock];
+    if(endedNow)[self log:autoNext?@"VIDEO ENDED on the car. Waiting for YouTube to send the next video (YouTube Autoplay must be ON in YouTube's settings).":@"VIDEO ENDED on the car. Auto next video is OFF in ScreenLink (Home → Auto)."];
     if(newError)[self log:[@"MEDIA BROWSER ERROR: " stringByAppendingString:newError]];
     if(event){NSString *carEvent=event;dispatch_async(dispatch_get_main_queue(),^{[NSNotificationCenter.defaultCenter postNotificationName:@"SLCarVideoEvent" object:carEvent];});[self sendEvent:@{@"category":@"video",@"state":event} session:session];[self log:[NSString stringWithFormat:@"MEDIA BROWSER %@: video-only playback state reported.",event.uppercaseString]];}
 }
@@ -346,7 +349,7 @@ static NSData *SLWholeFile(NSString *location){@synchronized(MediaCast.class){re
     }
     if([path isEqual:@"/playback-info"]){
         [_ready lock];double duration=_duration,position=_position;BOOL ready=_readyToPlay,active=_active;double rate=_paused?0:_rate;[_ready unlock];
-        if(!active){[self reply:response status:200 type:@"text/x-apple-plist+xml" data:plistData(@{})];return YES;}
+        if(!active&&SLAutoNext()){[self reply:response status:200 type:@"text/x-apple-plist+xml" data:plistData(@{})];return YES;}
         NSDictionary *info=@{@"duration":@(duration),@"position":@(position),@"rate":@(rate),@"readyToPlay":@(ready),@"playbackBufferEmpty":@(!ready),@"playbackBufferFull":@(ready),@"playbackLikelyToKeepUp":@(ready),@"loadedTimeRanges":@[@{@"start":@(position),@"duration":@(MAX(0,duration-position))}],@"seekableTimeRanges":@[@{@"start":@0,@"duration":@(duration)}]};[self reply:response status:200 type:@"text/x-apple-plist+xml" data:plistData(info)];return YES;
     }
     if([path isEqual:@"/scrub"]){

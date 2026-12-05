@@ -114,7 +114,7 @@ static void SLActivityFinish(void) {
 @property(nonatomic) NSTimeInterval lastVPNRepair;
 @property(nonatomic) BOOL internetLost;
 @property(nonatomic,strong) nw_path_monitor_t internetMonitor;
-@property(nonatomic) BOOL userDisconnected,disconnectNeedsAttention;
+@property(nonatomic) BOOL userDisconnected,disconnectNeedsAttention,autoStartDone;
 @property(nonatomic) NSUInteger previewIndex;
 @property(nonatomic,strong) NSURLSession *disconnectSession;
 @property(nonatomic,copy) NSString *homeFailure;
@@ -182,6 +182,7 @@ static void SLActivityFinish(void) {
         [owner append:@"BACKGROUND RUNTIME ENDED: receiver, viewer link and media session retained. iOS may suspend this app without PiP. Returning to ScreenLink resumes the existing receiver; Start is not required to rebuild it."];
         if(!owner.preview.active&&!owner.youtubePiP.active && UIApplication.sharedApplication.applicationState==UIApplicationStateBackground)[owner beginGrace];
     };
+    [self append:@"Version 0.23 / build 178: new Auto line on Home with switches: Open YouTube after Start, Play the next YouTube video, Start when ScreenLink opens, and how to make the iPhone Shortcuts app start ScreenLink when the phone connects to the car."];
     [self append:@"Version 0.23 / build 177: Home uses the Tesla app colours: flat dark grey, a cooler circle around the car and a soft dark teal light under it. Includes build 176."];
     [self append:@"Version 0.23 / build 176: Home on the big screen is one dark background like the Tesla app (no separate left panel); the Now on the car card is a soft highlight. Includes the build 175 widget."];
     [self append:@"Version 0.23 / build 175: widget in the plain dark Tesla style with a bigger car; the big widget is simple: a big car and two rows of buttons (back 10, play, forward 10, sound; Connect, Disconnect, small window, Open)."];
@@ -286,7 +287,7 @@ static void SLActivityFinish(void) {
  /* Build 148: the glass Home fills the whole screen (car photo behind the clock and the home bar). */[NSLayoutConstraint activateConstraints:@[[self.dashboard.topAnchor constraintEqualToAnchor:self.view.topAnchor],[self.dashboard.bottomAnchor constraintEqualToAnchor:self.view.bottomAnchor],[self.dashboard.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],[self.dashboard.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor]]];
  __weak Controller *weak=self;
  self.dashboard.playerAction=^(NSDictionary *request){[weak phonePlayerControl:request];};
- self.dashboard.startAction=^{[weak startHome];};self.dashboard.mapAction=^{[weak showMaps];};[NSUserDefaults.standardUserDefaults registerDefaults:@{@"keepPlaying":@YES,@"phoneSound":@NO}];/* Build 127: Phone sound made ScreenLink vanish from the AirPlay list on the user's iPhone (build 126), so it is off for everyone, also for phones that still have it on from 124-126. */if(![NSUserDefaults.standardUserDefaults boolForKey:@"phoneSoundReset127"]){[NSUserDefaults.standardUserDefaults setBool:YES forKey:@"phoneSoundReset127"];[NSUserDefaults.standardUserDefaults setBool:NO forKey:@"phoneSound"];}[NSUserDefaults.standardUserDefaults synchronize];self.dashboard.moreAction=^(NSString *key){[weak openMore:key];};{Class engine=NSClassFromString(@"SLGoogleNav");if(engine)[(id<SLKeepAwakeAPI>)engine setLog:^(NSString *line){dispatch_async(dispatch_get_main_queue(),^{[weak append:line];});}];}{Class sound=NSClassFromString(@"SLAirPlaySound");if(sound)[(id<SLKeepAwakeAPI>)sound setLog:^(NSString *line){dispatch_async(dispatch_get_main_queue(),^{[weak append:line];});}];}self.dashboard.disconnectAction=^{[weak disconnectAll];};self.dashboard.developerAction=^{[weak showDeveloper];};self.dashboard.copyAction=^{[weak youtubeOnlyWebsite];};
+ self.dashboard.startAction=^{[weak startHome];};self.dashboard.mapAction=^{[weak showMaps];};[NSUserDefaults.standardUserDefaults registerDefaults:@{@"keepPlaying":@YES,@"phoneSound":@NO,@"autoOpenYouTube":@YES,@"autoNextVideo":@YES,@"autoStartOnOpen":@NO}];/* Build 127: Phone sound made ScreenLink vanish from the AirPlay list on the user's iPhone (build 126), so it is off for everyone, also for phones that still have it on from 124-126. */if(![NSUserDefaults.standardUserDefaults boolForKey:@"phoneSoundReset127"]){[NSUserDefaults.standardUserDefaults setBool:YES forKey:@"phoneSoundReset127"];[NSUserDefaults.standardUserDefaults setBool:NO forKey:@"phoneSound"];}[NSUserDefaults.standardUserDefaults synchronize];self.dashboard.moreAction=^(NSString *key){[weak openMore:key];};{Class engine=NSClassFromString(@"SLGoogleNav");if(engine)[(id<SLKeepAwakeAPI>)engine setLog:^(NSString *line){dispatch_async(dispatch_get_main_queue(),^{[weak append:line];});}];}{Class sound=NSClassFromString(@"SLAirPlaySound");if(sound)[(id<SLKeepAwakeAPI>)sound setLog:^(NSString *line){dispatch_async(dispatch_get_main_queue(),^{[weak append:line];});}];}self.dashboard.disconnectAction=^{[weak disconnectAll];};self.dashboard.developerAction=^{[weak showDeveloper];};self.dashboard.copyAction=^{[weak youtubeOnlyWebsite];};
  [self showHome];
 }
 - (void)phonePlayerControl:(NSDictionary *)command {
@@ -313,9 +314,27 @@ static void SLActivityFinish(void) {
  self.previewSlot.translatesAutoresizingMaskIntoConstraints=NO;[self.dashboard.previewHost addSubview:self.previewSlot];
  self.previewConstraints=@[[self.previewSlot.topAnchor constraintEqualToAnchor:self.dashboard.previewHost.topAnchor],[self.previewSlot.bottomAnchor constraintEqualToAnchor:self.dashboard.previewHost.bottomAnchor],[self.previewSlot.leadingAnchor constraintEqualToAnchor:self.dashboard.previewHost.leadingAnchor],[self.previewSlot.trailingAnchor constraintEqualToAnchor:self.dashboard.previewHost.trailingAnchor]];[NSLayoutConstraint activateConstraints:self.previewConstraints];[self updateHome];
 }
+// Build 178: Auto options, each can be turned on or off.
+- (void)showAutoOptions {
+ NSUserDefaults *d=NSUserDefaults.standardUserDefaults;
+ NSArray *items=@[@[@"autoOpenYouTube",@"Open YouTube after Start"],@[@"autoNextVideo",@"Play the next YouTube video"],@[@"autoStartOnOpen",@"Start when ScreenLink opens"]];
+ UIAlertController *sheet=[UIAlertController alertControllerWithTitle:@"Auto" message:@"Tap one to turn it on or off." preferredStyle:UIAlertControllerStyleActionSheet];
+ __weak typeof(self) weakSelf=self;
+ for(NSArray *item in items){NSString *key=item[0];BOOL on=[d boolForKey:key];
+  [sheet addAction:[UIAlertAction actionWithTitle:[NSString stringWithFormat:@"%@  %@",on?@"✅":@"⬜️",item[1]] style:UIAlertActionStyleDefault handler:^(UIAlertAction *a){
+   [d setBool:!on forKey:key];[weakSelf append:[NSString stringWithFormat:@"AUTO: %@ is now %@.",item[1],!on?@"ON":@"OFF"]];[weakSelf refreshHomeExtras];[weakSelf showAutoOptions];}]];}
+ [sheet addAction:[UIAlertAction actionWithTitle:@"How to start in the car by itself…" style:UIAlertActionStyleDefault handler:^(UIAlertAction *a){
+  UIAlertController *help=[UIAlertController alertControllerWithTitle:@"Start in the car by itself" message:@"An app cannot open itself, but the Shortcuts app can open it for you:\n\n1. Open Shortcuts → Automation → New Automation.\n2. Choose Bluetooth (pick your car) or Wi-Fi (pick your car's network).\n3. Choose Run Immediately.\n4. Add the action Open URLs with: screenlink://start-youtube\n\nNow when your phone connects to the car, ScreenLink starts. Turn on \"Open YouTube after Start\" to go straight to YouTube." preferredStyle:UIAlertControllerStyleAlert];
+  [help addAction:[UIAlertAction actionWithTitle:@"Copy the link" style:UIAlertActionStyleDefault handler:^(UIAlertAction *b){UIPasteboard.generalPasteboard.string=@"screenlink://start-youtube";}]];
+  [help addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleCancel handler:nil]];[weakSelf presentViewController:help animated:YES completion:nil];}]];
+ [sheet addAction:[UIAlertAction actionWithTitle:@"Done" style:UIAlertActionStyleCancel handler:nil]];
+ sheet.popoverPresentationController.sourceView=self.view;sheet.popoverPresentationController.sourceRect=CGRectMake(CGRectGetMidX(self.view.bounds),CGRectGetMidY(self.view.bounds),1,1);sheet.popoverPresentationController.permittedArrowDirections=0;
+ [self presentViewController:sheet animated:YES completion:nil];
+}
 // Build 116: the Home list lines that open their own screen.
 - (void)openMore:(NSString *)key {
  __weak typeof(self) weakSelf=self;
+ if([key isEqual:@"auto"]){[self showAutoOptions];return;}
  if([key isEqual:@"pip"]){BOOL off=![NSUserDefaults.standardUserDefaults boolForKey:@"pipOff"];[NSUserDefaults.standardUserDefaults setBool:off forKey:@"pipOff"];[self append:off?@"SMALL WINDOW (PiP) OFF: no small window opens. ScreenLink stays awake in the background with the silent sound and location.":@"SMALL WINDOW (PiP) ON: the small window opens again when you return to ScreenLink."];[self refreshHomeExtras];return;}
  if([key isEqual:@"mapsOn"]||[key isEqual:@"mapsOff"]){BOOL on=[key isEqual:@"mapsOn"];[NSUserDefaults.standardUserDefaults setBool:on forKey:@"mapsOpen"];[self append:on?@"MAPS OPENED by the switch on Home.":@"MAPS CLOSED by the switch on Home: only the video runs."];[self refreshHomeExtras];return;}
  if([key isEqual:@"phonesound"]){BOOL on=![NSUserDefaults.standardUserDefaults boolForKey:@"soundToPhone"];[NSUserDefaults.standardUserDefaults setBool:on forKey:@"soundToPhone"];[self append:on?@"PHONE SOUND ON (new way, build 128): the sound of other apps that iOS sends to ScreenLink over AirPlay is played on the phone speaker.":@"PHONE SOUND OFF: the sound of other apps sent over AirPlay is not played."];[self refreshHomeExtras];return;}
@@ -332,6 +351,8 @@ static void SLActivityFinish(void) {
  [self.dashboard setSubtitle:[NSUserDefaults.standardUserDefaults boolForKey:@"keepPlaying"]?@"On · other apps cannot pause the car video":@"Off · YouTube can pause the car video" forRow:@"keep"];
  [self.dashboard setSubtitle:[NSUserDefaults.standardUserDefaults boolForKey:@"soundToPhone"]?@"On · Messenger, Telegram … play on the phone":@"Off · other apps are silent during AirPlay" forRow:@"phonesound"];
  {BOOL mapsOpen=[NSUserDefaults.standardUserDefaults boolForKey:@"mapsOpen"];[self.dashboard setSubtitle:mapsOpen?@"Open · tap to show the map":@"Closed · video only" forRow:@"maps"];[self.dashboard setMapsSwitch:mapsOpen];[self.dashboard setSubtitle:mapsOpen?@"Shows the turns of a Maps route":@"Needs Maps (closed)" forRow:@"cube"];}
+ {NSUserDefaults *d=NSUserDefaults.standardUserDefaults;NSMutableArray *on=[NSMutableArray array];if([d boolForKey:@"autoOpenYouTube"])[on addObject:@"YouTube"];if([d boolForKey:@"autoNextVideo"])[on addObject:@"Next video"];if([d boolForKey:@"autoStartOnOpen"])[on addObject:@"Start"];
+  [self.dashboard setSubtitle:on.count?[@"On · " stringByAppendingString:[on componentsJoinedByString:@" · "]]:@"Off · tap to choose" forRow:@"auto"];}
  [self.dashboard setSubtitle:[NSUserDefaults.standardUserDefaults boolForKey:@"pipOff"]?@"Off · stays awake with silent sound":@"On · the small window keeps the app awake" forRow:@"pip"];
  Class store=NSClassFromString(@"SLWaitingStore");if(!store||!self.dashboard)return;
  [self.dashboard setSubtitle:[(id<SLWaitingHomeAPI>)store summary] forRow:@"waiting"];
@@ -446,6 +467,17 @@ static void SLActivityFinish(void) {
 }
 - (void)startHome {[SLStreamNotifier requestPermission];
  if(![self permitExplicitStart])return;if(self.receiver.isRunning&&self.receiver.mediaOnly)[self fixCarLink:@"Start button"];[self startYouTubePiP];[self updateHome];
+ if([NSUserDefaults.standardUserDefaults boolForKey:@"autoOpenYouTube"])[self openYouTubeWhenReady:0];
+}
+// Build 178: "Open YouTube after Start". Waits until ScreenLink is ready on AirPlay (and the small window had
+// a moment to start), then opens YouTube once. Gives up after about 20 seconds.
+- (void)openYouTubeWhenReady:(NSInteger)tries {
+ if(self.userDisconnected||self.disconnectFlow.running)return;
+ if(!(self.receiver.isRunning&&self.receiver.mediaOnly)){if(tries<40)dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(int64_t)(.5*NSEC_PER_SEC)),dispatch_get_main_queue(),^{[self openYouTubeWhenReady:tries+1];});else [self append:@"AUTO YOUTUBE: ScreenLink was not ready in 20 s, so YouTube was not opened."];return;}
+ dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(int64_t)(1.8*NSEC_PER_SEC)),dispatch_get_main_queue(),^{
+  if(UIApplication.sharedApplication.applicationState!=UIApplicationStateActive)return;
+  [self append:@"AUTO YOUTUBE: opening YouTube. Choose ScreenLink in YouTube's AirPlay menu if it is not chosen yet."];
+  [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"youtube://"] options:@{} completionHandler:^(BOOL ok){if(!ok)[UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://m.youtube.com"] options:@{} completionHandler:nil];}];});
 }
 - (void)stopOwnBroadcast:(NSUInteger)remaining completion:(void (^)(BOOL))completion {
  NSMutableURLRequest *request=[NSMutableURLRequest requestWithURL:[NSURL URLWithString:@"http://127.0.0.1:8080/local/owner"]];request.timeoutInterval=1;request.cachePolicy=NSURLRequestReloadIgnoringLocalCacheData;[request setValue:@"app" forHTTPHeaderField:@"X-ScreenLink-Control"];
@@ -828,6 +860,9 @@ static double SLWall(void){return NSDate.date.timeIntervalSince1970;}
     else {[self append:self.youtubePiPRequested?@"PIP NOT ACTIVE: return to ScreenLink and wait for YOUTUBE PiP ACTIVE before switching apps. The saved request alone cannot keep the receiver running.":@"Floating preview is not active. Only a short background grace is available. Return and start floating preview before switching apps."];[self beginGrace];}
 }
 - (void)active {
+    // Build 178: "Start when ScreenLink opens" (also used by an iPhone Shortcut that opens ScreenLink in the car).
+    if(!self.autoStartDone&&[NSUserDefaults.standardUserDefaults boolForKey:@"autoStartOnOpen"]&&!self.disconnectFlow.running&&!self.receiver.isRunning){self.autoStartDone=YES;[self append:@"AUTO START: ScreenLink opened, starting by itself."];dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(int64_t)(.6*NSEC_PER_SEC)),dispatch_get_main_queue(),^{[self startHome];});return;}
+    self.autoStartDone=YES;
     [self updateHome];if(self.userDisconnected||self.disconnectFlow.running)return;
     [self requestLocalNetwork];
     if(![NSUserDefaults.standardUserDefaults boolForKey:@"widgetChecked51"]){[NSUserDefaults.standardUserDefaults setBool:YES forKey:@"widgetChecked51"];[self widgetDiagnostics];}
@@ -837,6 +872,7 @@ static double SLWall(void){return NSDate.date.timeIntervalSince1970;}
     if([NSUserDefaults.standardUserDefaults boolForKey:@"receiverArmed"] && !self.receiver.isRunning)[self start];
 }
 - (void)foreground {
+    self.autoStartDone=NO;
     [self tripBegin:@"ScreenLink opened"];[self tripMark:@"app"];[self endGrace];[self append:@"App returned to foreground."];
 }
 @end
