@@ -9,6 +9,9 @@ for tool in xcodegen autoconf automake glibtoolize; do
   command -v "$tool" >/dev/null || { echo "Missing $tool. Install prerequisites: brew install xcodegen autoconf automake libtool" >&2; exit 1; }
 done
 mkdir -p build
+cc -Wall -Wextra -Werror tools/test_display_protocol.c -o build/test-display-protocol
+build/test-display-protocol
+bash mac/build_sender.sh build/screenlink-sender
 cc -Wall -Wextra -Werror tools/test_frame_cadence.c -o build/test-frame-cadence
 build/test-frame-cadence
 cc -Wall -Wextra -Werror tools/test_mjpeg.c -o build/test-mjpeg

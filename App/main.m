@@ -4,6 +4,7 @@
 #import "Receiver.h"
 #import "FloatingPreview.h"
 #import "BackgroundSession.h"
+#import "SecondScreen.h"
 @interface Controller : UIViewController { CVPixelBufferRef _lastPixel; }
 @property(nonatomic,strong) Receiver *receiver;
 @property(nonatomic,strong) UITextView *text;
@@ -22,7 +23,7 @@
     UIStackView *stack=[UIStackView new];stack.axis=UILayoutConstraintAxisVertical;stack.spacing=6;stack.translatesAutoresizingMaskIntoConstraints=NO;
     [self.view addSubview:stack];
     [NSLayoutConstraint activateConstraints:@[[stack.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor constant:8],[stack.bottomAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.bottomAnchor constant:-8],[stack.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:16],[stack.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-16]]];
-    UILabel *title=[UILabel new];title.text=@"ScreenLink · AirPlay Lab 0.9.2";title.font=[UIFont boldSystemFontOfSize:21];[stack addArrangedSubview:title];
+    UILabel *title=[UILabel new];title.text=@"ScreenLink · AirPlay Lab 0.10.0";title.font=[UIFont boldSystemFontOfSize:21];[stack addArrangedSubview:title];
     self.bookmark=[UILabel new];self.bookmark.font=[UIFont monospacedSystemFontOfSize:14 weight:UIFontWeightMedium];self.bookmark.numberOfLines=0;self.bookmark.text=@"Connect your Mac to the hotspot, then start receiver.";[stack addArrangedSubview:self.bookmark];
     UILabel *help=[UILabel new];help.numberOfLines=0;help.font=[UIFont systemFontOfSize:13];help.text=@"Start → copy link → connect AirPlay → return here → start a background session (iOS 26 test), or floating preview. Viewer: use H.264 for full source frame rate.";[stack addArrangedSubview:help];
     self.discoveryMode=[[UISegmentedControl alloc]initWithItems:@[@"iPhone VPN",@"Mac VPN",@"Native"]];
@@ -39,6 +40,8 @@
     self.previewSlot=[UIView new];self.previewSlot.backgroundColor=UIColor.blackColor;
     NSLayoutConstraint *previewHeight=[self.previewSlot.heightAnchor constraintEqualToConstant:100];previewHeight.priority=750;previewHeight.active=YES;
     [stack addArrangedSubview:self.previewSlot];
+    UIButton *secondScreen=[UIButton buttonWithType:UIButtonTypeSystem];[secondScreen setTitle:@"Use as Mac second screen" forState:UIControlStateNormal];secondScreen.titleLabel.font=[UIFont boldSystemFontOfSize:17];[secondScreen.heightAnchor constraintEqualToConstant:38].active=YES;
+    [secondScreen addTarget:self action:@selector(openSecondScreen) forControlEvents:UIControlEventTouchUpInside];[stack insertArrangedSubview:secondScreen atIndex:1];
     NSArray *labels=@[@"Start receiver",@"Copy viewer link",@"Start 30-minute background test",@"Start floating preview",@"Show browser links",@"Copy test log",@"Refresh discovery",@"Stop sharing"];
     NSArray *actions=@[NSStringFromSelector(@selector(start)),NSStringFromSelector(@selector(copyViewer)),NSStringFromSelector(@selector(startSession)),NSStringFromSelector(@selector(startFloating)),NSStringFromSelector(@selector(links)),NSStringFromSelector(@selector(copyLog)),NSStringFromSelector(@selector(refreshDiscovery)),NSStringFromSelector(@selector(stop))];
     for(NSUInteger i=0;i<labels.count;i++) {
@@ -68,6 +71,13 @@
 - (void)profileChanged {
     [NSUserDefaults.standardUserDefaults setInteger:self.videoProfile.selectedSegmentIndex forKey:@"videoProfile"];
     self.receiver.videoProfile=self.videoProfile.selectedSegmentIndex;
+}
+- (void)openSecondScreen {
+    if(self.receiver.isRunning)[self append:@"Tip: the AirPlay receiver is still running. Stop sharing first if the second screen stutters."];
+    SecondScreenController *screen=[SecondScreenController new];__weak Controller *weak=self;
+    screen.status=^(NSString *message){[weak append:message];};
+    screen.modalPresentationStyle=UIModalPresentationFullScreen;
+    [self presentViewController:screen animated:YES completion:nil];
 }
 - (void)refreshDiscovery { [self.receiver refreshDiscovery]; }
 - (void)start {

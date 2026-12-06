@@ -1,5 +1,33 @@
 # ScreenLink AirPlay Lab
 
+## New in 0.10: use the iPhone as a Mac second screen
+
+The app now also works in the other direction: your iPhone becomes an extra display for your Mac. Mac windows can be dragged onto it, and taps on the phone click on the Mac.
+
+**On the Mac** (macOS 13 or newer; only the Command Line Tools are needed: `xcode-select --install`):
+
+```bash
+bash mac/run_sender.command
+```
+
+This builds and starts the sender. The first time, macOS asks for two permissions for **Terminal**:
+- **Screen & System Audio Recording**: needed for the picture.
+- **Accessibility**: needed for touch control.
+
+Enable both in System Settings → Privacy & Security, then run the command again.
+
+**On the iPhone:** open ScreenLink → **Use as Mac second screen**. Allow **Local Network** when asked. The phone finds the Mac by itself; turn the phone sideways for a wide screen.
+
+- The Mac and the iPhone must be on the same Wi-Fi, or the Mac on the iPhone's Personal Hotspot. If the phone can't find the Mac, tap with three fingers → **Mac address…** and type the IP address the sender prints.
+- Arrange the new "iPhone (ScreenLink)" display in System Settings → Displays.
+- Touch controls: tap = click, drag = drag, hold = right-click, two fingers = scroll, three-finger tap = menu (Close, Mac address, Fill screen/Avoid notch).
+- Sender options: `--text small|medium|large` (how big Mac text looks on the phone, default medium), `--bitrate 12` (Mbps), `--fps 60`. Example: `bash mac/run_sender.command --text large`.
+- When the phone leaves for 10 seconds, the sender removes the virtual display so windows move back to the Mac. Ctrl-C stops the sender.
+
+The virtual display uses the same private macOS API as DeskPad and BetterDisplay. Apple could change it in a future macOS. Not device-tested yet: see [TESTING-0.10.md](TESTING-0.10.md).
+
+## AirPlay receiver (iPhone screen to a browser)
+
 ScreenLink receives the iPhone's own AirPlay mirroring stream through a local VPN peer and serves video to another device's browser over the iPhone hotspot. The viewer only needs a browser. The phone app needs LocalDevVPN and an active floating preview for the tested background path.
 
 ## Confirmed baseline and current change

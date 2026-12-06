@@ -21,4 +21,5 @@ jobs:
           name: ScreenLink-AirPlay-Lab
           path: |
             build/*.ipa
+            build/screenlink-sender
             build/xcodebuild.log
