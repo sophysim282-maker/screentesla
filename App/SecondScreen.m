@@ -342,7 +342,8 @@ static nw_parameters_t TCPParameters(void) {
     uint16_t x, y;
     if (![self normalise:point x:&x y:&y]) return;
     uint8_t b[5] = {phase}; sld_put16(b + 1, x); sld_put16(b + 3, y);
-    dispatch_async(_net, ^{ [self send:SLD_MSG_POINTER bytes:b length:5]; });
+    NSData *payload = [NSData dataWithBytes:b length:sizeof b];
+    dispatch_async(_net, ^{ [self send:SLD_MSG_POINTER bytes:payload.bytes length:(uint32_t)payload.length]; });
 }
 
 - (void)resetTouch {
@@ -405,7 +406,8 @@ static nw_parameters_t TCPParameters(void) {
     int32_t dx = (int32_t)lround(t.x * macPointsPerPhonePoint), dy = (int32_t)lround(t.y * macPointsPerPhonePoint);
     if (!dx && !dy) return;
     uint8_t b[8]; sld_put32(b, (uint32_t)dx); sld_put32(b + 4, (uint32_t)dy);
-    dispatch_async(_net, ^{ [self send:SLD_MSG_SCROLL bytes:b length:8]; });
+    NSData *payload = [NSData dataWithBytes:b length:sizeof b];
+    dispatch_async(_net, ^{ [self send:SLD_MSG_SCROLL bytes:payload.bytes length:(uint32_t)payload.length]; });
 }
 
 @end
