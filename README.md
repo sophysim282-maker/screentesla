@@ -1,30 +1,28 @@
 # ScreenLink AirPlay Lab
 
-## New in 0.10: use the iPhone as a Mac second screen
+## Use the iPhone as a Mac second screen (0.10)
 
-The app now also works in the other direction: your iPhone becomes an extra display for your Mac. Mac windows can be dragged onto it, and taps on the phone click on the Mac.
+Your iPhone becomes an extra display for your Mac. Drag Mac windows onto it; taps on the phone click on the Mac.
 
-**On the Mac** (macOS 13 or newer; only the Command Line Tools are needed: `xcode-select --install`):
+**Get both apps:** GitHub → **Actions** → the newest green build → **Artifacts**:
+- **ScreenLink-Sender-Mac-app**: the Mac app.
+- **ScreenLink-iPhone-app**: the iPhone app (`.ipa`). Install it with your usual signing tool, as before.
 
-```bash
-bash mac/run_sender.command
-```
+**Mac (macOS 13 or newer):**
+1. Unzip the download until you see **ScreenLink Sender.app**, and drag it to Applications.
+2. The first time, **right-click it → Open → Open**. macOS asks this once because the app isn't from the App Store.
+3. A small iPhone icon appears in the menu bar at the top of the screen. That menu has buttons to allow **Screen Recording** and **Accessibility** (for touch). Turn on **ScreenLink Sender** in both, then quit it from the same menu and open it again.
 
-This builds and starts the sender. The first time, macOS asks for two permissions for **Terminal**:
-- **Screen & System Audio Recording**: needed for the picture.
-- **Accessibility**: needed for touch control.
+**iPhone:** open ScreenLink → **Use as Mac second screen** → allow **Local Network**. Keep the Mac and iPhone on the same Wi-Fi, or the Mac on the iPhone's hotspot. Turn the phone sideways.
 
-Enable both in System Settings → Privacy & Security, then run the command again.
+- Touch: tap = click, drag = drag, hold = right-click, two fingers = scroll, three-finger tap = menu.
+- Text too small or too big? Mac menu bar icon → **Text size on iPhone**, then on the iPhone tap Close and open the second screen again.
+- Can't find the Mac? Three-finger tap → **Mac address…**. Type the address shown in the Mac menu bar icon's menu.
+- Move the screen to the right side: Mac menu bar icon → **Arrange displays…**.
 
-**On the iPhone:** open ScreenLink → **Use as Mac second screen**. Allow **Local Network** when asked. The phone finds the Mac by itself; turn the phone sideways for a wide screen.
+If you build from source instead: `bash mac/run_sender.command` (Terminal version, needs `xcode-select --install`).
 
-- The Mac and the iPhone must be on the same Wi-Fi, or the Mac on the iPhone's Personal Hotspot. If the phone can't find the Mac, tap with three fingers → **Mac address…** and type the IP address the sender prints.
-- Arrange the new "iPhone (ScreenLink)" display in System Settings → Displays.
-- Touch controls: tap = click, drag = drag, hold = right-click, two fingers = scroll, three-finger tap = menu (Close, Mac address, Fill screen/Avoid notch).
-- Sender options: `--text small|medium|large` (how big Mac text looks on the phone, default medium), `--bitrate 12` (Mbps), `--fps 60`. Example: `bash mac/run_sender.command --text large`.
-- When the phone leaves for 10 seconds, the sender removes the virtual display so windows move back to the Mac. Ctrl-C stops the sender.
-
-The virtual display uses the same private macOS API as DeskPad and BetterDisplay. Apple could change it in a future macOS. Not device-tested yet: see [TESTING-0.10.md](TESTING-0.10.md).
+The virtual display uses the same hidden macOS feature as DeskPad and BetterDisplay; a future macOS could change it. Device test checklist: [TESTING-0.10.md](TESTING-0.10.md).
 
 ## AirPlay receiver (iPhone screen to a browser)
 

@@ -12,6 +12,7 @@ mkdir -p build
 cc -Wall -Wextra -Werror tools/test_display_protocol.c -o build/test-display-protocol
 build/test-display-protocol
 bash mac/build_sender.sh build/screenlink-sender
+bash mac/build_app.sh
 cc -Wall -Wextra -Werror tools/test_frame_cadence.c -o build/test-frame-cadence
 build/test-frame-cadence
 cc -Wall -Wextra -Werror tools/test_mjpeg.c -o build/test-mjpeg

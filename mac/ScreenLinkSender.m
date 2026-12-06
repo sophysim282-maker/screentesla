@@ -43,6 +43,14 @@
 - (BOOL)applySettings:(CGVirtualDisplaySettings *)settings;
 @end
 
+static NSStatusItem *gStatusItem;
+static NSMenuItem *gStatusLine;
+
+/// "ScreenLink Sender" when launched as the double-click app, otherwise the terminal running it.
+static NSString *PermissionOwner(void) {
+    return [NSBundle.mainBundle.bundlePath hasSuffix:@".app"] ? @"ScreenLink Sender" : @"Terminal";
+}
+
 static void Log(NSString *format, ...) NS_FORMAT_FUNCTION(1, 2);
 static void Log(NSString *format, ...) {
     va_list args; va_start(args, format);
@@ -50,6 +58,11 @@ static void Log(NSString *format, ...) {
     va_end(args);
     NSDateFormatter *f = [NSDateFormatter new]; f.dateFormat = @"HH:mm:ss";
     printf("%s  %s\n", [f stringFromDate:NSDate.date].UTF8String, line.UTF8String); fflush(stdout);
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (!gStatusLine) return;
+        NSString *shown = line.length > 90 ? [[line substringToIndex:88] stringByAppendingString:@"…"] : line;
+        gStatusLine.title = shown; gStatusLine.toolTip = line;
+    });
 }
 
 static void CopyData(dispatch_data_t data, uint8_t *out, size_t length) {
@@ -62,7 +75,13 @@ static void CopyData(dispatch_data_t data, uint8_t *out, size_t length) {
 
 #pragma mark - Options
 
-typedef struct { double divisor; int bitrateMbps; int fps; } SenderOptions;
+typedef struct { double divisor; int bitrateMbps; int fps; BOOL followMenuTextSize; } SenderOptions;
+
+/// Divisor for the text size chosen in the menu bar, or 0 when none was chosen.
+static double SavedTextDivisor(void) {
+    NSDictionary *sizes = @{@"small": @2.0, @"medium": @2.5, @"large": @3.0};
+    return [sizes[[NSUserDefaults.standardUserDefaults stringForKey:@"text"] ?: @""] doubleValue];
+}
 
 static void PrintUsage(void) {
     printf("Usage: screenlink-sender [--text small|medium|large] [--bitrate MBPS] [--fps 30|60]\n"
@@ -72,13 +91,14 @@ static void PrintUsage(void) {
 }
 
 static BOOL ParseOptions(int argc, const char **argv, SenderOptions *o) {
-    o->divisor = 2.5; o->bitrateMbps = 12; o->fps = 60;
+    o->divisor = 2.5; o->bitrateMbps = 12; o->fps = 60; o->followMenuTextSize = YES;
     for (int i = 1; i < argc; i++) {
+        if (strncmp(argv[i], "-psn", 4) == 0 || strncmp(argv[i], "-NS", 3) == 0) { if (strncmp(argv[i], "-NS", 3) == 0) i++; continue; } // Finder/Xcode launch arguments
         NSString *arg = @(argv[i]); NSString *value = i + 1 < argc ? @(argv[i + 1]) : nil;
         if ([arg isEqualToString:@"--text"] && value) {
             NSDictionary *sizes = @{@"small": @2.0, @"medium": @2.5, @"large": @3.0};
             if (!sizes[value]) return NO;
-            o->divisor = [sizes[value] doubleValue]; i++;
+            o->divisor = [sizes[value] doubleValue]; o->followMenuTextSize = NO; i++;
         } else if ([arg isEqualToString:@"--bitrate"] && value) {
             o->bitrateMbps = MAX(2, MIN(60, value.intValue)); i++;
         } else if ([arg isEqualToString:@"--fps"] && value) {
@@ -147,7 +167,7 @@ static nw_parameters_t TCPParameters(void) {
     }
     NSDictionary *prompt = @{(__bridge NSString *)kAXTrustedCheckOptionPrompt: @YES};
     if (!AXIsProcessTrustedWithOptions((__bridge CFDictionaryRef)prompt))
-        Log(@"Touch control needs Accessibility permission: System Settings > Privacy & Security > Accessibility > enable Terminal, then restart this sender. Video works without it.");
+        Log(@"Touch control needs Accessibility permission: System Settings > Privacy & Security > Accessibility > enable %@, then quit and reopen it. Video works without it.", PermissionOwner());
 
     nw_parameters_t params = TCPParameters();
     nw_parameters_set_reuse_local_address(params, true);
@@ -291,6 +311,7 @@ static nw_parameters_t TCPParameters(void) {
 
 - (void)configureForPhoneWidth:(uint32_t)w height:(uint32_t)h {
     [self cancelTeardown];
+    if (_options.followMenuTextSize && SavedTextDivisor() > 0) _options.divisor = SavedTextDivisor();
     unsigned pw = ((unsigned)lround(w / _options.divisor)) & ~1u, ph = ((unsigned)lround(h / _options.divisor)) & ~1u;
     pw = MAX(pw, 320u); ph = MAX(ph, 240u);
     if (_display && pw == _pointsW && ph == _pointsH) { [self requestKeyframe]; return; }
@@ -358,7 +379,7 @@ static nw_parameters_t TCPParameters(void) {
         dispatch_async(dispatch_get_main_queue(), ^{
             if (generation != self->_captureGeneration) return;
             if (error) {
-                Log(@"Screen recording is not allowed yet: System Settings > Privacy & Security > Screen & System Audio Recording > enable Terminal, then restart this sender. (%@)", error.localizedDescription);
+                Log(@"Screen recording is not allowed yet: System Settings > Privacy & Security > Screen & System Audio Recording > enable %@, then quit and reopen it. (%@)", PermissionOwner(), error.localizedDescription);
                 return;
             }
             SCDisplay *match = nil;
@@ -502,7 +523,7 @@ static void SetProperty(VTCompressionSessionRef session, CFStringRef key, CFType
 - (BOOL)pointOnDisplayX:(double)x y:(double)y out:(CGPoint *)out {
     if (!_display) return NO;
     if (!AXIsProcessTrusted()) {
-        if (!_accessibilityWarned) Log(@"Touch ignored: enable Terminal in System Settings > Privacy & Security > Accessibility, then restart this sender.");
+        if (!_accessibilityWarned) Log(@"Touch ignored: enable %@ in System Settings > Privacy & Security > Accessibility, then quit and reopen it.", PermissionOwner());
         _accessibilityWarned = YES; return NO;
     }
     CGRect b = CGDisplayBounds(_display.displayID);
@@ -549,6 +570,47 @@ static void PostMouse(CGEventType type, CGPoint p, CGMouseButton button, int64_t
 
 @end
 
+#pragma mark - Menu bar
+
+@interface MenuTarget : NSObject
+@end
+@implementation MenuTarget
+- (void)openScreenRecording { [NSWorkspace.sharedWorkspace openURL:[NSURL URLWithString:@"x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"]]; }
+- (void)openAccessibility { [NSWorkspace.sharedWorkspace openURL:[NSURL URLWithString:@"x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"]]; }
+- (void)openDisplays { [NSWorkspace.sharedWorkspace openURL:[NSURL URLWithString:@"x-apple.systempreferences:com.apple.Displays-Settings.extension"]]; }
+- (void)setText:(NSMenuItem *)item {
+    [NSUserDefaults.standardUserDefaults setObject:item.representedObject forKey:@"text"];
+    for (NSMenuItem *other in item.menu.itemArray) other.state = other == item ? NSControlStateValueOn : NSControlStateValueOff;
+    Log(@"Text size saved. On the iPhone tap Close, then open the second screen again to apply it.");
+}
+- (void)quit { [NSApp terminate:nil]; }
+@end
+
+static MenuTarget *gMenuTarget;
+
+static void InstallMenuBarItem(void) {
+    gMenuTarget = [MenuTarget new];
+    gStatusItem = [NSStatusBar.systemStatusBar statusItemWithLength:NSVariableStatusItemLength];
+    NSImage *icon = [NSImage imageWithSystemSymbolName:@"iphone.gen3.landscape" accessibilityDescription:@"ScreenLink"] ?: [NSImage imageWithSystemSymbolName:@"iphone" accessibilityDescription:@"ScreenLink"];
+    if (icon) gStatusItem.button.image = icon; else gStatusItem.button.title = @"ScreenLink";
+    NSMenu *menu = [NSMenu new];
+    [menu addItemWithTitle:@"ScreenLink Sender: iPhone as second screen" action:nil keyEquivalent:@""];
+    gStatusLine = [menu addItemWithTitle:@"Starting…" action:nil keyEquivalent:@""];
+    [menu addItem:NSMenuItem.separatorItem];
+    NSMenuItem *text = [menu addItemWithTitle:@"Text size on iPhone" action:nil keyEquivalent:@""];
+    NSMenu *sizes = [NSMenu new]; NSString *current = [NSUserDefaults.standardUserDefaults stringForKey:@"text"] ?: @"medium";
+    for (NSString *size in @[@"small", @"medium", @"large"]) {
+        NSMenuItem *item = [sizes addItemWithTitle:size.capitalizedString action:@selector(setText:) keyEquivalent:@""];
+        item.target = gMenuTarget; item.representedObject = size; item.state = [size isEqualToString:current] ? NSControlStateValueOn : NSControlStateValueOff;
+    }
+    text.submenu = sizes;
+    NSArray *links = @[@[@"Arrange displays…", @"openDisplays"], @[@"Allow screen recording…", @"openScreenRecording"], @[@"Allow touch control (Accessibility)…", @"openAccessibility"]];
+    for (NSArray *link in links) [menu addItemWithTitle:link[0] action:NSSelectorFromString(link[1]) keyEquivalent:@""].target = gMenuTarget;
+    [menu addItem:NSMenuItem.separatorItem];
+    [menu addItemWithTitle:@"Quit ScreenLink Sender" action:@selector(quit) keyEquivalent:@"q"].target = gMenuTarget;
+    gStatusItem.menu = menu;
+}
+
 #pragma mark - main
 
 int main(int argc, const char **argv) {
@@ -556,8 +618,10 @@ int main(int argc, const char **argv) {
         SenderOptions options;
         if (!ParseOptions(argc, argv, &options)) { PrintUsage(); return 2; }
         [NSApplication sharedApplication];
-        [NSApp setActivationPolicy:NSApplicationActivationPolicyProhibited];
+        [NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];
+        InstallMenuBarItem();
         Sender *sender = [[Sender alloc] initWithOptions:options];
+        [NSNotificationCenter.defaultCenter addObserverForName:NSApplicationWillTerminateNotification object:nil queue:nil usingBlock:^(NSNotification *n) { (void)n; [sender shutdown]; }];
         [sender start];
         signal(SIGINT, SIG_IGN); signal(SIGTERM, SIG_IGN);
         NSMutableArray *sources = [NSMutableArray array];

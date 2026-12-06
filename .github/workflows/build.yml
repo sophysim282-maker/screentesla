@@ -15,11 +15,17 @@ jobs:
         run: brew install xcodegen autoconf automake libtool
       - name: Build
         run: bash tools/build.sh
-      - uses: actions/upload-artifact@v4
+      - name: Upload Mac app
+        uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ScreenLink-AirPlay-Lab
+          name: ScreenLink-Sender-Mac-app
+          path: build/ScreenLink-Sender-Mac.zip
+      - name: Upload iPhone app
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ScreenLink-iPhone-app
           path: |
             build/*.ipa
-            build/screenlink-sender
             build/xcodebuild.log
