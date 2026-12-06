@@ -12,6 +12,7 @@
 #import <VideoToolbox/VideoToolbox.h>
 #import <arpa/inet.h>
 #import <ifaddrs.h>
+#import <net/if.h>
 #import <stdatomic.h>
 #import "SLDisplayProtocol.h"
 
