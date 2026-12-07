@@ -85,6 +85,25 @@ main{padding:18px max(4vw,16px) 40px 28px;border-left:1px solid var(--line)}
 .forms div{display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--mute);gap:3px;width:70px}
 .forms svg{width:40px;height:40px;color:var(--ink)}
 .hide{display:none!important}
+.d{grid-template-columns:116px minmax(0,1fr)!important}
+.form .pic{width:112px!important;height:86px!important;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,var(--bg))!important}
+.form .pic svg,.mp svg{width:100%;height:100%}
+.forms div{width:112px}.forms .mp{width:104px;height:80px;border-radius:12px;background:var(--soft)}
+.flash .face .mp{width:220px;height:165px;background:#fff;border-radius:18px;padding:6px}
+.flash .face .mp svg{width:100%;height:100%}
+.stp{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.stp a{display:flex;flex-direction:column;align-items:center;width:100px;font-size:12px;color:var(--ink);text-decoration:none;background:var(--bg);border-radius:10px;padding:3px 2px}
+.stp a .mp{width:94px;height:72px}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px) minmax(0,1fr);gap:18px;align-items:center}
+.body .fig2{position:relative;aspect-ratio:300/560;max-height:640px;margin:0 auto;width:100%}
+.body .fig2 svg{position:absolute;inset:0;width:100%;height:100%}
+.bl{display:grid;gap:6px;list-style:none;margin:0;padding:0}
+.bl button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:var(--soft);color:var(--ink);border-radius:12px;padding:6px 10px 6px 6px;font:600 14px/1.25 "Kantumruy Pro",sans-serif;text-align:left;cursor:pointer;min-height:44px}
+.bl button i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:14px}
+.bl button small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.bm{cursor:pointer}.bm:hover circle{stroke-width:4}
+@media(max-width:860px){.body{grid-template-columns:1fr 1fr}.body .fig2{grid-column:1/-1;grid-row:1;max-width:330px}}
+@media(max-width:600px){.d{grid-template-columns:92px minmax(0,1fr)!important}.form .pic{width:90px!important;height:70px!important}.body{grid-template-columns:1fr}}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .jump a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:5px 12px 5px 5px;border-radius:999px;background:var(--soft);min-height:40px}
 .jump a span{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center}.jump a svg{width:20px;height:20px}
@@ -166,11 +185,18 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f5f9"/><stop offset=".5" stop-color="#cbd5e1"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient>
+<linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#bae6fd"/></linearGradient>
+<linearGradient id="tubeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f1f5f9"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient>
+<radialGradient id="tabg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="skin" x1="0" x2="1"><stop offset="0" stop-color="#f5d0b0"/><stop offset=".5" stop-color="#fbe0c8"/><stop offset="1" stop-color="#eebf98"/></linearGradient>
+</defs></svg>
 <div class="top">
 <div class="logo"><svg class="i" viewBox="0 0 48 48" width="50" height="50" style="color:#fff;stroke-width:3"><path d="M19 6h10v13h13v10H29v13H19V29H6V19h13z"/></svg></div>
 <div><h1>Cambodia medicine handbook</h1><div class="kh">សៀវភៅថ្នាំ ដែលប្រើញឹកញាប់នៅកម្ពុជា</div><p>Every common medicine by group, with a picture, the dose, what to watch for, and a short note to help you remember it.</p></div>
 <div class="find"><input id="q" type="search" placeholder="Search: Panadol, dengue, cough, malaria…" aria-label="Search medicines" autocomplete="off"><span id="count"></span>
-<span class="links"><a href="#start">How to use</a><a href="#steps-tx">First → next</a><a href="#map">Group map</a><a href="#protocols">Quick protocols</a><a href="#practice">Practise</a><a href="#tricks">Name tricks</a><a href="#danger">Danger list</a><a href="#sources">Sources</a></span></div>
+<span class="links"><a href="#start">How to use</a><a href="#body">Body map</a><a href="#steps-tx">First → next</a><a href="#map">Group map</a><a href="#protocols">Quick protocols</a><a href="#practice">Practise</a><a href="#tricks">Name tricks</a><a href="#danger">Danger list</a><a href="#sources">Sources</a></span></div>
 </div>
 <div class="book">
 <nav class="tabs" id="nav" aria-label="Medicine groups"><button class="gbtn" id="gbtn" aria-expanded="false" aria-controls="tabs"><span class="ic" id="gic"></span><span><small>Medicine group</small><b id="gname">All groups</b></span><span class="arr">▾</span></button><div class="tlist" id="tabs"></div></nav>
@@ -187,6 +213,9 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section class="sec" id="steps-tx"><h2>What first, what next: treatment steps</h2><p class="sub">For a real patient: start at step 1. Move to the next step only if the yellow “if” happens. Red = send to hospital. Use these to study too — cover the steps and say them from memory.</p>
 <div class="jump" id="ljump"></div><div class="lad" id="lad"></div></section>
 
+<section class="sec" id="body"><h2>Body map: where each group works</h2><p class="sub">Each number on the body is one medicine group, in its own colour. Tap a number or a name to open that group.</p>
+<div class="body"><ul class="bl" id="bl1"></ul><div class="fig2" id="bodyfig"></div><ul class="bl" id="bl2"></ul></div></section>
+
 <section class="sec" id="map"><h2>Picture map of medicine groups</h2><p class="sub">One colour and one picture for each group. Look at the picture, remember what it treats. Tap a group to open it.</p><div class="map" id="gmap"></div></section>
 
 <section class="sec" id="protocols"><h2>Quick protocols for Cambodia</h2><p class="sub">The illnesses seen every day here, and what to give first. National programmes: CNM (malaria), CENAT (TB), NCHADS (HIV), Institut Pasteur du Cambodge (rabies).</p><div class="proto" id="proto"></div></section>
@@ -194,7 +223,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section class="sec" id="practice"><h2>Practise: flash cards</h2><p class="sub">Look at the picture and the name. Say what it is for, then show the answer.</p><div class="flash" id="flash"></div></section>
 
 <section class="sec" id="medicines"><h2>All medicines</h2>
-<p class="sub">Adult doses unless marked. Child doses are per kg of body weight.</p>
+<p class="sub">Adult doses unless marked. Child doses are per kg of body weight. Each picture shows the medicine’s form (tablet, capsule, injection…); colours are examples — real products look different by brand, so always read the box.</p>
 <div class="legend"><span><b style="background:var(--g)">U</b>Used for</span><span><b style="background:#2f6fd6">D</b>Dose</span><span><b style="background:var(--red)">!</b>Watch out</span><span style="font-family:Caveat,cursive;font-size:20px;color:var(--pen)">blue pen = memory note</span></div>
 <div class="forms" id="forms"></div>
 <div id="list"></div>
@@ -569,14 +598,35 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const sv=(p,v=48)=>`<svg class="i" viewBox="0 0 ${v} ${v}" aria-hidden="true">${p}</svg>`;
 const gmap=Object.fromEntries(G.map(g=>[g.id,g]));
 const $=id=>document.getElementById(id);
+const sn=n=>n.replace(/\s*\(.*?\)/g,"").split(/ \+ | \/ /)[0];
+const lab=n=>{const t=sn(n);return esc(t.length>12?t.slice(0,11)+".":t)};
+const TCOL={Paracetamol:"#ffffff",Ibuprofen:"#f9a8d4",Diclofenac:"#f59e0b",Aspirin:"#ffffff",Meloxicam:"#fef08a",Ferrous:"#9a3412",Folic:"#facc15",Thiamine:"#fca5a5","Vitamin B":"#dc2626","Vitamin C":"#fb923c",Metformin:"#ffffff",Gliclazide:"#ffffff",Atorvastatin:"#ffffff",Amlodipine:"#ffffff",Prednisolone:"#ffffff",Dexamethasone:"#ffffff",Albendazole:"#fde68a",Mebendazole:"#fdba74",Praziquantel:"#ffffff",Levothyroxine:"#e9d5ff",Warfarin:"#fecaca",Bisacodyl:"#fde047","Artesunate +":"#ffffff",Primaquine:"#fb923c",Rifampicin:"#dc2626",RHZE:"#b91c1c",Ethambutol:"#fef3c7",Cetirizine:"#ffffff",Loratadine:"#ffffff",Chlorphenamine:"#fde047"};
+const CCOL={Amoxicillin:["#991b1b","#facc15"],Cloxacillin:["#1e3a8a","#fb923c"],Cefalexin:["#15803d","#e5e7eb"],Doxycycline:["#14532d","#86efac"],Omeprazole:["#9d174d","#f9a8d4"],Esomeprazole:["#7e22ce","#e9d5ff"],Fluconazole:["#1d4ed8","#ffffff"],Tramadol:["#166534","#fde047"],Fluoxetine:["#065f46","#fef08a"],Aciclovir:["#1e40af","#bfdbfe"],"Vitamin A":["#b45309","#fde68a"]};
+const INH={Salbutamol:"#2563eb",Beclomethasone:"#92400e",Budesonide:"#b91c1c"};
+const pick=(m,n,d)=>{const k=Object.keys(m).find(k=>n.startsWith(k));return k?m[k]:d};
+const dk=c=>"color-mix(in srgb,"+c+" 70%,#000)";
+const tabs=(c,x,y)=>`<circle cx="${x}" cy="${y}" r="10.5" fill="#fff" fill-opacity=".55" stroke="#94a3b8"/><circle cx="${x}" cy="${y}" r="8" fill="${c}" stroke="${c==="#ffffff"?"#cbd5e1":dk(c)}" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="8" fill="url(#tabg)"/>`;
+const capP=(a,b,x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-13" y="-5.5" width="26" height="11" rx="5.5" fill="${b}" stroke="#64748b" stroke-width=".8"/><path d="M-13 0a5.5 5.5 0 0 1 5.5-5.5H0v11h-7.5A5.5 5.5 0 0 1-13 0z" fill="${a}"/><rect x="-9" y="-3.5" width="18" height="2" rx="1" fill="#fff" opacity=".55"/></g>`;
+function medPic(d,g){const n=d[1],f=formOf(n),c=g.c,L=lab(n);let b="";
+ const shadow=`<ellipse cx="60" cy="84" rx="48" ry="4" fill="#000" opacity=".08"/>`;
+ if(f==="tab"){const t=pick(TCOL,n,"#ffffff");b=`<rect x="6" y="12" width="76" height="58" rx="8" fill="url(#foil)" stroke="#94a3b8"/>${[22,44,66].map(x=>tabs(t,x,30)+tabs(t,x,52)).join("")}<g transform="translate(98 56)"><circle r="15" fill="${t}" stroke="${t==="#ffffff"?"#94a3b8":dk(t)}" stroke-width="1.5"/><circle r="15" fill="url(#tabg)"/><path d="M-11 0h22" stroke="${t==="#ffffff"?"#94a3b8":dk(t)}" stroke-width="1.6"/></g><text x="44" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">${L}</text>`}
+ else if(f==="cap"){const [a,bb]=pick(CCOL,n,[c,"#ffffff"]);b=`<rect x="6" y="12" width="76" height="58" rx="8" fill="url(#foil)" stroke="#94a3b8"/>${[24,50].map(x=>capP(a,bb,x,28,0)+capP(a,bb,x,52,0)).join("")}${capP(a,bb,98,50,-55).replace('rx="5.5"','rx="5.5"')}<text x="44" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">${L}</text>`}
+ else if(f==="inj"){b=`<rect x="12" y="30" width="28" height="48" rx="6" fill="url(#glass)" stroke="#94a3b8" stroke-width="1.5"/><rect x="13" y="50" width="26" height="27" rx="5" fill="${c}" opacity=".35"/><rect x="16" y="20" width="20" height="12" rx="3" fill="${c}"/><rect x="12" y="44" width="28" height="12" fill="#fff" stroke="#cbd5e1"/><text x="26" y="53" text-anchor="middle" font-size="6.5" font-weight="700" fill="#334155">${L.slice(0,8)}</text><g transform="rotate(-28 80 48)"><rect x="52" y="41" width="46" height="14" rx="3" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/><rect x="53" y="42" width="26" height="12" fill="${c}" opacity=".45"/><path d="M98 48h16M44 48h8M44 41v14M58 41v5M66 41v5M74 41v5M82 41v5M90 41v5" stroke="#64748b" stroke-width="1.4"/></g>`}
+ else if(f==="tube"){b=`<path d="M8 28l6 4v24l-6 4z" fill="#cbd5e1" stroke="#94a3b8"/><path d="M14 30h66l8 6v16l-8 6H14z" fill="url(#tubeg)" stroke="#94a3b8"/><rect x="22" y="34" width="52" height="20" rx="3" fill="${c}"/><text x="48" y="48" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">${L}</text><rect x="88" y="36" width="10" height="16" fill="#e2e8f0" stroke="#94a3b8"/><rect x="98" y="33" width="16" height="22" rx="3" fill="${c}"/><path d="M16 33h60" stroke="#fff" stroke-width="2" opacity=".8"/>`}
+ else if(f==="inh"){const k=pick(INH,n,c);b=`<rect x="34" y="6" width="30" height="38" rx="7" fill="url(#foil)" stroke="#94a3b8"/><path d="M30 36h38v24h22a8 8 0 0 1 8 8v12H30z" fill="${k}" stroke="${dk(k)}" stroke-width="1.5"/><path d="M36 40v30" stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"/><rect x="70" y="66" width="24" height="10" rx="3" fill="${dk(k)}"/><text x="49" y="26" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155">${L.slice(0,9)}</text>`}
+ else if(f==="drop"){b=`<path d="M40 8l6 14h-12z" fill="#e2e8f0" stroke="#94a3b8"/><rect x="31" y="20" width="18" height="10" rx="2" fill="${c}"/><rect x="24" y="30" width="32" height="48" rx="7" fill="url(#glass)" stroke="#94a3b8" stroke-width="1.5"/><rect x="24" y="44" width="32" height="20" fill="${c}"/><text x="40" y="57" text-anchor="middle" font-size="6.5" font-weight="700" fill="#fff">${L.slice(0,9)}</text><path d="M80 30c0 0-10 12-10 18a10 10 0 0 0 20 0c0-6-10-18-10-18z" fill="#38bdf8" opacity=".85"/><path d="M76 46a4 4 0 0 0 4 4" stroke="#fff" stroke-width="2" fill="none"/>`}
+ else if(f==="syr"){b=`<rect x="30" y="8" width="22" height="12" rx="3" fill="${c}"/><path d="M33 20h16v8l8 8v42H25V36l8-8z" fill="#b45309" fill-opacity=".85" stroke="#78350f" stroke-width="1.2"/><rect x="27" y="44" width="28" height="22" rx="2" fill="#fff"/><text x="41" y="58" text-anchor="middle" font-size="6.5" font-weight="700" fill="#334155">${L.slice(0,9)}</text><path d="M31 32v40" stroke="#fff" stroke-width="2.5" opacity=".4"/><path d="M70 50h24l-3 26H73z" fill="url(#glass)" stroke="#94a3b8"/><path d="M71.5 62h21l-1.5 14H73z" fill="${c}" opacity=".5"/><path d="M75 56h4M75 64h4M75 72h4" stroke="#64748b"/>`}
+ else {b=`<path d="M14 12l4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4v62l-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4z" fill="#fff" stroke="#94a3b8"/><rect x="16" y="24" width="48" height="22" fill="${c}"/><text x="40" y="38" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">${L.slice(0,10)}</text><path d="M22 54h36M22 61h26" stroke="#94a3b8" stroke-width="2"/><path d="M76 36h30l-4 42H80z" fill="url(#glass)" stroke="#94a3b8" stroke-width="1.5"/><path d="M77.5 50h27l-2.7 28H80.2z" fill="#38bdf8" opacity=".45"/>`}
+ return `<span class="mp"><svg viewBox="0 0 120 90" role="img" aria-label="${esc(FI[f][0]+" of "+sn(n))}">${shadow}${b}</svg></span>`;}
 
 $("tabs").innerHTML=`<button class="tab" data-g="all" aria-pressed="true" style="--c:#1c2320"><span class="ic" style="background:#0b8a54">${sv('<path d="M19 6h10v13h13v10H29v13H19V29H6V19h13z"/>')}</span>All groups</button>`+G.map(g=>`<button class="tab" data-g="${g.id}" aria-pressed="false" style="--c:${g.c}"><span class="ic">${sv(IC[g.id])}</span>${esc(g.n)}</button>`).join("");
 
 $("proto").innerHTML=P.map((p,i)=>`<div class="pc" style="--c:${PC[i]}"><header><span class="pic">${sv(IC[PI[i]])}</span><h3>${esc(p[0])}</h3></header><ul>${p[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 
-$("forms").innerHTML=Object.values(FI).map(f=>`<div>${sv(f[1],40)}${f[0]}</div>`).join("");
+const FX={tab:"Paracetamol",cap:"Amoxicillin",inj:"Ceftriaxone",tube:"Clotrimazole",inh:"Salbutamol",drop:"Chloramphenicol",syr:"Lactulose",sac:"Oral rehydration"};
+$("forms").innerHTML=Object.keys(FI).map(k=>{const d=D.find(d=>d[1].startsWith(FX[k]));return `<div>${medPic(d,gmap[d[0]])}${FI[k][0]}</div>`}).join("");
 
-$("list").innerHTML=G.map(g=>`<section class="grp" id="g-${g.id}" style="--c:${g.c};margin-bottom:34px"><div class="gh"><span class="big">${sv(IC[g.id])}</span><div><h2>${esc(g.n)}</h2><div class="kh">${esc(g.k)}</div></div></div><p class="rule">${esc(g.t)}</p><div class="entries">${D.filter(d=>d[0]===g.id).map(d=>{const f=FI[formOf(d[1])];return `<article class="d" data-s="${esc((d[1]+" "+d[2]+" "+d[3]+" "+g.n+" "+g.k).toLowerCase())}"><div class="form"><span class="pic">${sv(f[1],40)}</span><small>${f[0]}</small></div><div><h3>${esc(d[1])}</h3><div class="br">${esc(d[2])}</div><div class="row u"><b>U</b><span>${esc(d[3])}</span></div><div class="row o"><b>D</b><span>${esc(d[4])}</span></div><div class="row w"><b>!</b><span>${esc(d[5])}</span></div><div class="note">→ ${esc(d[6])}</div></div></article>`}).join("")}</div></section>`).join("");
+$("list").innerHTML=G.map(g=>`<section class="grp" id="g-${g.id}" style="--c:${g.c};margin-bottom:34px"><div class="gh"><span class="big">${sv(IC[g.id])}</span><div><h2>${esc(g.n)}</h2><div class="kh">${esc(g.k)}</div></div></div><p class="rule">${esc(g.t)}</p><div class="entries">${D.filter(d=>d[0]===g.id).map(d=>{const f=FI[formOf(d[1])];return `<article class="d" data-s="${esc((d[1]+" "+d[2]+" "+d[3]+" "+g.n+" "+g.k).toLowerCase())}"><div class="form"><span class="pic">${medPic(d,g)}</span><small>${f[0]}</small></div><div><h3>${esc(d[1])}</h3><div class="br">${esc(d[2])}</div><div class="row u"><b>U</b><span>${esc(d[3])}</span></div><div class="row o"><b>D</b><span>${esc(d[4])}</span></div><div class="row w"><b>!</b><span>${esc(d[5])}</span></div><div class="note">→ ${esc(d[6])}</div></div></article>`}).join("")}</div></section>`).join("");
 
 $("suffix").innerHTML=S.map((s,i)=>`<tr style="--c:${G[i%G.length].c}"><td>${esc(s[0])}</td><td>${esc(s[1])}</td><td>${esc(s[2])}</td><td>${esc(s[3])}</td></tr>`).join("");
 $("dang").innerHTML=X.map(x=>`<tr><td><b style="color:var(--red)">${esc(x[0])}</b></td><td>${esc(x[1])}</td></tr>`).join("");
@@ -651,6 +701,41 @@ const L=[
 const SC=["#2f9e44","#f59f00","#e8590c","#e03131"];
 $("ljump").innerHTML=L.map((l,i)=>`<a href="#tx-${i}" style="--c:${l[2]}"><span>${sv(IC[l[1]])}</span>${esc(l[0])}</a>`).join("");
 $("lad").innerHTML=L.map((l,i)=>`<article class="lc" id="tx-${i}" style="--c:${l[2]}"><header><span class="pic">${sv(IC[l[1]])}</span><h3>${esc(l[0])}</h3></header>${l[3].map((st,j)=>{const last=j===l[3].length-1,c=last&&/hospital|refer|anaphylaxis/i.test(st[0])?SC[3]:SC[Math.min(j,2)];return `<div class="step" style="--sc:${c}"><span class="no">${j+1}</span><div class="tx"><small>${j===0?"Start here":last&&c===SC[3]?"Send to hospital":"Next step"}</small>${esc(st[0])}</div></div>${st[1]?`<div class="up"><b>↓</b><span>if ${esc(st[1])}</span></div>`:""}`}).join("")}${l[4].length?`<div style="margin-top:8px">${badge(l[4])}</div>`:""}</article>`).join("");
+document.querySelectorAll("#lad .step .tx").forEach(tx=>{const t=" "+tx.querySelector("small").nextSibling.textContent.toLowerCase().replace(/\b(no|not|never|stop)\b[^.;:,—]*/g," ");const hits=[];D.forEach(d=>{const k=sn(d[1]).toLowerCase();const pl=d[1].replace(/\(.*?\)/g,"").split(" + ");const ok2=pl.length<2||t.includes(pl[1].trim().toLowerCase().slice(0,6));if(k.length>3&&ok2&&t.includes(k)&&!hits.some(h=>sn(h[1])===sn(d[1])))hits.push(d)});if(/\bzinc\b/.test(t)){const z=D.find(d=>d[1].startsWith("Zinc"));if(!hits.includes(z))hits.push(z)}if(/\bors\b/.test(t)){const o=D.find(d=>d[1].startsWith("Oral rehydration"));if(!hits.includes(o))hits.unshift(o)}
+ if(hits.length)tx.insertAdjacentHTML("beforeend",`<div class="stp">${hits.slice(0,4).map(d=>`<a href="#${did(d[1])}">${medPic(d,gmap[d[0]])}${esc(sn(d[1]))}</a>`).join("")}</div>`)});
+const BODY={neuro:[150,50],skin:[128,82],pain:[196,30],pen:[150,124],resp:[182,172],tb:[118,172],hiv:[86,152],cv:[154,212],dm:[124,248],gi:[184,246],worm:[146,280],abx:[226,268],wom:[150,306],vit:[184,410],ster:[246,232],oth:[112,532],fv:[44,338],mal:[30,232],em:[262,60]};
+$("bodyfig").innerHTML=`<svg viewBox="0 0 300 560" role="img" aria-label="Body map of medicine groups">
+<g stroke="#d9a47c" stroke-width="2" fill="url(#skin)">
+<path d="M98 142c-14 4-22 14-26 30l-24 128c-2 10 2 16 8 18 6 1 11-3 13-12l22-108" stroke-linejoin="round"/>
+<path d="M202 142c14 4 22 14 26 30l24 128c2 10-2 16-8 18-6 1-11-3-13-12l-22-108"/>
+<path d="M118 300l-8 210c0 10 4 16 12 16h14l8-140 6-40 6 40 8 140h14c8 0 12-6 12-16l-8-210z"/>
+<path d="M96 140c18-10 36-14 54-14s36 4 54 14l10 22-8 140c-30 12-82 12-112 0l-8-140z"/>
+<rect x="136" y="104" width="28" height="30" rx="8"/>
+<ellipse cx="150" cy="68" rx="44" ry="50"/></g>
+<ellipse cx="96" cy="530" rx="20" ry="9" fill="#eebf98"/><ellipse cx="204" cy="530" rx="20" ry="9" fill="#eebf98"/>
+<path d="M118 42c6-14 20-22 32-22s26 8 32 22c4 10 2 22-4 28-8-6-20-8-28-8s-20 2-28 8c-6-6-8-18-4-28z" fill="#f9a8d4" stroke="#db2777" stroke-width="1.5"/>
+<path d="M134 38c4 4 4 10 0 14M150 30v30M166 38c-4 4-4 10 0 14" stroke="#db2777" stroke-width="1.5" fill="none"/>
+<ellipse cx="134" cy="82" rx="7" ry="5" fill="#fff" stroke="#475569"/><circle cx="134" cy="82" r="2.6" fill="#1e293b"/><ellipse cx="166" cy="82" rx="7" ry="5" fill="#fff" stroke="#475569"/><circle cx="166" cy="82" r="2.6" fill="#1e293b"/>
+<path d="M138 100q12 8 24 0" stroke="#b45309" stroke-width="2" fill="none"/>
+<path d="M120 150c-14 4-22 26-22 48 0 14 6 22 16 22 12 0 18-8 18-22v-40c0-6-4-9-12-8z" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M180 150c14 4 22 26 22 48 0 14-6 22-16 22-12 0-18-8-18-22v-40c0-6 4-9 12-8z" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M150 136v14M150 150l-12 8M150 150l12 8" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<path d="M152 222s-16-10-16-20a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 10-16 20-16 20z" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+<path d="M168 232c14-4 30 0 30 14s-12 22-26 20c-10-1-14-8-10-14 4-5 10-4 10-10 0-4-4-6-4-10z" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+<path d="M112 240c6-4 22-6 34-2" stroke="#a16207" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75"/>
+<path d="M122 262c0-6 56-6 56 0v26c0 6-56 6-56 0z" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+<path d="M128 268c8 0 8 8 16 8s8-8 16-8 8 8 16 8M128 280c8 0 8 8 16 8s8-8 16-8 8 8 16 8" stroke="#c2410c" stroke-width="1.5" fill="none"/>
+<ellipse cx="150" cy="306" rx="12" ry="9" fill="#fde68a" stroke="#ca8a04" stroke-width="1.5"/>
+<path d="M174 360l6 120" stroke="#e5e7eb" stroke-width="9" stroke-linecap="round"/><path d="M126 360l-6 120" stroke="#e5e7eb" stroke-width="9" stroke-linecap="round"/>
+<g transform="translate(30 216)"><ellipse cx="0" cy="0" rx="3" ry="9" fill="#374151"/><ellipse cx="-8" cy="-6" rx="8" ry="3" fill="#cbd5e1" opacity=".9" transform="rotate(-25)"/><ellipse cx="8" cy="-6" rx="8" ry="3" fill="#cbd5e1" opacity=".9" transform="rotate(25)"/><path d="M0 -9l6 -8M-2 4l-6 7M2 4l6 7M-2 0l-7 2M2 0l7 2" stroke="#374151" stroke-width="1.3"/></g>
+<g fill="#86efac" stroke="#15803d"><circle cx="230" cy="250" r="5"/><circle cx="240" cy="258" r="4"/><circle cx="224" cy="262" r="3.5"/></g>
+${G.map((g,i)=>{const [x,y]=BODY[g.id];return `<g class="bm" data-g="${g.id}" tabindex="0" role="button" aria-label="${esc(g.n)}"><circle cx="${x}" cy="${y}" r="13" fill="${g.c}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Kantumruy Pro,sans-serif">${i+1}</text></g>`}).join("")}</svg>`;
+const BW={pain:"Head, fever, whole body",pen:"Throat, ears, chest, skin",abx:"Gut, urine, blood",mal:"Blood — from mosquito bite",tb:"Lungs (and glands)",hiv:"Immune system, blood",fv:"Skin, mouth, nails; virus",worm:"Gut and liver",gi:"Stomach and intestines",cv:"Heart and blood vessels",dm:"Pancreas — blood sugar",resp:"Airways and nose",ster:"Swelling anywhere",vit:"Blood, bones, nerves",neuro:"Brain and nerves",wom:"Womb, birth, pregnancy",skin:"Skin, eyes, ears",oth:"Joints (gout), thyroid, bladder",em:"Whole body — life-saving"};
+const bl=(arr,off)=>arr.map((g,i)=>`<li><button data-g="${g.id}" style="--c:${g.c}"><i>${i+off}</i><span>${esc(g.n)}<small>${esc(BW[g.id])}</small></span></button></li>`).join("");
+$("bl1").innerHTML=bl(G.slice(0,10),1);$("bl2").innerHTML=bl(G.slice(10),11);
+const openG=id=>document.querySelector(`.tab[data-g="${id}"]`).click();
+document.getElementById("body").addEventListener("click",e=>{const t=e.target.closest("[data-g]");if(t)openG(t.dataset.g)});
+document.getElementById("body").addEventListener("keydown",e=>{const t=e.target.closest(".bm");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openG(t.dataset.g)}});
 const ST=[
 ["ask","#1c7ed6","Ask","Age, weight, pregnant or breastfeeding, allergies, other medicines, kidney or liver disease.","សួរ៖ អាយុ ទម្ងន់ មានផ្ទៃពោះ អាឡែស៊ី"],
 ["find","#e8590c","Find the illness","Check “Quick protocols” or search the illness. It tells you which group to use.","រកជំងឺ"],
@@ -663,7 +748,7 @@ $("gmap").innerHTML=G.map(g=>`<button class="tile" data-g="${g.id}" style="--c:$
 $("gmap").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t)document.querySelector(`.tab[data-g="${t.dataset.g}"]`).click();});
 let fi=0,shown=false;
 const flash=()=>{const d=D[fi],g=gmap[d[0]],f=FI[formOf(d[1])];const el=$("flash");el.style.setProperty("--c",g.c);
-el.innerHTML=`<div class="face">${sv(IC[g.id])}<h3>${esc(d[1])}</h3><div>${f[0]} · ${esc(g.n)}</div></div><div class="back"><div class="${shown?"":"hidden-ans"}" aria-hidden="${!shown}"><div class="row u"><b>U</b><span>${esc(d[3])}</span></div><div class="row w"><b>!</b><span>${esc(d[5])}</span></div><div class="note">→ ${esc(d[6])}</div></div><div class="btns"><button class="btn main" id="fs">${shown?"Hide answer":"Show answer"}</button><button class="btn" id="fn">Next card</button></div></div>`;
+el.innerHTML=`<div class="face">${medPic(d,g)}<h3>${esc(d[1])}</h3><div>${f[0]} · ${esc(g.n)}</div></div><div class="back"><div class="${shown?"":"hidden-ans"}" aria-hidden="${!shown}"><div class="row u"><b>U</b><span>${esc(d[3])}</span></div><div class="row w"><b>!</b><span>${esc(d[5])}</span></div><div class="note">→ ${esc(d[6])}</div></div><div class="btns"><button class="btn main" id="fs">${shown?"Hide answer":"Show answer"}</button><button class="btn" id="fn">Next card</button></div></div>`;
 $("fs").onclick=()=>{shown=!shown;flash()};$("fn").onclick=()=>{fi=Math.floor(Math.random()*D.length);shown=false;flash()};};
 fi=Math.floor(Math.random()*D.length);flash();
 
