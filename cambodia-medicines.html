@@ -85,6 +85,7 @@ main{padding:18px max(4vw,16px) 40px 28px;border-left:1px solid var(--line)}
 .forms div{display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--mute);gap:3px;width:70px}
 .forms svg{width:40px;height:40px;color:var(--ink)}
 .hide{display:none!important}
+.gbtn{display:none}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
 .st{position:relative;padding:16px;border-radius:16px;background:var(--soft);border-top:6px solid var(--c)}
 .st .pic{width:64px;height:64px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;margin-bottom:10px}
@@ -112,10 +113,19 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .empty{padding:30px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:14px}
 footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
 .scroll{overflow-x:auto}html{scroll-padding-top:20px}
-@media(max-width:860px){.book{display:block}.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;max-height:none;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
-.tab{flex:none;width:auto;border-radius:999px;padding:4px 14px 4px 4px;background:var(--soft)}.tab .ic{border-radius:50%;width:32px;height:32px}
-main{border:0;padding:18px 16px 40px}html{scroll-padding-top:70px}}
-@media(max-width:600px){.flash{grid-template-columns:1fr}.gh .big{width:60px;height:60px}.gh .big svg{width:40px;height:40px}.logo{width:60px;height:60px}
+@media(max-width:860px){.book{display:block}
+.tabs{position:sticky;top:0;z-index:5;max-height:none;overflow:visible;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.gbtn{display:flex;align-items:center;gap:10px;width:100%;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);padding:6px 12px 6px 6px;font:15px "Kantumruy Pro",sans-serif;text-align:left;cursor:pointer;min-height:52px}
+.gbtn .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none}.gbtn .ic svg{width:24px;height:24px}
+.gbtn small{display:block;font-size:12px;color:var(--mute);line-height:1.1}.gbtn b{font-size:16px}
+.gbtn .arr{margin-left:auto;font-size:20px;transition:transform .2s}
+.tabs.open .gbtn .arr{transform:rotate(180deg)}
+.tlist{display:none}
+.tabs.open .tlist{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;max-height:70vh;overflow-y:auto;padding-bottom:4px}
+.tab{border-radius:10px;padding:4px 8px 4px 4px;background:var(--soft);font-size:14px;line-height:1.2}
+.tab .ic{width:34px;height:34px}
+main{border:0;padding:18px 16px 40px}html{scroll-padding-top:80px}}
+@media(max-width:600px){.top{grid-template-columns:1fr;gap:12px}.logo{width:52px!important;height:52px!important}.logo svg{width:34px;height:34px}h1{font-size:30px}.flash{grid-template-columns:1fr}.gh .big{width:60px;height:60px}.gh .big svg{width:40px;height:40px}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400;font-size:13px}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.flash .face svg{transition:transform .3s}.flash:hover .face svg{transform:rotate(-8deg) scale(1.05)}}
 </style>
@@ -129,7 +139,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <span class="links"><a href="#start">How to use</a><a href="#map">Group map</a><a href="#protocols">Quick protocols</a><a href="#practice">Practise</a><a href="#tricks">Name tricks</a><a href="#danger">Danger list</a></span></div>
 </div>
 <div class="book">
-<nav class="tabs" id="tabs" aria-label="Medicine groups"></nav>
+<nav class="tabs" id="nav" aria-label="Medicine groups"><button class="gbtn" id="gbtn" aria-expanded="false" aria-controls="tabs"><span class="ic" id="gic"></span><span><small>Medicine group</small><b id="gname">All groups</b></span><span class="arr">▾</span></button><div class="tlist" id="tabs"></div></nav>
 <main>
 <section class="sec" id="start"><h2>How to use this book</h2><p class="sub">When a patient comes, follow these 5 steps. The pictures and colours are the same everywhere in the book.</p>
 <div class="steps" id="steps"></div>
@@ -557,7 +567,10 @@ const apply=()=>{const q=$("q").value.trim().toLowerCase();let n=0;
 cards.forEach(c=>c.classList.toggle("hide",!!q&&!c.dataset.s.includes(q)));
 secs.forEach(s=>{const vis=(grp==="all"||s.id==="g-"+grp)&&s.querySelector(".d:not(.hide)");s.classList.toggle("hide",!vis);if(vis)n+=s.querySelectorAll(".d:not(.hide)").length;});
 $("count").textContent=n+" of "+D.length+" medicines";$("empty").classList.toggle("hide",n>0);};
-$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;grp=b.dataset.g;
+const nav=$("nav"),setG=b=>{$("gname").textContent=b.textContent;const ic=b.querySelector(".ic");$("gic").innerHTML=ic.innerHTML;$("gic").style.background=b.dataset.g==="all"?"#0b8a54":gmap[b.dataset.g].c;};
+$("gbtn").addEventListener("click",()=>{const o=nav.classList.toggle("open");$("gbtn").setAttribute("aria-expanded",o);});
+setG(document.querySelector('.tab[data-g="all"]'));
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;grp=b.dataset.g;setG(b);nav.classList.remove("open");$("gbtn").setAttribute("aria-expanded","false");
 document.querySelectorAll(".tab").forEach(c=>c.setAttribute("aria-pressed",c===b));apply();
 (grp==="all"?$("medicines"):$("g-"+grp)).scrollIntoView({behavior:"smooth"});});
 $("q").addEventListener("input",apply);
