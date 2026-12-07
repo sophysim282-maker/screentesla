@@ -85,6 +85,25 @@ main{padding:18px max(4vw,16px) 40px 28px;border-left:1px solid var(--line)}
 .forms div{display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--mute);gap:3px;width:70px}
 .forms svg{width:40px;height:40px;color:var(--ink)}
 .hide{display:none!important}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.st{position:relative;padding:16px;border-radius:16px;background:var(--soft);border-top:6px solid var(--c)}
+.st .pic{width:64px;height:64px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;margin-bottom:10px}
+.st .pic svg{width:40px;height:40px}
+.st .num{position:absolute;top:12px;right:14px;font:700 34px "Kantumruy Pro",sans-serif;color:var(--c);opacity:.35}
+.st h3{font-size:18px;margin-bottom:4px}.st p{margin:0;font-size:15px}
+.st .kh{font-size:14px;color:var(--mute);margin-top:4px}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:18px}
+.ht{display:flex;gap:12px;align-items:flex-start;font-size:15px;padding:12px 14px;border:2px dashed var(--line);border-radius:14px}
+.ht b.k{flex:none;min-width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:15px;padding:0 6px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:12px}
+.tile{border:0;text-align:left;cursor:pointer;background:var(--c);color:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;font:15px/1.4 "Kantumruy Pro",sans-serif;min-height:210px;position:relative;overflow:hidden}
+.tile .pic{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.tile .pic svg{width:46px;height:46px}
+.tile h3{font-size:19px}.tile .kh{font-size:14px;opacity:.9}
+.tile .for{background:rgba(255,255,255,.95);color:#1c2320;border-radius:10px;padding:7px 10px;font-size:14px}
+.tile .eg{font-size:13px;opacity:.95}
+.tile .go{position:absolute;top:14px;right:16px;font-size:22px;font-weight:700;opacity:.8}
+@media(prefers-reduced-motion:no-preference){.tile{transition:transform .15s}.tile:hover{transform:translateY(-3px)}}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--mute);font-weight:600}
@@ -107,11 +126,22 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="logo"><svg class="i" viewBox="0 0 48 48" width="50" height="50" style="color:#fff;stroke-width:3"><path d="M19 6h10v13h13v10H29v13H19V29H6V19h13z"/></svg></div>
 <div><h1>Cambodia medicine handbook</h1><div class="kh">សៀវភៅថ្នាំ ដែលប្រើញឹកញាប់នៅកម្ពុជា</div><p>Every common medicine by group, with a picture, the dose, what to watch for, and a short note to help you remember it.</p></div>
 <div class="find"><input id="q" type="search" placeholder="Search: Panadol, dengue, cough, malaria…" aria-label="Search medicines" autocomplete="off"><span id="count"></span>
-<span class="links"><a href="#protocols">Quick protocols</a><a href="#practice">Practise</a><a href="#tricks">Name tricks</a><a href="#danger">Danger list</a></span></div>
+<span class="links"><a href="#start">How to use</a><a href="#map">Group map</a><a href="#protocols">Quick protocols</a><a href="#practice">Practise</a><a href="#tricks">Name tricks</a><a href="#danger">Danger list</a></span></div>
 </div>
 <div class="book">
 <nav class="tabs" id="tabs" aria-label="Medicine groups"></nav>
 <main>
+<section class="sec" id="start"><h2>How to use this book</h2><p class="sub">When a patient comes, follow these 5 steps. The pictures and colours are the same everywhere in the book.</p>
+<div class="steps" id="steps"></div>
+<div class="howto">
+<div class="ht"><b class="k" style="background:#1c2320">Search</b><span>Type any name or illness in the box at the top — “Panadol”, “fever”, “cough”, “malaria”.</span></div>
+<div class="ht"><b class="k" style="background:#e8590c">Tabs</b><span>Tap a coloured group (picture map below, or the tabs on the side) to see only that group.</span></div>
+<div class="ht"><span style="display:flex;gap:4px;flex:none"><b class="k" style="background:var(--g)">U</b><b class="k" style="background:#2f6fd6">D</b><b class="k" style="background:var(--red)">!</b></span><span><b>U</b> what it is used for · <b>D</b> how much to give · <b>!</b> danger, read first.</span></div>
+<div class="ht"><b class="k" style="background:var(--pen);font-family:Caveat,cursive;font-size:20px">pen</b><span>The blue handwriting is the short note to remember. Read it twice, say it once.</span></div>
+</div></section>
+
+<section class="sec" id="map"><h2>Picture map of medicine groups</h2><p class="sub">One colour and one picture for each group. Look at the picture, remember what it treats. Tap a group to open it.</p><div class="map" id="gmap"></div></section>
+
 <section class="sec" id="protocols"><h2>Quick protocols for Cambodia</h2><p class="sub">The illnesses seen every day here, and what to give first. National programmes: CNM (malaria), CENAT (TB), NCHADS (HIV), Institut Pasteur du Cambodge (rabies).</p><div class="proto" id="proto"></div></section>
 
 <section class="sec" id="practice"><h2>Practise: flash cards</h2><p class="sub">Look at the picture and the name. Say what it is for, then show the answer.</p><div class="flash" id="flash"></div></section>
@@ -458,6 +488,13 @@ rice:'<path d="M24 43V17M24 27c-7 0-11-4-11-11 7 0 11 4 11 11zM24 22c7 0 11-4 11
 warn:'<path d="M24 5L45 41H3z"/><path d="M24 18v11"/><circle cx="24" cy="35" r="1.5" fill="currentColor"/>',
 syr:'<path d="M9 39l5-5M14 34l17-17 5 5-17 17zM31 17l5-5 5 5-5 5M35 13l3-3M38 10l3 3M19 29l3 3M23 25l3 3"/>'
 };
+Object.assign(IC,{
+ask:'<path d="M8 10h32v22H22l-9 8v-8H8z"/><path d="M20 17a4 4 0 1 1 5 4c-1 .5-1 1.5-1 3"/><circle cx="24" cy="28" r="1.4" fill="currentColor"/>',
+find:'<circle cx="21" cy="21" r="12"/><path d="M30 30l11 11"/><path d="M16 21h10M21 16v10"/>',
+dose:'<circle cx="17" cy="30" r="10"/><path d="M10 30h14"/><g transform="rotate(-40 32 16)"><rect x="20" y="10" width="24" height="12" rx="6"/><path d="M32 10v12"/></g>',
+talk:'<circle cx="17" cy="15" r="6"/><path d="M6 40c0-7 5-12 11-12s11 5 11 12"/><path d="M30 8h14v11h-7l-5 4v-4h-2z"/>',
+refer:'<path d="M4 32V18h22v14M26 22h9l7 6v4H26"/><circle cx="12" cy="34" r="4"/><circle cx="34" cy="34" r="4"/><path d="M15 21v8M11 25h8"/>'
+});
 const FI={
 tab:['Tablet','<circle cx="20" cy="20" r="13" fill="currentColor" fill-opacity=".18"/><path d="M11 20h18"/>'],
 cap:['Capsule','<g transform="rotate(-40 20 20)"><rect x="4" y="14" width="32" height="12" rx="6"/><path d="M10 14h10v12H10a6 6 0 0 1 0-12z" fill="currentColor"/></g>'],
@@ -497,6 +534,17 @@ $("suffix").innerHTML=S.map((s,i)=>`<tr style="--c:${G[i%G.length].c}"><td>${esc
 $("dang").innerHTML=X.map(x=>`<tr><td><b style="color:var(--red)">${esc(x[0])}</b></td><td>${esc(x[1])}</td></tr>`).join("");
 $("preg").innerHTML=R.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
 
+const ST=[
+["ask","#1c7ed6","Ask","Age, weight, pregnant or breastfeeding, allergies, other medicines, kidney or liver disease.","សួរ៖ អាយុ ទម្ងន់ មានផ្ទៃពោះ អាឡែស៊ី"],
+["find","#e8590c","Find the illness","Check “Quick protocols” or search the illness. It tells you which group to use.","រកជំងឺ"],
+["dose","#2f9e44","Choose & dose","Open the group. Read U, then D. Child dose = mg × weight (kg). Never above max.","ជ្រើសថ្នាំ និងកម្រិតប្រើ"],
+["talk","#7048e8","Tell the patient","How many, how often, how many days, with food or not, and the ! warning in simple words.","ប្រាប់អ្នកជំងឺ"],
+["refer","#e03131","Danger? Send to hospital","Confused, can’t drink, breathing fast, bleeding, fitting, shock, very sick baby → refer now.","សញ្ញាគ្រោះថ្នាក់ → បញ្ជូនទៅមន្ទីរពេទ្យ"]];
+$("steps").innerHTML=ST.map((t,i)=>`<div class="st" style="--c:${t[1]}"><span class="num">${i+1}</span><span class="pic">${sv(IC[t[0]])}</span><h3>${esc(t[2])}</h3><p>${esc(t[3])}</p><div class="kh">${esc(t[4])}</div></div>`).join("");
+const GF={pain:"Headache, fever, toothache, body pain, period pain",pen:"Throat, ear, chest, skin, urine infections; pneumonia; syphilis",abx:"Typhoid, scrub typhus, urine and gut infections, melioidosis",mal:"Fever with chills after the forest — test first",tb:"Cough over 2 weeks, night sweats, weight loss",hiv:"HIV treatment and prevention (PEP, PrEP)",fv:"Ringworm, thrush, itchy rash; herpes, shingles, flu",worm:"Worms in children, liver fluke from raw fish, scabies, lice",gi:"Diarrhoea, vomiting, stomach pain, acid, constipation",cv:"High blood pressure, heart pain, swelling, cholesterol",dm:"High blood sugar; low sugar emergency",resp:"Asthma, wheeze, cough, runny nose, itchy allergy",ster:"Strong allergy, asthma attack, swelling — short use only",vit:"Anaemia, pregnancy, children’s growth, newborn",neuro:"Fits, anxiety, depression, nerve pain, dizziness",wom:"Birth, bleeding after birth, eclampsia, family planning",skin:"Eczema, skin infection, burns, red sticky eyes, ear pus",oth:"Gout, thyroid, men’s urine problems",em:"Severe allergy, poisoning, overdose, snake and dog bites"};
+const short=n=>n.replace(/\s*\(.*?\)/g,"").split(/ \+ | \/ /)[0];
+$("gmap").innerHTML=G.map(g=>`<button class="tile" data-g="${g.id}" style="--c:${g.c}"><span class="go">→</span><span class="pic">${sv(IC[g.id])}</span><h3>${esc(g.n)}</h3><span class="kh">${esc(g.k)}</span><span class="for">For: ${esc(GF[g.id])}</span><span class="eg">e.g. ${D.filter(d=>d[0]===g.id).map(d=>short(d[1])).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3).map(esc).join(" · ")}</span></button>`).join("");
+$("gmap").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t)document.querySelector(`.tab[data-g="${t.dataset.g}"]`).click();});
 let fi=0,shown=false;
 const flash=()=>{const d=D[fi],g=gmap[d[0]],f=FI[formOf(d[1])];const el=$("flash");el.style.setProperty("--c",g.c);
 el.innerHTML=`<div class="face">${sv(IC[g.id])}<h3>${esc(d[1])}</h3><div>${f[0]} · ${esc(g.n)}</div></div><div class="back"><div class="${shown?"":"hidden-ans"}" aria-hidden="${!shown}"><div class="row u"><b>U</b><span>${esc(d[3])}</span></div><div class="row w"><b>!</b><span>${esc(d[5])}</span></div><div class="note">→ ${esc(d[6])}</div></div><div class="btns"><button class="btn main" id="fs">${shown?"Hide answer":"Show answer"}</button><button class="btn" id="fn">Next card</button></div></div>`;
