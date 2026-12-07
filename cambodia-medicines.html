@@ -71,9 +71,9 @@ main{padding:18px max(4vw,16px) 40px 28px;border-left:1px solid var(--line)}
 .form .pic{width:60px;height:60px;border-radius:14px;background:color-mix(in srgb,var(--c) 14%,var(--bg));display:grid;place-items:center}
 .form .pic svg{width:42px;height:42px}
 .form small{font-size:12px;color:var(--mute)}
-.d h3{font-size:19px}
+.d h3{font-size:20px}
 .d .br{font-size:14px;color:var(--mute);font-style:italic;margin-bottom:4px}
-.row{display:flex;gap:8px;font-size:15px;margin:3px 0}
+.row{display:flex;gap:8px;font-size:16px;margin:4px 0}
 .row b{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;margin-top:1px}
 .row.u b{background:var(--g)}.row.o b{background:#2f6fd6}.row.w b{background:var(--red)}
 .row.w span{color:var(--red)}
@@ -85,6 +85,17 @@ main{padding:18px max(4vw,16px) 40px 28px;border-left:1px solid var(--line)}
 .forms div{display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--mute);gap:3px;width:70px}
 .forms svg{width:40px;height:40px;color:var(--ink)}
 .hide{display:none!important}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin:4px 0 14px}
+.ty{border:2px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:14px;padding:12px;background:color-mix(in srgb,var(--c) 6%,var(--bg))}
+.ty header{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.ty .pic{width:46px;height:46px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.ty .pic svg{width:30px;height:30px}
+.ty h4{margin:0;font-size:17px;line-height:1.15}.ty .idea{font-size:14px;color:var(--mute)}
+.chipsm{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chipsm a{font-size:14px;padding:5px 10px;border-radius:999px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);color:var(--ink);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.ttag{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--c);border-radius:6px;padding:1px 8px;margin-bottom:3px}
+.tile .tys{font-size:13px;line-height:1.5}.tile .tys b{display:inline-block;background:rgba(0,0,0,.18);border-radius:6px;padding:0 6px;margin:2px 2px 0 0;font-weight:600}
+.lab{font-weight:700;font-size:15px;margin:4px 0 6px;color:var(--c)}
 .gbtn{display:none}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
 .st{position:relative;padding:16px;border-radius:16px;background:var(--soft);border-top:6px solid var(--c)}
@@ -544,6 +555,33 @@ $("suffix").innerHTML=S.map((s,i)=>`<tr style="--c:${G[i%G.length].c}"><td>${esc
 $("dang").innerHTML=X.map(x=>`<tr><td><b style="color:var(--red)">${esc(x[0])}</b></td><td>${esc(x[1])}</td></tr>`).join("");
 $("preg").innerHTML=R.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
 
+const T={
+pain:[["Simple painkiller","Fever and pain; gentle; safe in dengue","pain",["Paracetamol"]],["NSAIDs","Pain + swelling; hard on stomach; never in dengue","warn",["Ibuprofen","Diclofenac","Mefenamic","Aspirin","Meloxicam","Celecoxib"]],["Opioids","Strong pain; can cause addiction","neuro",["Tramadol","Morphine"]]],
+pen:[["Penicillins (-cillin)","Kill bacteria by breaking their wall","pen",["Amoxicillin","Ampicillin","Cloxacillin","Benzathine"]],["Cephalosporins (cef-)","Cousins of penicillin; 1st gen skin → 3rd gen serious","abx",["Cef"]]],
+abx:[["Macrolides (-thromycin)","Chest, typhoid, chlamydia; OK for penicillin allergy","abx",["Azithromycin","Clarithromycin","Erythromycin"]],["Tetracycline","Fevers from mites, rats, rice fields","rice",["Doxycycline"]],["Quinolones (-floxacin)","Urine and gut; not for children","drop",["Ciprofloxacin","Levofloxacin"]],["Sulfa","Melioidosis, HIV protection","hiv",["Co-trimoxazole"]],["Anti-anaerobe","Amoeba, giardia, teeth, belly; no alcohol","gi",["Metronidazole"]],["Bladder only","Simple urine infection in women","drop",["Nitrofurantoin"]],["Hospital / reserve","Injections for severe infection — protect them","syr",["Gentamicin","Meropenem","Vancomycin","Clindamycin"]]],
+mal:[["ACT tablets (3 days)","Artemisinin + partner drug for normal malaria","mal",["Artesunate + mefloquine","Pyronaridine","Artemether"]],["Severe malaria","Injection when patient is very sick","syr",["Artesunate injection","Quinine"]],["Stop spread & relapse","Kills liver and sexual stages; G6PD test","ster",["Primaquine"]]],
+tb:[["First-line TB drugs (R H Z E)","Together 6 months, every day","tb",["Rifampicin","Isoniazid","Pyrazinamide","Ethambutol","RHZE"]],["Helper vitamin","Protects nerves from isoniazid","vit",["Pyridoxine"]]],
+hiv:[["Treatment (ART)","One pill a day for life","hiv",["TLD","TLE"]],["Prevention","PrEP for adults, syrup for babies","ster",["Tenofovir","Nevirapine"]]],
+fv:[["Azole antifungals (-azole)","Ringworm, thrush, dandruff","fv",["Fluconazole","Clotrimazole","Ketoconazole","Miconazole"]],["Other antifungals","Baby mouth, scalp, nails, cheap ringworm","skin",["Nystatin","Griseofulvin","Terbinafine","Whitfield"]],["Antivirals (-vir)","Herpes, shingles, flu — start early","fv",["Aciclovir","Oseltamivir"]]],
+worm:[["Gut worms (-bendazole)","One dose, twice a year","worm",["Albendazole","Mebendazole","Ivermectin"]],["Flukes","Liver fluke from raw fish, Mekong schisto","rice",["Praziquantel"]],["Scabies & lice","Whole family, same night","skin",["Permethrin","Benzyl"]]],
+gi:[["Diarrhoea","Fluids first, zinc for children","drop",["Oral rehydration","Zinc","Diosmectite","Loperamide"]],["Acid reducers","Ulcer, reflux, burning stomach","gi",["Omeprazole","Esomeprazole","Famotidine","Antacid"]],["Anti-vomiting","Nausea and vomiting","warn",["Domperidone","Metoclopramide","Ondansetron"]],["Cramps & wind","Colic, bloating","gi",["Hyoscine","Simethicone"]],["Constipation","Laxatives","gi",["Bisacodyl","Lactulose"]]],
+cv:[["Calcium blockers (-dipine)","Relax arteries; ankle swelling","cv",["Amlodipine","Nifedipine"]],["ACE inhibitors & ARBs (-pril, -sartan)","Protect heart and kidneys; no pregnancy","cv",["Enalapril","Captopril","Losartan"]],["Water tablets (diuretics)","Pass urine, lower fluid","drop",["Hydrochlorothiazide","Furosemide","Spironolactone"]],["Beta blockers (-olol)","Slow the heart; not in asthma","cv",["Atenolol","Bisoprolol","Propranolol"]],["Cholesterol (-statin)","Prevent heart attack and stroke","vit",["Atorvastatin","Simvastatin"]],["Blood thinners & heart","Clots, angina, AF","drop",["Clopidogrel","Warfarin","Isosorbide","Digoxin"]],["Pregnancy BP","Safe for the baby","wom",["Methyldopa"]]],
+dm:[["Diabetes tablets","Metformin first, then gli- tablets","dm",["Metformin","Gliclazide","Glibenclamide","Glimepiride"]],["Insulin","Injection, keep cool","syr",["Insulin"]],["Low sugar rescue","Unconscious diabetic","em",["Glucose"]]],
+resp:[["Asthma relievers","Open airways fast — blue inhaler","resp",["Salbutamol","Aminophylline"]],["Asthma preventers","Every day, even when well","ster",["Beclomethasone","Budesonide","Montelukast"]],["Antihistamines","Allergy, itch, runny nose","skin",["Cetirizine","Loratadine","Chlorphenamine","Promethazine"]],["Cough medicines","Loosen phlegm or calm dry cough","tb",["Ambroxol","Bromhexine","Carbocisteine","Dextromethorphan"]]],
+ster:[["Steroid tablets","Asthma, allergy, inflammation","ster",["Prednisolone","Methylprednisolone"]],["Strong / injection steroids","Emergency use; often misused","syr",["Dexamethasone","Hydrocortisone injection"]]],
+vit:[["Blood builders","Anaemia and pregnancy","drop",["Ferrous","Folic","Vitamin C"]],["Vitamins","Children, newborns, nerves","vit",["Thiamine","Vitamin B complex","Vitamin A","Vitamin K","Vitamin D3"]],["Minerals","Bones and pregnancy","oth",["Calcium carbonate"]]],
+neuro:[["Anti-seizure","Stop and prevent fits","neuro",["Diazepam","Phenobarbital","Carbamazepine","Sodium valproate","Phenytoin"]],["Antidepressants","Mood, anxiety, nerve pain","talk",["Amitriptyline","Fluoxetine","Sertraline"]],["Antipsychotics","Psychosis, severe agitation","neuro",["Haloperidol","Risperidone"]],["Dizziness & vertigo","Spinning, motion sickness","skin",["Flunarizine","Betahistine","Cinnarizine"]]],
+wom:[["Birth & bleeding","Prevent and stop bleeding after birth","drop",["Oxytocin","Misoprostol","Tranexamic"]],["Eclampsia","Fits in pregnancy + antidote","warn",["Magnesium","Calcium gluconate"]],["Family planning","Pill, injection, morning-after","wom",["Combined","Medroxyprogesterone","Levonorgestrel"]]],
+skin:[["Steroid creams","Eczema, itch — not for fungus","skin",["Hydrocortisone 1%","Betamethasone"]],["Antibiotic & burn creams","Impetigo, cuts, burns","abx",["Fusidic","Mupirocin","Silver"]],["Soothing","Itch, chickenpox","drop",["Calamine"]],["Eye & ear","Sticky eye, ear pus, newborn eyes","skin",["Tetracycline 1%","Chloramphenicol","Ciprofloxacin ear"]]],
+oth:[["Gout","Attack and prevention","oth",["Allopurinol","Colchicine"]],["Thyroid","Too low or too high","ster",["Levothyroxine","Carbimazole","Propylthiouracil"]],["Prostate","Men’s urine flow","drop",["Tamsulosin"]]],
+em:[["Allergy & heart arrest","First drug in anaphylaxis","syr",["Adrenaline"]],["Poison antidotes","Pesticides, opioids, swallowed poison","warn",["Atropine","Pralidoxime","Naloxone","Activated charcoal"]],["IV fluids","Shock, dehydration, dengue","drop",["Normal saline"]],["Bites & wounds","Snake, dog, dirty wounds","snake",["Snake","Tetanus","Rabies"]]]};
+const typeOf=d=>(T[d[0]]||[]).find(t=>t[3].some(p=>d[1].startsWith(p)));
+const did=n=>"m-"+n.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,40);
+const short=n=>n.replace(/\s*\(.*?\)/g,"").split(/ \+ | \/ /)[0];
+document.querySelectorAll(".grp").forEach(sec=>{const gid=sec.id.slice(2);const ds=D.filter(d=>d[0]===gid);
+ sec.querySelectorAll(".d").forEach((el,i)=>{const t=typeOf(ds[i]);el.id=did(ds[i][1]);if(t)el.querySelector("h3").insertAdjacentHTML("beforebegin",`<span class="ttag">${esc(t[0])}</span><br>`);});
+ const tl=T[gid]||[];
+ sec.querySelector(".rule").insertAdjacentHTML("afterend",`<div class="lab">${tl.length} types in this group — tap a name to jump</div><div class="types">${tl.map(t=>`<div class="ty"><header><span class="pic">${sv(IC[t[2]])}</span><div><h4>${esc(t[0])}</h4><div class="idea">${esc(t[1])}</div></div></header><div class="chipsm">${ds.filter(d=>typeOf(d)===t).map(d=>`<a href="#${did(d[1])}">${esc(short(d[1]))}</a>`).join("")}</div></div>`).join("")}</div>`);});
 const ST=[
 ["ask","#1c7ed6","Ask","Age, weight, pregnant or breastfeeding, allergies, other medicines, kidney or liver disease.","សួរ៖ អាយុ ទម្ងន់ មានផ្ទៃពោះ អាឡែស៊ី"],
 ["find","#e8590c","Find the illness","Check “Quick protocols” or search the illness. It tells you which group to use.","រកជំងឺ"],
@@ -552,8 +590,7 @@ const ST=[
 ["refer","#e03131","Danger? Send to hospital","Confused, can’t drink, breathing fast, bleeding, fitting, shock, very sick baby → refer now.","សញ្ញាគ្រោះថ្នាក់ → បញ្ជូនទៅមន្ទីរពេទ្យ"]];
 $("steps").innerHTML=ST.map((t,i)=>`<div class="st" style="--c:${t[1]}"><span class="num">${i+1}</span><span class="pic">${sv(IC[t[0]])}</span><h3>${esc(t[2])}</h3><p>${esc(t[3])}</p><div class="kh">${esc(t[4])}</div></div>`).join("");
 const GF={pain:"Headache, fever, toothache, body pain, period pain",pen:"Throat, ear, chest, skin, urine infections; pneumonia; syphilis",abx:"Typhoid, scrub typhus, urine and gut infections, melioidosis",mal:"Fever with chills after the forest — test first",tb:"Cough over 2 weeks, night sweats, weight loss",hiv:"HIV treatment and prevention (PEP, PrEP)",fv:"Ringworm, thrush, itchy rash; herpes, shingles, flu",worm:"Worms in children, liver fluke from raw fish, scabies, lice",gi:"Diarrhoea, vomiting, stomach pain, acid, constipation",cv:"High blood pressure, heart pain, swelling, cholesterol",dm:"High blood sugar; low sugar emergency",resp:"Asthma, wheeze, cough, runny nose, itchy allergy",ster:"Strong allergy, asthma attack, swelling — short use only",vit:"Anaemia, pregnancy, children’s growth, newborn",neuro:"Fits, anxiety, depression, nerve pain, dizziness",wom:"Birth, bleeding after birth, eclampsia, family planning",skin:"Eczema, skin infection, burns, red sticky eyes, ear pus",oth:"Gout, thyroid, men’s urine problems",em:"Severe allergy, poisoning, overdose, snake and dog bites"};
-const short=n=>n.replace(/\s*\(.*?\)/g,"").split(/ \+ | \/ /)[0];
-$("gmap").innerHTML=G.map(g=>`<button class="tile" data-g="${g.id}" style="--c:${g.c}"><span class="go">→</span><span class="pic">${sv(IC[g.id])}</span><h3>${esc(g.n)}</h3><span class="kh">${esc(g.k)}</span><span class="for">For: ${esc(GF[g.id])}</span><span class="eg">e.g. ${D.filter(d=>d[0]===g.id).map(d=>short(d[1])).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3).map(esc).join(" · ")}</span></button>`).join("");
+$("gmap").innerHTML=G.map(g=>`<button class="tile" data-g="${g.id}" style="--c:${g.c}"><span class="go">→</span><span class="pic">${sv(IC[g.id])}</span><h3>${esc(g.n)}</h3><span class="kh">${esc(g.k)}</span><span class="for">For: ${esc(GF[g.id])}</span><span class="tys">${(T[g.id]||[]).map(t=>`<b>${esc(t[0].replace(/ \(.*\)/,""))}</b>`).join(" ")}</span><span class="eg">e.g. ${D.filter(d=>d[0]===g.id).map(d=>short(d[1])).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3).map(esc).join(" · ")}</span></button>`).join("");
 $("gmap").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t)document.querySelector(`.tab[data-g="${t.dataset.g}"]`).click();});
 let fi=0,shown=false;
 const flash=()=>{const d=D[fi],g=gmap[d[0]],f=FI[formOf(d[1])];const el=$("flash");el.style.setProperty("--c",g.c);
