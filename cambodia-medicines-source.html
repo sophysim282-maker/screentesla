@@ -268,6 +268,17 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .rule::before{content:"Key rule  ";display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);font-weight:700;margin-bottom:4px}
 .note{font-size:15.5px!important;line-height:1.45!important;font-weight:600;color:var(--pen)!important;transform:none!important}
 @media(max-width:600px){.rule{font-size:16px!important;padding:12px 14px!important}}
+/* group summary table */
+.sumt{margin:0 0 22px;border:2px solid color-mix(in srgb,var(--c) 35%,var(--line));border-radius:16px;overflow:hidden}
+.sumt summary{cursor:pointer;font-weight:700;padding:12px 16px;background:color-mix(in srgb,var(--c) 12%,var(--bg));color:var(--c);list-style-position:inside}
+.sumt table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.4}
+.sumt th{text-align:left;padding:10px 12px;background:var(--soft);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.sumt td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.sumt tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--c) 4%,var(--bg))}
+.sumt td:first-child{font-weight:700;min-width:9em}.sumt td:first-child a{color:var(--c);text-decoration:none}
+.sumt td:first-child small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.sumt td:nth-child(2){color:var(--mute);font-size:13px}.sumt .wt{color:var(--red)}
+@media(max-width:600px){.sumt tbody tr:nth-child(even) td{background:none}.sumt tr{border-top:1px solid var(--line);padding:10px 14px!important}.sumt td{border:0;padding:3px 0}.sumt td:first-child{font-size:16px}.sumt td:first-child small{display:inline;margin-left:6px}.sumt td::before{float:none!important;display:block;width:auto!important;margin:4px 0 0!important;font-size:11px!important;text-transform:uppercase;letter-spacing:.05em}.sumt td:first-child::before,.sumt td:nth-child(2)::before{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1035,6 +1046,10 @@ document.querySelectorAll(".grp").forEach(sec=>{const gid=sec.id.slice(2);const 
  sec.querySelectorAll(".d").forEach((el,i)=>{const t=typeOf(ds[i]);el.id=did(ds[i][1]);if(t)el.querySelector("h3").insertAdjacentHTML("beforebegin",`<span class="ttag">${esc(t[0])}</span><br>`);});
  const tl=T[gid]||[];
  sec.querySelector(".rule").insertAdjacentHTML("afterend",`<div class="lab">${tl.length} types in this group — tap a name to jump</div><div class="types">${tl.map(t=>`<div class="ty"><header><span class="pic">${sv(IC[t[2]])}</span><div><h4>${esc(t[0])}</h4><div class="idea">${esc(t[1])}</div></div></header><div class="chipsm">${ds.filter(d=>typeOf(d)===t).map(d=>`<a href="#${did(d[1])}">${esc(short(d[1]))}</a>`).join("")}</div></div>`).join("")}</div>`);});
+// Summary table for each group (tap a name to jump to its card).
+const cut=(t,n)=>{t=t.split(/(?<=[a-z0-9)]{2}[.;])\s|\s—\s/)[0].replace(/[.;:]$/,"");return t.length>n?t.slice(0,n).replace(/[\s,(]+\S*$/,"").replace(/[:;,]$/,"")+"…":t};
+document.querySelectorAll(".grp").forEach(sec=>{const gid=sec.id.slice(2);const ds=D.filter(d=>d[0]===gid);
+ sec.querySelector(".types").insertAdjacentHTML("afterend",`<details class="sumt" open><summary>Summary table: all ${ds.length} medicines at a glance</summary><div class="scroll"><table class="stack"><thead><tr><th>Medicine</th><th>Type</th><th>Used for</th><th>Usual adult dose</th><th>Watch out</th></tr></thead><tbody>${ds.map(d=>{const t=typeOf(d);return `<tr><td data-l="Medicine"><a href="#${did(d[1])}">${esc(d[1].replace(/\s*\(.*?\)/g,""))}</a><small>${esc(FI[formOf(d[1])][0])}</small></td><td data-l="Type">${esc(t?t[0]:"")}</td><td data-l="Used for">${esc(cut(d[3],70))}</td><td data-l="Dose">${esc(cut(d[4].replace(/^Adult:\s*/,""),60))}</td><td data-l="Watch out" class="wt">${esc(cut(d[5],60))}</td></tr>`}).join("")}</tbody></table></div></details>`);});
 const REF=[
 ["National Treatment Guidelines for Malaria in Cambodia (2022)","CNM, Ministry of Health","https://www.cnm.gov.kh/storage/report-files/TZdlq2PBKiwNJHCHtbQfiHFzfxt3248svhcHBk8H.pdf",1],
 ["Moving towards high-dose primaquine or tafenoquine for P. vivax in Cambodia — meeting report (2025)","Malaria Journal / CNM","https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12763851/",1],
