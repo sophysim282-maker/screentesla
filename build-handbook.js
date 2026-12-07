@@ -8,6 +8,7 @@ const path = require('path');
 
 const SRC = path.join(__dirname, 'cambodia-medicines-source.html');
 const OUT = path.join(__dirname, 'cambodia-medicines.html');
+const EXTRA = ['handbook-shared.js', 'handbook-runtime.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n');
 
 const RUNTIME = `{
 document.documentElement.classList.add("js");
@@ -44,7 +45,7 @@ const nx=$("fn");if(nx)nx.addEventListener("click",()=>{const c=cards[Math.floor
   await p.waitForTimeout(1200);
   if (errs.length) throw new Error('Source page errors: ' + errs.join('; '));
 
-  const html = await p.evaluate((runtime) => {
+  const html = await p.evaluate(([runtime, extra]) => {
     const $ = id => document.getElementById(id);
     const toA = (el, href, cls) => {
       const a = document.createElement('a');
@@ -99,11 +100,11 @@ const nx=$("fn");if(nx)nx.addEventListener("click",()=>{const c=cards[Math.floor
     // Drop the build-time scripts; add the small runtime script.
     document.querySelectorAll('script').forEach(s => s.remove());
     const rs = document.createElement('script');
-    rs.textContent = runtime;
+    rs.textContent = runtime + '\n' + extra;
     document.body.appendChild(rs);
     document.documentElement.classList.remove('js');
     return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-  }, RUNTIME);
+  }, [RUNTIME, EXTRA]);
 
   fs.writeFileSync(OUT, html);
   console.log('Wrote', OUT, Math.round(html.length / 1024) + ' KB');

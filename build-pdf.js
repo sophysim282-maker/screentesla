@@ -62,7 +62,7 @@ a{color:inherit}
     // Give symptom cards ids so the contents can point at them.
     document.querySelectorAll('.sgc').forEach((c, i) => c.id = 'sym-' + i);
 
-    const secs = [['start', 'How to use this book'], ['symptoms', 'Symptom pictures: what you see → what to give'], ['steps-tx', 'What first, what next: treatment steps'], ['body', 'Body map'], ['map', 'Picture map of medicine groups'], ['protocols', 'Quick protocols for Cambodia'], ['medicines', 'All medicines (by group)'], ['az', 'A–Z index of all medicines'], ['tricks', 'Name tricks'], ['danger', 'Danger list · Pregnancy & children'], ['sources', 'Sources']];
+    const secs = [['start', 'How to use this book'], ['symptoms', 'Symptom pictures: what you see → what to give'], ['steps-tx', 'What first, what next: treatment steps'], ['body', 'Body map'], ['map', 'Picture map of medicine groups'], ['protocols', 'Quick protocols for Cambodia'], ['child-dose', 'Child dose table'], ['mixcheck', 'Dangerous medicine mixes'], ['slip', 'Patient slip (print & fill in)'], ['medicines', 'All medicines (by group)'], ['az', 'A–Z index of all medicines'], ['tricks', 'Name tricks'], ['danger', 'Danger list · Pregnancy & children'], ['fakes', 'Fake & misused medicines'], ['sources', 'Sources']];
     const groups = [...document.querySelectorAll('.grp')].map(g => [g.id, g.querySelector('.gh h2').textContent, getComputedStyle(g).getPropertyValue('--c').trim()]);
     const steps = [...document.querySelectorAll('.lc')].map(l => [l.id, l.querySelector('h3').textContent, l.querySelector('.pic').innerHTML]);
     const syms = [...document.querySelectorAll('.sgc')].map(c => [c.id, c.querySelector('b').textContent, c.querySelector('.sp').innerHTML]);

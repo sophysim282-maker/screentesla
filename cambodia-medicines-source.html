@@ -280,6 +280,56 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .sumt td:nth-child(2){color:var(--mute);font-size:13px}.sumt .wt{color:var(--red)}
 @media(max-width:600px){.sumt tbody tr:nth-child(even) td{background:none}.sumt tr{border-top:1px solid var(--line);padding:10px 14px!important}.sumt td{border:0;padding:3px 0}.sumt td:first-child{font-size:16px}.sumt td:first-child small{display:inline;margin-left:6px}.sumt td::before{float:none!important;display:block;width:auto!important;margin:4px 0 0!important;font-size:11px!important;text-transform:uppercase;letter-spacing:.05em}.sumt td:first-child::before,.sumt td:nth-child(2)::before{display:none}}
 .by{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--g);background:color-mix(in srgb,var(--g) 10%,var(--bg));border:1.5px solid var(--g);border-radius:999px;padding:3px 12px}footer .by{margin:0 0 10px}
+/* new tools: child dose, mix check, slip, fakes */
+.h3s{font-size:19px;margin:26px 0 12px}.small{font-size:13.5px;color:var(--mute);margin-top:12px}
+html.js .nojs-note{display:none}.nojs-note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:8px}
+.calc,.mixer,.slipmk{border:2px solid var(--g);border-radius:18px;padding:18px;background:color-mix(in srgb,var(--g) 5%,var(--bg))}
+.cin{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.cin label,.smf label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+.cin span{display:flex;gap:8px;align-items:center;font-weight:600}
+.cin input,.cin select,.smf input,.smf select,.smf textarea,.mxin select{font:17px "Kantumruy Pro",sans-serif;padding:10px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}
+.cin input{width:120px}.hint{color:var(--mute);margin:4px 0}
+.cwarn{background:color-mix(in srgb,var(--red) 12%,var(--bg));color:var(--red);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-weight:600}
+.cnote{color:var(--mute);font-size:14px;margin-bottom:8px}
+.cres,.cdt,.mxt{width:100%;border-collapse:collapse;font-size:15px}
+.cres th,.cdt th,.mxt th{text-align:left;padding:9px 10px;background:var(--soft);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.cres td,.cdt td,.mxt td{padding:10px;border-top:1px solid var(--line);vertical-align:top}
+.cres td small,.cdt td small{display:block!important;color:var(--mute);font-size:12.5px;margin-top:2px}
+.cres td:first-child a,.cdt td:first-child a{font-weight:700;color:var(--g);text-decoration:none}
+.cdv{font-size:18px}.cres .hosp td,.cdt .hosp td{background:color-mix(in srgb,#495057 6%,var(--bg))}.cres .na{opacity:.55}
+.cdt td b{font-size:15px}.byage{color:var(--mute);text-align:center}.wt{color:var(--red)}
+.mxin{display:flex;gap:10px;flex-wrap:wrap}.mxin select{flex:1 1 260px;max-width:100%}
+.mxchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.mxchips button{border:0;border-radius:999px;background:var(--g);color:#fff;font:600 15px "Kantumruy Pro",sans-serif;padding:8px 14px;min-height:40px;cursor:pointer}
+.mxbad{background:var(--red);color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:17px}
+.mxok{background:color-mix(in srgb,var(--g) 12%,var(--bg));color:var(--g);border-radius:12px;padding:12px 14px;font-weight:600}
+.mxw{margin-top:12px}.mxw summary{cursor:pointer;font-weight:700;padding:8px 0}
+.mxt td:nth-child(-n+2) b{color:var(--ink)}
+.smf{display:grid;gap:12px;max-width:640px}
+.smt{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}.smt>span{font-weight:700;font-size:14px;width:100%}
+.smt label{display:flex;flex-direction:row!important;align-items:center;gap:6px;font-weight:600!important;min-height:40px}.smt input{width:22px;height:22px;min-height:0}
+.pslip{border:2.5px solid #1c2320;border-radius:16px;padding:18px;max-width:640px;background:#fff;color:#1c2320;margin-top:8px}
+.pslip header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #0b8a54;padding-bottom:8px;margin-bottom:10px;font-size:20px}.pslip header span{color:#0b8a54;font-weight:600;font-size:16px}
+.ps-r{display:flex;flex-direction:column;gap:4px;border-bottom:1.5px dashed #c7ccc7;padding:8px 0;min-height:52px}
+.ps-l{font-size:12.5px;color:#5b6661;font-weight:600}.ps-v{font-size:16px;min-height:22px}.ps-v.big{font-size:20px;font-weight:700}
+.ps-med{flex-direction:row;align-items:center;gap:12px}.ps-med>div{display:flex;flex-direction:column;gap:4px}.ps-pic{width:72px;height:56px;flex:none}.ps-pic svg{width:100%;height:100%}
+.ps-t{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.ps-t span{display:flex;flex-direction:column;align-items:center;border:2px solid #c7ccc7;border-radius:12px;padding:8px 2px;text-align:center}
+.ps-t span.on{border:3px solid #0b8a54;background:#e6f4ec}
+.ps-t svg{width:34px;height:34px}.ps-t b{font-size:13px}.ps-t i{font-style:normal;font-size:14px}.ps-t em{font-style:normal;font-size:24px;font-weight:800;color:#0b8a54;min-height:30px}
+.ps-2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.pslip footer{margin-top:10px;font-weight:700;font-size:14px;color:#0b8a54}
+@media print{body.printslip *{visibility:hidden!important}body.printslip #sm-out .pslip,body.printslip #sm-out .pslip *{visibility:visible!important}body.printslip #sm-out .pslip{position:absolute;left:0;top:0;width:100%;max-width:none}}
+.fk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.fkc{border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.fkc header{display:flex;gap:12px;align-items:center;margin-bottom:8px}.fkc .pic{width:46px;height:46px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}.fkc .pic svg{width:28px;height:28px}
+.fkc h3{font-size:18px}.fkc p{margin:0 0 10px;line-height:1.5}
+.fkh,.fkd{border-radius:12px;padding:10px 12px;margin-top:8px;line-height:1.45}.fkh{background:color-mix(in srgb,var(--red) 9%,var(--bg))}.fkd{background:color-mix(in srgb,var(--g) 10%,var(--bg))}
+.fkh b,.fkd b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}.fkh b{color:var(--red)}.fkd b{color:var(--g)}
+.spot{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.spc{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:12px 14px}
+.spc>span{width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}.spc small{display:block;color:var(--mute);font-size:14px}
+@media(max-width:600px){.calc,.mixer,.slipmk{padding:14px}.cin input{width:100px}.ps-t{gap:5px}.ps-t b{font-size:11.5px}.ps-2{grid-template-columns:1fr}.cdv{font-size:19px}.cres tr{display:block!important;border-top:1.5px solid var(--line);padding:12px 2px!important}.cres td{display:block!important;border:0!important;padding:2px 0!important}.cres td::before{display:none!important}.cres td:first-child{font-size:16px}.cdt td{border:0!important}.cdt tr,.mxt tr{border-top:1.5px solid var(--line)}.mxt tr{display:block!important;padding:12px 2px!important}.mxt td{display:block!important;border:0!important;padding:2px 0!important}.mxt td::before{display:none!important}.mxt td:nth-child(2) b::before{content:"+ "}.mxt td:nth-child(3){font-weight:600;margin-top:4px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -295,7 +345,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="logo"><svg class="i" viewBox="0 0 48 48" width="50" height="50" style="color:#fff;stroke-width:3"><path d="M19 6h10v13h13v10H29v13H19V29H6V19h13z"/></svg></div>
 <div><h1>Cambodia medicine handbook</h1><div class="kh">សៀវភៅថ្នាំ ដែលប្រើញឹកញាប់នៅកម្ពុជា</div><div class="by">Made by <b>MED21MUTATION</b> (COUCOU)</div><p>Every common medicine by group, with a picture, the dose, what to watch for, and a short note to help you remember it.</p></div>
 <div class="find"><input id="q" type="search" placeholder="Search: Panadol, dengue, cough, malaria…" aria-label="Search medicines" autocomplete="off"><span id="count"></span>
-<span class="links"><a href="#start">How to use</a><a href="#symptoms">Symptoms</a><a href="#body">Body map</a><a href="#steps-tx">First → next</a><a href="#map">Group map</a><a href="#protocols">Quick protocols</a><a href="#practice">Practise</a><a href="#tricks">Name tricks</a><a href="#danger">Danger list</a><a href="#sources">Sources</a></span></div>
+<span class="links"><a href="#start">How to use</a><a href="#symptoms">Symptoms</a><a href="#body">Body map</a><a href="#steps-tx">First → next</a><a href="#map">Group map</a><a href="#protocols">Quick protocols</a><a href="#child-dose">Child dose</a><a href="#mixcheck">Mix check</a><a href="#slip">Patient slip</a><a href="#fakes">Fakes</a><a href="#practice">Practise</a><a href="#tricks">Name tricks</a><a href="#danger">Danger list</a><a href="#sources">Sources</a></span></div>
 </div>
 <div class="book">
 <nav class="tabs" id="nav" aria-label="Medicine groups"><button class="gbtn" id="gbtn" aria-expanded="false" aria-controls="tabs"><span class="ic" id="gic"></span><span><small>Medicine group</small><b id="gname">All groups</b></span><span class="arr">▾</span></button><div class="tlist" id="tabs"></div></nav>
@@ -321,6 +371,22 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <section class="sec" id="protocols"><h2>Quick protocols for Cambodia</h2><p class="sub">The illnesses seen every day here, and what to give first. National programmes: CNM (malaria), CENAT (TB), NCHADS (HIV), Institut Pasteur du Cambodge (rabies).</p><div class="proto" id="proto"></div></section>
 
+<section class="sec" id="child-dose"><h2>Child dose calculator</h2><p class="sub">Weigh the child first. Type the weight and age: the book works out the dose in mg and in ml of syrup for the medicines children need most. Always check the strength printed on <b>your</b> bottle — if it is different, the ml will be different.</p>
+<div class="calc jsonly" id="calc"><div class="cin"><label>Weight <span><input id="cw" type="number" inputmode="decimal" min="1" max="80" step="0.1" placeholder="e.g. 12"> kg</span></label><label>Age <span><input id="ca" type="number" inputmode="numeric" min="0" max="18" step="1" placeholder="e.g. 3"><select id="cu"><option value="y">years</option><option value="m">months</option></select></span></label></div><div id="cout" class="cout"><p class="hint">Type the weight to see the doses.</p></div></div>
+<div class="nojs-note">The calculator works when this file is opened in Safari or Chrome. Below is the same rule as a table, with worked examples by weight.</div>
+<h3 class="h3s">Dose rule and worked examples</h3><div class="scroll"><table class="stack cdt" id="cdt"></table></div>
+<p class="small">Sources: WHO Pocket Book of Hospital Care for Children (2013), WHO IMCI chart booklet, CNM malaria guideline 2022 (ASMQ weight bands). Under 2 months old = young infant: check danger signs and refer.</p></section>
+
+<section class="sec" id="mixcheck"><h2>Mixing check: dangerous combinations</h2><p class="sub">Some medicines are safe alone but dangerous together. Pick the medicines a patient takes; the book shows the mixes to worry about and what to do.</p>
+<div class="mixer jsonly"><div class="mxin"><select id="mxsel" aria-label="Add a medicine"><option value="">+ Add a medicine the patient takes…</option></select><button class="btn" id="mxclr" type="button">Clear</button></div><div class="mxchips" id="mxchips"></div><div class="mxres" id="mxres"></div></div>
+<h3 class="h3s">All dangerous mixes in this book</h3><div class="scroll"><table class="stack mxt"><thead><tr><th>This</th><th>+ this</th><th>What happens</th><th>What to do</th></tr></thead><tbody id="mxt"></tbody></table></div></section>
+
+<section class="sec" id="slip"><h2>Patient slip: take-home instructions</h2><p class="sub">Give the patient a slip in Khmer and English, so they know when to take the medicine, for how long and when to come back.</p>
+<div class="slipmk jsonly"><div class="smf"><label>Medicine<select id="sm-med"></select></label><label>How much each time<input id="sm-amt" placeholder="e.g. 1 tablet / 5 ml"></label><label>How many days<input id="sm-days" type="number" min="1" max="365" placeholder="e.g. 5"></label>
+<div class="smt"><span>When</span><label><input type="checkbox" id="sm-t0"> Morning</label><label><input type="checkbox" id="sm-t1"> Noon</label><label><input type="checkbox" id="sm-t2"> Evening</label><label><input type="checkbox" id="sm-t3"> Night</label><label><input type="checkbox" id="sm-food"> With food</label></div>
+<label>Come back if<textarea id="sm-back" rows="2"></textarea></label><div class="btns"><button class="btn main" id="sm-print" type="button">Print slip</button></div></div><div id="sm-out"></div></div>
+<h3 class="h3s">Blank slip to print and fill in by hand</h3><div id="slipblank"></div></section>
+
 <section class="sec" id="practice"><h2>Practise: flash cards</h2><p class="sub">Look at the picture and the name. Say what it is for, then show the answer.</p><div class="flash" id="flash"></div></section>
 
 <section class="sec" id="medicines"><h2>All medicines</h2>
@@ -339,6 +405,11 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div><h2>Pregnancy &amp; children</h2><p class="sub">Always weigh the child and check the dose.</p><div class="scroll"><table class="stack"><thead><tr><th>Group</th><th>Usually OK</th><th>Avoid</th></tr></thead><tbody id="preg"></tbody></table></div></div>
 </section>
 
+<section class="sec" id="fakes"><h2>Fake &amp; misused medicines in Cambodia</h2><p class="sub">The biggest harms often come not from the right medicine, but from fake medicine, mixed “fast cure” packets and unsafe injections. Know what to look for.</p>
+<div class="fk" id="fk"></div>
+<h3 class="h3s">How to spot a fake or bad box</h3><div class="spot" id="spot"></div>
+<p class="small">Report suspected fake or substandard medicine to the Department of Drugs and Food (DDF), Ministry of Health. Malaria tests and treatment are free at health centres and from village malaria workers.</p></section>
+
 <section class="sec"><h2>Short words</h2><p class="sub">OD once a day · BD twice a day · TDS 3 times a day · QID 4 times a day · q6h every 6 hours · PRN when needed · nocte at night · PO by mouth · IM into muscle · IV into vein · mg/kg milligrams per kg body weight · max most per day · G6PD blood test before primaquine · INR clotting test for warfarin.</p></section>
 
 <section class="sec" id="sources"><h2>Sources: where this information comes from</h2><p class="sub">Checked in December 2026 against the official Cambodian national programme guidelines below, with WHO guidance where no Cambodian document was found. A green badge on a medicine means it was checked against a Cambodian source; blue means WHO. Some Cambodian documents are a few years old — always look for a newer edition.</p><ol class="refs" id="refs"></ol></section>
@@ -347,6 +418,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <a class="totop" href="#top" aria-label="Back to top">↑<br>Top</a>
 </div>
 
+<script src="handbook-shared.js"></script>
 <script>
 {
 const G=[
@@ -1161,6 +1233,72 @@ document.querySelectorAll(".tab").forEach(c=>c.setAttribute("aria-pressed",c===b
 $("q").addEventListener("input",apply);
 $("q").addEventListener("keydown",e=>{if(e.key==="Enter")$("medicines").scrollIntoView({behavior:"smooth"});});
 apply();
+
+// ---- Child dose table (static; the calculator is added at runtime) ----
+{const EXW=[5,10,15,20,25];const mref=n=>{const d=D.find(d=>d[1].startsWith(n));return d?`<a href="#${did(d[1])}">`:"<a>"};
+$("cdt").innerHTML=`<thead><tr><th>Medicine</th><th>Rule</th>${EXW.map(w=>`<th>${w} kg</th>`).join("")}<th>How often · how long</th></tr></thead><tbody>${CD.map(r=>`<tr${r.hosp?' class="hosp"':""}><td data-l="Medicine">${mref(r.ref)}${esc(r.n)}</a>${r.hosp?'<small>Hospital</small>':""}${r.str?`<small>${esc(r.str)}</small>`:""}</td><td data-l="Rule">${esc(cdRule(r))}${r.note?`<small>${esc(r.note)}</small>`:""}</td>${r.kind==="zinc"||r.kind==="alb"?`<td data-l="By weight" colspan="5" class="byage"><i>By age, not weight — see the rule</i></td>`:EXW.map(w=>{const o=cdose(r,w,null);return `<td data-l="${w} kg">${o.warn&&!o.dose?`<i>${esc(o.warn)}</i>`:`<b>${esc(o.dose)}</b>${o.amt?`<small>${esc(o.amt.replace(/ of syrup.*| × .*/," "+(r.ml?"ml":"tab")).replace(/ ml ml/," ml"))}</small>`:""}`}</td>`}).join("")}<td data-l="How often">${esc(r.how)}<small>${esc(r.long)}</small></td></tr>`).join("")}</tbody>`;
+$("calc").dataset.ok="1";}
+
+// ---- Dangerous mixes ----
+const MX=[
+["Warfarin","Ibuprofen|Diclofenac|Aspirin|Mefenamic|Meloxicam|Celecoxib|Clopidogrel","Serious bleeding (stomach, brain)","Use paracetamol for pain. Both together only under a doctor."],
+["Warfarin","Metronidazole|Co-trimoxazole|Fluconazole|Ciprofloxacin|Levofloxacin|Clarithromycin|Erythromycin","Warfarin gets stronger (INR up): bleeding","Check INR in 3–5 days; lower the warfarin dose if needed."],
+["Rifampicin|RHZE","Warfarin","Warfarin stops working: clots","Check INR often; the dose often needs to go up."],
+["Metronidazole","Alcohol","Flushing, violent vomiting, fast heart","No alcohol during the course and for 48 h after."],
+["Ceftriaxone","Calcium gluconate|Normal saline","Newborn: calcium–ceftriaxone crystals in lungs and kidneys, can kill (Ringer’s lactate has calcium)","Newborn (0–28 days): never give with IV calcium. Older: never in the same line; flush between."],
+["Rifampicin|RHZE","Combined oral|Levonorgestrel","Pill fails: unwanted pregnancy","Use DMPA injection, IUD or condoms. Emergency pill: 3 mg (double dose)."],
+["Rifampicin|RHZE","TLD","Rifampicin lowers dolutegravir: HIV can become resistant","Add dolutegravir 50 mg 12 h after TLD, during TB treatment and 2 weeks after."],
+["Carbamazepine|Phenytoin|Phenobarbital","Combined oral|Levonorgestrel","Pill fails: unwanted pregnancy","Use DMPA, IUD or condoms."],
+["Enalapril|Captopril|Losartan","Spironolactone","Potassium too high: dangerous heart rhythm","Check potassium and kidney test. Avoid if kidneys are weak."],
+["Enalapril|Captopril|Losartan|Furosemide|Hydrochlorothiazide","Ibuprofen|Diclofenac|Meloxicam|Celecoxib|Mefenamic|Aspirin","Kidney injury; BP goes up (worst with all 3: ACE/ARB + water tablet + NSAID)","Prefer paracetamol. If needed: short course, drink water, check kidneys."],
+["Doxycycline|Ciprofloxacin|Levofloxacin","Antacid|Ferrous|Calcium carbonate|Zinc","Antibiotic is not absorbed: treatment fails","Give the antibiotic 2 h before or 4–6 h after."],
+["Levothyroxine","Ferrous|Calcium carbonate|Antacid","Thyroid tablet is not absorbed","Levothyroxine alone on an empty stomach; others 4 h later."],
+["Clopidogrel","Omeprazole|Esomeprazole","Clopidogrel works less: heart attack risk","Use famotidine (or pantoprazole) instead."],
+["Glibenclamide|Gliclazide|Glimepiride","Co-trimoxazole|Fluconazole|Clarithromycin","Very low blood sugar","Warn the patient, check sugar, lower the dose."],
+["Tramadol","Fluoxetine|Sertraline|Amitriptyline","Serotonin toxicity: fever, shaking, fits","Avoid together. Use paracetamol or an NSAID."],
+["Tramadol|Morphine","Diazepam|Phenobarbital|Promethazine|Alcohol","Deep sleep, breathing stops","Avoid. If needed: lowest dose, watch breathing, naloxone ready."],
+["Chlorphenamine|Promethazine","Diazepam|Phenobarbital|Alcohol|Amitriptyline","Very drowsy, falls, unsafe to drive","Use cetirizine or loratadine (non-drowsy)."],
+["Domperidone|Haloperidol|Ondansetron","Azithromycin|Clarithromycin|Erythromycin|Ciprofloxacin|Levofloxacin|Fluconazole|Quinine","Heart rhythm problem (long QT): sudden death","Avoid 2 QT drugs together, above all in the elderly or with low potassium."],
+["Clarithromycin|Erythromycin","Simvastatin|Atorvastatin","Muscle breakdown (dark urine, weakness)","Stop the statin during the course, or use azithromycin."],
+["Clarithromycin|Erythromycin","Colchicine","Colchicine poisoning: diarrhoea, low blood counts, can kill","Avoid. Use azithromycin, or stop colchicine."],
+["Amlodipine","Simvastatin","Muscle pain and damage","Simvastatin max 20 mg a day, or use atorvastatin."],
+["Digoxin","Furosemide|Hydrochlorothiazide","Low potassium: digoxin poisoning (vomiting, slow heart, yellow vision)","Check potassium; add spironolactone or potassium."],
+["Propranolol|Atenolol|Bisoprolol","Salbutamol|Beclomethasone|Budesonide","Asthma attack; salbutamol works less","No propranolol in asthma. Bisoprolol only with care."],
+["Isoniazid|RHZE","Phenytoin|Carbamazepine","Phenytoin/carbamazepine level rises: drowsy, unsteady","Watch for side effects; lower dose if needed."],
+["Quinine","Artesunate + mefloquine","Fits and heart rhythm problems","No quinine within 12 h of mefloquine; artesunate injection is safer."],
+["Paracetamol","Paracetamol","Double dose from cold & flu mixes: liver damage","Count every product that contains paracetamol; max 4 g a day."]];
+const mxNames=s=>s.split("|").map(k=>k==="Alcohol"?"Alcohol":k==="Combined oral"?"Contraceptive pill":k==="Normal saline"?"Ringer’s lactate":k);
+$("mxt").innerHTML=MX.filter(m=>m[0]!==m[1]).map(m=>`<tr data-a="${esc(m[0].toLowerCase())}" data-b="${esc(m[1].toLowerCase())}"><td data-l="This"><b>${esc(mxNames(m[0]).join(", "))}</b></td><td data-l="+ this"><b>${esc(mxNames(m[1]).join(", "))}</b></td><td data-l="What happens" class="wt">${esc(m[2])}</td><td data-l="What to do">${esc(m[3])}</td></tr>`).join("")+`<tr data-a="paracetamol" data-b="paracetamol"><td data-l="This"><b>Paracetamol</b></td><td data-l="+ this"><b>Cold &amp; flu mixes</b></td><td data-l="What happens" class="wt">${esc(MX[MX.length-1][2])}</td><td data-l="What to do">${esc(MX[MX.length-1][3])}</td></tr>`;
+$("mxsel").insertAdjacentHTML("beforeend",D.map(d=>d[1]).concat(["Alcohol (beer, rice wine)"]).sort((a,b)=>a.localeCompare(b)).map(n=>`<option>${esc(n)}</option>`).join(""));
+
+// ---- Patient slip ----
+const KM={m:"ព្រឹក",n:"ថ្ងៃត្រង់",e:"ល្ងាច",y:"យប់"};
+const slipHTML=o=>`<div class="pslip"><header><b>Patient slip</b><span>ប័ណ្ណណែនាំអ្នកជំងឺ</span></header>
+<div class="ps-r"><span class="ps-l">Name · ឈ្មោះ</span><span class="ps-v">${o.name||""}</span></div>
+<div class="ps-r ps-med">${o.pic?`<span class="ps-pic">${o.pic}</span>`:""}<div><span class="ps-l">Medicine · ថ្នាំ</span><span class="ps-v big">${o.med||""}</span></div></div>
+<div class="ps-r"><span class="ps-l">How much each time · ប្រើម្តងៗ</span><span class="ps-v big">${o.amt||""}</span></div>
+<div class="ps-t">${[["Morning",KM.m,"m"],["Noon",KM.n,"n"],["Evening",KM.e,"e"],["Night",KM.y,"y"]].map((t,i)=>`<span class="${o.t&&o.t[i]?"on":""}"><svg viewBox="0 0 24 24" aria-hidden="true">${SL[i][1]}</svg><b>${t[0]}</b><i>${t[1]}</i><em>${o.t?(o.t[i]?"✓":""):"☐"}</em></span>`).join("")}</div>
+<div class="ps-2"><div class="ps-r"><span class="ps-l">For how many days · ចំនួនថ្ងៃ</span><span class="ps-v big">${o.days||""}</span></div><div class="ps-r"><span class="ps-l">With food · ជាមួយអាហារ</span><span class="ps-v big">${o.food==null?"☐ yes · បាទ/ចាស ☐ no · ទេ":o.food?"✓ Yes · បាទ/ចាស":"Not needed"}</span></div></div>
+<div class="ps-r ps-back"><span class="ps-l">Come back at once if · ត្រឡប់មកវិញភ្លាម ប្រសិនបើ</span><span class="ps-v">${o.back}</span></div>
+<footer>Finish all the medicine, even if you feel better · ប្រើថ្នាំឲ្យអស់ ទោះបីជាធូរស្បើយក៏ដោយ</footer></div>`;
+const BACK="Fever more than 2 days (គ្រុនក្តៅលើសពី ២ ថ្ងៃ) · cannot drink (មិនអាចផឹកបាន) · fits (ប្រកាច់) · fast or hard breathing (ដកដង្ហើមលឿន ឬពិបាក) · bleeding (ហូរឈាម) · getting worse (កាន់តែធ្ងន់)";
+$("slipblank").innerHTML=slipHTML({back:BACK});
+$("sm-back").textContent=BACK.replace(/ \([^)]*\)/g,"").replace(/ · /g,", ");
+$("sm-med").innerHTML=`<option value="">Choose a medicine…</option>`+D.map(d=>d[1]).sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${esc(did(n))}">${esc(n)}</option>`).join("");
+$("slip").dataset.km=JSON.stringify(KM);
+
+// ---- Fake & misused medicines ----
+const FK=[
+["“Fast cure” mixed packets","warn","Small unlabelled bags of 3–6 tablets for fever, cough or pain. They often hide a steroid (dexamethasone), an antibiotic, an NSAID and an antihistamine.","The steroid hides infection and dengue, raises sugar and causes stomach bleeding. The antibiotic is too short and breeds resistance.","Ask for each medicine in its own labelled strip. Never take tablets you cannot name."],
+["Fake &amp; poor antimalarials","mal","Fake artesunate has been found in the Mekong region. Artemisinin alone (monotherapy) is banned in Cambodia because it breeds resistance.","Fake or weak tablets do not cure, and the malaria comes back stronger.","Get a free test and treatment at a health centre or from a village malaria worker. Use only the national ACT."],
+["Unsafe injections &amp; home drips","syr","Unlicensed providers give injections or IV ‘serum’ drips for tiredness, colds or fever.","Reused needles spread HIV and hepatitis: this caused the 2014 HIV outbreak in Roka commune.","Most illnesses need tablets, not injections. Only a new sealed needle, from a trained health worker."],
+["Antibiotics for colds &amp; diarrhoea","abx","Most coughs, colds, sore throats and watery diarrhoea are viruses: antibiotics do not help.","Side effects, wasted money, and resistant germs that later cannot be treated.","ORS + zinc for diarrhoea; paracetamol and fluids for colds. Antibiotic only for a clear reason, full course."],
+["Whitening &amp; ‘magic’ creams","skin","Many contain strong steroids (clobetasol, betamethasone) or mercury.","They thin the skin, cause acne and spread fungus; mercury harms kidneys and nerves.","Read the ingredients. Do not use unlabelled creams from markets or online."],
+["Weight-gain &amp; ‘appetite’ pills","ster","Sold to fatten children or adults; often contain dexamethasone and cyproheptadine.","Moon face, high sugar, weak bones, stunted growth, and adrenal crisis when stopped.","Do not use. Look for the real cause: worms, anaemia, TB, poor diet."],
+["Tramadol &amp; sleeping-pill misuse","neuro","Tramadol and diazepam are often sold without a prescription.","Fits, addiction, and stopped breathing, worst with alcohol.","Short courses only, never with alcohol or other sleeping pills."]];
+$("fk").innerHTML=FK.map(f=>`<div class="fkc"><header><span class="pic">${sv(IC[f[1]])}</span><h3>${f[0]}</h3></header><p>${f[2]}</p><div class="fkh"><b>Harm</b>${f[3]}</div><div class="fkd"><b>Do</b>${f[4]}</div></div>`).join("");
+const SPOT=[["Registration number","printed on the box (registered with DDF, Ministry of Health)"],["Expiry date &amp; batch","the same on the box and on the strip, and not expired"],["Clean print","no spelling mistakes, no blurred logo, sealed strip"],["Tablets look right","same colour and size, not broken, crumbly or wet"],["Normal price","much cheaper than usual = warning sign"],["Leaflet inside","in Khmer, English or French"],["Right place","a licensed pharmacy or a health centre"]];
+$("spot").innerHTML=SPOT.map((s,i)=>`<div class="spc"><span>${i+1}</span><div><b>${s[0]}</b><small>${s[1]}</small></div></div>`).join("");
 }
 </script>
 </body>
