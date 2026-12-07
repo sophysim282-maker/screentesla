@@ -223,6 +223,14 @@ main{border:0;padding:18px 16px 40px}html{scroll-padding-top:80px}}
 @media(max-width:600px){.top{grid-template-columns:1fr;gap:12px}.logo{width:52px!important;height:52px!important}.logo svg{width:34px;height:34px}h1{font-size:30px}.flash{grid-template-columns:1fr}.gh .big{width:60px;height:60px}.gh .big svg{width:40px;height:40px}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400;font-size:13px}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.flash .face svg{transition:transform .3s}.flash:hover .face svg{transform:rotate(-8deg) scale(1.05)}}
+/* smaller medicine pictures */
+.d{grid-template-columns:84px minmax(0,1fr)!important}
+.form .pic{width:80px!important;height:62px!important;border-radius:12px}
+.form small{font-size:11.5px}
+.stp a{width:78px}.stp a .mp{width:72px;height:56px}
+.flash .face .mp{width:160px;height:120px}
+.forms div{width:84px}.forms .mp{width:78px;height:60px}
+@media(max-width:600px){.d{grid-template-columns:62px minmax(0,1fr)!important;gap:14px!important}.form .pic{width:60px!important;height:46px!important;border-radius:10px}.form small{font-size:11px}.stp a{width:68px}.stp a .mp{width:62px;height:48px}.flash .face .mp{width:140px;height:105px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
