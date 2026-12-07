@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cambodia Medicine Handbook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a pharmacist's own handbook: practical, warm, quick at the counter.
    IDEA: a printed pocket formulary with coloured thumb-tabs and pen notes in the margin.
@@ -64,7 +64,7 @@ main{padding:18px max(4vw,16px) 40px 28px;border-left:1px solid var(--line)}
 .gh .big svg{width:52px;height:52px}
 .gh h2{font-size:clamp(22px,3vw,30px)}
 .gh .kh{font-size:17px;opacity:.92}
-.rule{font-family:Caveat,cursive;font-size:22px;line-height:1.25;color:var(--pen);margin:8px 4px 10px;padding-left:12px;border-left:3px solid var(--c)}
+.rule{font-family:"Kantumruy Pro",system-ui,sans-serif;font-size:22px;line-height:1.25;color:var(--pen);margin:8px 4px 10px;padding-left:12px;border-left:3px solid var(--c)}
 .entries{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));column-gap:28px}
 .d{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px dashed var(--line)}
 .form{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--c)}
@@ -77,7 +77,7 @@ main{padding:18px max(4vw,16px) 40px 28px;border-left:1px solid var(--line)}
 .row b{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;margin-top:1px}
 .row.u b{background:var(--g)}.row.o b{background:#2f6fd6}.row.w b{background:var(--red)}
 .row.w span{color:var(--red)}
-.note{font-family:Caveat,cursive;font-size:21px;line-height:1.2;color:var(--pen);margin-top:6px;transform:rotate(-.6deg)}
+.note{font-family:"Kantumruy Pro",system-ui,sans-serif;font-size:21px;line-height:1.2;color:var(--pen);margin-top:6px;transform:rotate(-.6deg)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 18px}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#fff}
@@ -262,6 +262,12 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 @media(max-width:1100px){.pans{grid-template-columns:1fr 1fr}.p3{grid-column:1/-1}}
 @media(max-width:700px){.pans{grid-template-columns:1fr}.p3{grid-column:auto}.act{flex-direction:row;text-align:left;align-items:flex-start}.act .ap{width:76px;height:76px;padding:6px}}
 @media(max-width:600px){.d{padding:16px 14px!important;border-radius:18px}.dtop{gap:12px}.dtop .form .pic{width:66px!important;height:50px!important}.d h3{font-size:22px}.pan{padding:12px 13px}.sl{font-size:10.5px}}
+/* clear notes (no handwriting font) */
+.sl{opacity:.6!important}.sl.on{opacity:1!important}
+.rule{font-size:17px!important;line-height:1.55!important;font-weight:600;color:var(--ink)!important;background:color-mix(in srgb,var(--c) 10%,var(--bg));border:0!important;border-left:5px solid var(--c)!important;border-radius:0 14px 14px 0;padding:14px 18px!important;margin:14px 0 18px!important}
+.rule::before{content:"Key rule  ";display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);font-weight:700;margin-bottom:4px}
+.note{font-size:15.5px!important;line-height:1.45!important;font-weight:600;color:var(--pen)!important;transform:none!important}
+@media(max-width:600px){.rule{font-size:16px!important;padding:12px 14px!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -288,7 +294,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="ht"><b class="k" style="background:#1c2320">Search</b><span>Type any name or illness in the box at the top — “Panadol”, “fever”, “cough”, “malaria”.</span></div>
 <div class="ht"><b class="k" style="background:#e8590c">Tabs</b><span>Tap a coloured group (picture map below, or the tabs on the side) to see only that group.</span></div>
 <div class="ht"><span style="display:flex;gap:4px;flex:none"><b class="k" style="background:var(--g)">U</b><b class="k" style="background:#2f6fd6">D</b><b class="k" style="background:var(--red)">!</b></span><span><b>U</b> what it is used for · <b>D</b> how much to give · <b>!</b> danger, read first.</span></div>
-<div class="ht"><b class="k" style="background:var(--pen);font-family:Caveat,cursive;font-size:20px">pen</b><span>The blue handwriting is the short note to remember. Read it twice, say it once.</span></div>
+<div class="ht"><b class="k" style="background:var(--pen);font-family:"Kantumruy Pro",system-ui,sans-serif;font-size:20px">pen</b><span>The blue handwriting is the short note to remember. Read it twice, say it once.</span></div>
 </div></section>
 
 <section class="sec" id="symptoms"><h2>Symptom pictures: what you see → what to give</h2><p class="sub">Look at the patient, find the picture that matches, and see what to give first. Tap a card for the full steps.</p><div class="sg" id="sg"></div></section>
@@ -307,7 +313,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <section class="sec" id="medicines"><h2>All medicines</h2>
 <p class="sub">Adult doses unless marked. Child doses are per kg of body weight. Each picture shows the medicine’s form (tablet, capsule, injection…); colours are examples — real products look different by brand, so always read the box.</p>
-<div class="legend lg2"><span><i>1</i>What it’s for</span><span><i>2</i>How it works (picture)</span><span><i>3</i>How to take (when in the day, how long)</span><span><b style="background:var(--red)">!</b>Watch out</span><span style="font-family:Caveat,cursive;font-size:20px;color:var(--pen)">blue pen = memory trick</span></div>
+<div class="legend lg2"><span><i>1</i>What it’s for</span><span><i>2</i>How it works (picture)</span><span><i>3</i>How to take (when in the day, how long)</span><span><b style="background:var(--red)">!</b>Watch out</span><span style="font-family:"Kantumruy Pro",system-ui,sans-serif;font-size:20px;color:var(--pen)">blue pen = memory trick</span></div>
 <div class="forms" id="forms"></div>
 <div id="list"></div>
 <div class="empty hide" id="empty">Nothing matches. Try the generic name (paracetamol, not Panadol) or an illness (fever, cough, diarrhoea).</div>
