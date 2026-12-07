@@ -103,7 +103,7 @@ a{color:inherit}
     outline: true, tagged: true, preferCSSPageSize: true,
     displayHeaderFooter: true,
     headerTemplate: '<span></span>',
-    footerTemplate: '<div style="width:100%;font:9px sans-serif;color:#5b6661;padding:0 11mm;display:flex;justify-content:space-between"><span>Cambodia medicine handbook — a memory aid, not a prescription</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>'
+    footerTemplate: '<div style="width:100%;font:9px sans-serif;color:#5b6661;padding:0 11mm;display:flex;justify-content:space-between"><span>Cambodia medicine handbook · Made by MED21MUTATION (COUCOU) · a memory aid, not a prescription</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>'
   });
   console.log('Wrote', OUT);
   await b.close();

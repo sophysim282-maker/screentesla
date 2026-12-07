@@ -279,6 +279,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .sumt td:first-child small{display:block;font-weight:400;color:var(--mute);font-size:12px}
 .sumt td:nth-child(2){color:var(--mute);font-size:13px}.sumt .wt{color:var(--red)}
 @media(max-width:600px){.sumt tbody tr:nth-child(even) td{background:none}.sumt tr{border-top:1px solid var(--line);padding:10px 14px!important}.sumt td{border:0;padding:3px 0}.sumt td:first-child{font-size:16px}.sumt td:first-child small{display:inline;margin-left:6px}.sumt td::before{float:none!important;display:block;width:auto!important;margin:4px 0 0!important;font-size:11px!important;text-transform:uppercase;letter-spacing:.05em}.sumt td:first-child::before,.sumt td:nth-child(2)::before{display:none}}
+.by{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--g);background:color-mix(in srgb,var(--g) 10%,var(--bg));border:1.5px solid var(--g);border-radius:999px;padding:3px 12px}footer .by{margin:0 0 10px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -292,7 +293,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <clipPath id="symclip"><circle cx="50" cy="50" r="50"/></clipPath></defs></svg>
 <div class="top" id="top">
 <div class="logo"><svg class="i" viewBox="0 0 48 48" width="50" height="50" style="color:#fff;stroke-width:3"><path d="M19 6h10v13h13v10H29v13H19V29H6V19h13z"/></svg></div>
-<div><h1>Cambodia medicine handbook</h1><div class="kh">សៀវភៅថ្នាំ ដែលប្រើញឹកញាប់នៅកម្ពុជា</div><p>Every common medicine by group, with a picture, the dose, what to watch for, and a short note to help you remember it.</p></div>
+<div><h1>Cambodia medicine handbook</h1><div class="kh">សៀវភៅថ្នាំ ដែលប្រើញឹកញាប់នៅកម្ពុជា</div><div class="by">Made by <b>MED21MUTATION</b> (COUCOU)</div><p>Every common medicine by group, with a picture, the dose, what to watch for, and a short note to help you remember it.</p></div>
 <div class="find"><input id="q" type="search" placeholder="Search: Panadol, dengue, cough, malaria…" aria-label="Search medicines" autocomplete="off"><span id="count"></span>
 <span class="links"><a href="#start">How to use</a><a href="#symptoms">Symptoms</a><a href="#body">Body map</a><a href="#steps-tx">First → next</a><a href="#map">Group map</a><a href="#protocols">Quick protocols</a><a href="#practice">Practise</a><a href="#tricks">Name tricks</a><a href="#danger">Danger list</a><a href="#sources">Sources</a></span></div>
 </div>
@@ -341,7 +342,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section class="sec"><h2>Short words</h2><p class="sub">OD once a day · BD twice a day · TDS 3 times a day · QID 4 times a day · q6h every 6 hours · PRN when needed · nocte at night · PO by mouth · IM into muscle · IV into vein · mg/kg milligrams per kg body weight · max most per day · G6PD blood test before primaquine · INR clotting test for warfarin.</p></section>
 
 <section class="sec" id="sources"><h2>Sources: where this information comes from</h2><p class="sub">Checked in December 2026 against the official Cambodian national programme guidelines below, with WHO guidance where no Cambodian document was found. A green badge on a medicine means it was checked against a Cambodian source; blue means WHO. Some Cambodian documents are a few years old — always look for a newer edition.</p><ol class="refs" id="refs"></ol></section>
-<footer><b>A memory aid, not a prescription.</b> Doses are typical doses from WHO and standard formularies. Always check weight, age, kidney and liver function, pregnancy and allergies, and follow the current Cambodian Ministry of Health national guidelines and the product leaflet. Brand names are examples seen in Cambodian pharmacies; products change. Buy only from licensed pharmacies — fake medicines circulate in the region.</footer>
+<footer><div class="by">Made by <b>MED21MUTATION</b> (COUCOU)</div><b>A memory aid, not a prescription.</b> Doses are typical doses from WHO and standard formularies. Always check weight, age, kidney and liver function, pregnancy and allergies, and follow the current Cambodian Ministry of Health national guidelines and the product leaflet. Brand names are examples seen in Cambodian pharmacies; products change. Buy only from licensed pharmacies — fake medicines circulate in the region.</footer>
 </main>
 <a class="totop" href="#top" aria-label="Back to top">↑<br>Top</a>
 </div>
