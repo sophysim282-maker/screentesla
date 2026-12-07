@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cambodia Medicine Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a pharmacist's own handbook: practical, warm, quick at the counter.
+   IDEA: a printed pocket formulary with coloured thumb-tabs and pen notes in the margin.
+   PICTURE: a drawn picture for every group and for every medicine's form (tablet, capsule, injection...).
+   COLOUR and TYPE: white paper, one bright colour per group tab; Kantumruy Pro (Cambodian-designed, Khmer + Latin), Caveat for pen notes.
+   LAYOUT: thumb-tab index left, entries right like booklet pages; on phones the tabs scroll across the top. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141816);--ink:light-dark(#1c2320,#e8ece9);--mute:light-dark(#5b6661,#a3ada8);
+--line:light-dark(#e4e6e1,#2b322f);--soft:light-dark(#f6f7f4,#1b201e);--pen:light-dark(#1f4fb8,#8fb2ff);--red:light-dark(#c2311a,#ff8a72);--g:#0b8a54}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Kantumruy Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+svg.i{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.top{display:grid;grid-template-columns:auto 1fr;gap:18px 22px;align-items:center;padding:28px max(4vw,16px) 22px;border-bottom:4px solid var(--g);max-width:1400px;margin:0 auto}
+.logo{width:76px;height:76px;background:var(--g);border-radius:16px;display:grid;place-items:center;transform:rotate(-4deg)}
+h1{font-size:clamp(30px,4.6vw,46px);font-weight:700}
+.top p{margin:4px 0 0;color:var(--mute)}
+.top .kh{font-size:18px;color:var(--g);font-weight:600;margin-top:2px}
+.find{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#q{flex:1 1 300px;font:17px "Kantumruy Pro",sans-serif;padding:13px 16px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);min-height:52px}
+#q:focus{outline:3px solid #ffc933;outline-offset:1px}
+#count{color:var(--mute);font-size:15px}
+.links{display:flex;gap:16px;flex-wrap:wrap}.links a{color:var(--g);font-weight:600;text-decoration:none;font-size:15px}
+.book{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1400px;margin:0 auto}
+.tabs{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:18px 0 18px max(4vw,16px)}
+.tab{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);font:600 15px "Kantumruy Pro",sans-serif;text-align:left;padding:5px 10px 5px 5px;border-radius:10px 0 0 10px;cursor:pointer;min-height:44px}
+.tab .ic{width:36px;height:36px;border-radius:9px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.tab .ic svg{width:24px;height:24px}
+.tab[aria-pressed=true]{background:var(--c);color:#fff}
+.tab[aria-pressed=true] .ic{background:rgba(255,255,255,.25)}
+.tab:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #ffc933;outline-offset:2px}
+main{padding:18px max(4vw,16px) 40px 28px;border-left:1px solid var(--line)}
+.sec{margin-bottom:44px}
+.sec>h2{font-size:30px;margin-bottom:4px}
+.sec>.sub{color:var(--mute);margin:0 0 18px;max-width:68ch}
+/* quick protocols */
+.proto{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.pc{border:2px solid var(--c);border-radius:14px;padding:14px 16px;background:color-mix(in srgb,var(--c) 7%,var(--bg))}
+.pc header{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.pc .pic{width:52px;height:52px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.pc .pic svg{width:34px;height:34px}
+.pc ul{margin:0;padding-left:18px;font-size:15px}.pc li{margin:3px 0}
+/* flashcard */
+.flash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);border:3px solid var(--c);border-radius:18px;overflow:hidden;max-width:880px}
+.flash .face{background:var(--c);color:#fff;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:240px}
+.flash .face svg{width:96px;height:96px}
+.flash .face h3{font-size:24px}
+.flash .back{padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.btn{border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:600 15px "Kantumruy Pro",sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.btn.main{background:var(--ink);color:var(--bg)}
+.hidden-ans{filter:blur(7px);user-select:none}
+/* groups */
+.gh{display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:16px;background:var(--c);color:#fff;margin-bottom:6px}
+.gh .big{width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+.gh .big svg{width:52px;height:52px}
+.gh h2{font-size:clamp(22px,3vw,30px)}
+.gh .kh{font-size:17px;opacity:.92}
+.rule{font-family:Caveat,cursive;font-size:22px;line-height:1.25;color:var(--pen);margin:8px 4px 10px;padding-left:12px;border-left:3px solid var(--c)}
+.entries{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));column-gap:28px}
+.d{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.form{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--c)}
+.form .pic{width:60px;height:60px;border-radius:14px;background:color-mix(in srgb,var(--c) 14%,var(--bg));display:grid;place-items:center}
+.form .pic svg{width:42px;height:42px}
+.form small{font-size:12px;color:var(--mute)}
+.d h3{font-size:19px}
+.d .br{font-size:14px;color:var(--mute);font-style:italic;margin-bottom:4px}
+.row{display:flex;gap:8px;font-size:15px;margin:3px 0}
+.row b{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;margin-top:1px}
+.row.u b{background:var(--g)}.row.o b{background:#2f6fd6}.row.w b{background:var(--red)}
+.row.w span{color:var(--red)}
+.note{font-family:Caveat,cursive;font-size:21px;line-height:1.2;color:var(--pen);margin-top:6px;transform:rotate(-.6deg)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 18px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#fff}
+.forms{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.forms div{display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--mute);gap:3px;width:70px}
+.forms svg{width:40px;height:40px;color:var(--ink)}
+.hide{display:none!important}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.suf td:first-child{font-weight:700;font-size:17px;color:var(--c)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px}
+.empty{padding:30px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:14px}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
+.scroll{overflow-x:auto}html{scroll-padding-top:20px}
+@media(max-width:860px){.book{display:block}.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;max-height:none;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.tab{flex:none;width:auto;border-radius:999px;padding:4px 14px 4px 4px;background:var(--soft)}.tab .ic{border-radius:50%;width:32px;height:32px}
+main{border:0;padding:18px 16px 40px}html{scroll-padding-top:70px}}
+@media(max-width:600px){.flash{grid-template-columns:1fr}.gh .big{width:60px;height:60px}.gh .big svg{width:40px;height:40px}.logo{width:60px;height:60px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400;font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.flash .face svg{transition:transform .3s}.flash:hover .face svg{transform:rotate(-8deg) scale(1.05)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="top">
+<div class="logo"><svg class="i" viewBox="0 0 48 48" width="50" height="50" style="color:#fff;stroke-width:3"><path d="M19 6h10v13h13v10H29v13H19V29H6V19h13z"/></svg></div>
+<div><h1>Cambodia medicine handbook</h1><div class="kh">សៀវភៅថ្នាំ ដែលប្រើញឹកញាប់នៅកម្ពុជា</div><p>Every common medicine by group, with a picture, the dose, what to watch for, and a short note to help you remember it.</p></div>
+<div class="find"><input id="q" type="search" placeholder="Search: Panadol, dengue, cough, malaria…" aria-label="Search medicines" autocomplete="off"><span id="count"></span>
+<span class="links"><a href="#protocols">Quick protocols</a><a href="#practice">Practise</a><a href="#tricks">Name tricks</a><a href="#danger">Danger list</a></span></div>
+</div>
+<div class="book">
+<nav class="tabs" id="tabs" aria-label="Medicine groups"></nav>
+<main>
+<section class="sec" id="protocols"><h2>Quick protocols for Cambodia</h2><p class="sub">The illnesses seen every day here, and what to give first. National programmes: CNM (malaria), CENAT (TB), NCHADS (HIV), Institut Pasteur du Cambodge (rabies).</p><div class="proto" id="proto"></div></section>
+
+<section class="sec" id="practice"><h2>Practise: flash cards</h2><p class="sub">Look at the picture and the name. Say what it is for, then show the answer.</p><div class="flash" id="flash"></div></section>
+
+<section class="sec" id="medicines"><h2>All medicines</h2>
+<p class="sub">Adult doses unless marked. Child doses are per kg of body weight.</p>
+<div class="legend"><span><b style="background:var(--g)">U</b>Used for</span><span><b style="background:#2f6fd6">D</b>Dose</span><span><b style="background:var(--red)">!</b>Watch out</span><span style="font-family:Caveat,cursive;font-size:20px;color:var(--pen)">blue pen = memory note</span></div>
+<div class="forms" id="forms"></div>
+<div id="list"></div>
+<div class="empty hide" id="empty">Nothing matches. Try the generic name (paracetamol, not Panadol) or an illness (fever, cough, diarrhoea).</div>
+</section>
+
+<section class="sec" id="tricks"><h2>Name tricks</h2><p class="sub">The end of a medicine’s name tells you its group. Learn the ending once, know hundreds of medicines.</p>
+<div class="scroll"><table class="stack suf"><thead><tr><th>Ending</th><th>Group</th><th>Examples</th><th>Remember</th></tr></thead><tbody id="suffix"></tbody></table></div></section>
+
+<section class="sec two" id="danger">
+<div><h2>Danger list</h2><p class="sub">Mistakes that harm patients most often.</p><div class="scroll"><table class="stack"><thead><tr><th>Never / avoid</th><th>Why</th></tr></thead><tbody id="dang"></tbody></table></div></div>
+<div><h2>Pregnancy &amp; children</h2><p class="sub">Always weigh the child and check the dose.</p><div class="scroll"><table class="stack"><thead><tr><th>Group</th><th>Usually OK</th><th>Avoid</th></tr></thead><tbody id="preg"></tbody></table></div></div>
+</section>
+
+<section class="sec"><h2>Short words</h2><p class="sub">OD once a day · BD twice a day · TDS 3 times a day · QID 4 times a day · q6h every 6 hours · PRN when needed · nocte at night · PO by mouth · IM into muscle · IV into vein · mg/kg milligrams per kg body weight · max most per day · G6PD blood test before primaquine · INR clotting test for warfarin.</p></section>
+
+<footer><b>A memory aid, not a prescription.</b> Doses are typical doses from WHO and standard formularies. Always check weight, age, kidney and liver function, pregnancy and allergies, and follow the current Cambodian Ministry of Health national guidelines and the product leaflet. Brand names are examples seen in Cambodian pharmacies; products change. Buy only from licensed pharmacies — fake medicines circulate in the region.</footer>
+</main>
+</div>
+
+<script>
+{
+const G=[
+{id:"pain",n:"Pain & fever",k:"ថ្នាំបំបាត់ការឈឺចាប់ និងគ្រុនក្តៅ",c:"#d9480f",t:"Paracetamol first. In fever season assume dengue until proven otherwise: no ibuprofen, aspirin or diclofenac."},
+{id:"pen",n:"Antibiotics: penicillins & cephalosporins",k:"ថ្នាំអង់ទីប៊ីយ៉ូទិក (ប៉េនីស៊ីលីន)",c:"#1864ab",t:"Ask about penicillin allergy first. Finish the full course. Colds and most sore throats do not need antibiotics."},
+{id:"abx",n:"Antibiotics: other classes",k:"ថ្នាំអង់ទីប៊ីយ៉ូទិក ផ្សេងៗ",c:"#3b5bdb",t:"Doxycycline for scrub typhus & leptospirosis. Melioidosis (farmers, diabetics) needs IV ceftazidime/meropenem then long co-trimoxazole."},
+{id:"mal",n:"Malaria",k:"ថ្នាំគ្រុនចាញ់",c:"#c2255c",t:"Test first (RDT or slide). Treat with the 3-day ACT the national programme (CNM) currently uses, plus primaquine. Check G6PD before 14-day primaquine."},
+{id:"tb",n:"Tuberculosis",k:"ថ្នាំរបេង",c:"#862e9c",t:"6 months: 2 months HRZE, then 4 months HR. Daily, observed (DOTS). Free at health centres. Never use only one TB drug."},
+{id:"hiv",n:"HIV",k:"ថ្នាំប្រឆាំងមេរោគអេដស៍",c:"#5f3dc4",t:"TLD one tablet daily for life, free at NCHADS ART sites. PEP must start within 72 hours."},
+{id:"fv",n:"Antifungal & antiviral",k:"ថ្នាំប្រឆាំងផ្សិត និងវីរុស",c:"#0c8599",t:"“-azole” = fungus, “-vir” = virus. Skin fungus is very common in the hot, humid climate: keep skin dry."},
+{id:"worm",n:"Worms, parasites & scabies",k:"ថ្នាំទម្លាក់ព្រូន និងកមរមាស់",c:"#2b8a3e",t:"Albendazole every 6 months for children over 1 year (school deworming). Raw fish dishes spread liver fluke: praziquantel."},
+{id:"gi",n:"Stomach & gut",k:"ថ្នាំក្រពះ និងពោះវៀន",c:"#e67700",t:"Diarrhoea = ORS + zinc first. Most diarrhoea needs no antibiotic; give one only for blood in the stool or cholera."},
+{id:"cv",n:"Blood pressure & heart",k:"ថ្នាំសម្ពាធឈាម និងបេះដូង",c:"#c92a2a",t:"Common start in Cambodia: amlodipine. Add an ACE inhibitor or losartan. Take every day, even with no symptoms."},
+{id:"dm",n:"Diabetes",k:"ថ្នាំទឹកនោមផ្អែម",c:"#a61e4d",t:"Metformin first. Warn every patient about low sugar (hypoglycaemia): 15 g sugar, wait 15 minutes, recheck."},
+{id:"resp",n:"Cough, asthma & allergy",k:"ថ្នាំក្អក ហឺត និងអាឡែស៊ី",c:"#1098ad",t:"Asthma: reliever (salbutamol) + preventer (steroid inhaler). Cough syrups only ease symptoms; look for the cause (TB if more than 2 weeks)."},
+{id:"ster",n:"Steroids",k:"ថ្នាំស្តេរ៉ូអ៊ីត",c:"#495057",t:"Powerful and often misused in mixed “fast cure” packets. Do not stop suddenly after more than 3 weeks of use."},
+{id:"vit",n:"Vitamins, iron & minerals",k:"វីតាមីន និងជាតិរ៉ែ",c:"#5c940d",t:"Pregnancy: iron + folic acid daily. Vitamin A twice a year for under-5s. Thiamine (B1) saves infants with beriberi."},
+{id:"neuro",n:"Brain, nerves & mental health",k:"ថ្នាំប្រព័ន្ធប្រសាទ និងសុខភាពផ្លូវចិត្ត",c:"#364fc7",t:"Carbamazepine and allopurinol cause severe skin reactions more often in Southeast Asian people (HLA genes). Stop at the first rash."},
+{id:"wom",n:"Women & maternity",k:"សុខភាពស្ត្រី និងមាតា",c:"#d6336c",t:"Every birth: oxytocin 10 units IM right after the baby. Eclampsia: magnesium sulfate."},
+{id:"skin",n:"Skin, eye & ear",k:"ថ្នាំស្បែក ភ្នែក និងត្រចៀក",c:"#9c6644",t:"Strong steroid creams are sold as “whitening” creams — they thin the skin and hide infection."},
+{id:"oth",n:"Gout, thyroid, urinary",k:"ថ្នាំរលាកសន្លាក់ ក្រពេញទីរ៉ូអ៊ីត ផ្លូវនោម",c:"#6741d9",t:"Gout attack: colchicine or NSAID. Start allopurinol only after the attack settles."},
+{id:"em",n:"Emergency & poisoning",k:"ថ្នាំសង្គ្រោះបន្ទាន់",c:"#e03131",t:"Anaphylaxis: adrenaline IM first, everything else second. Pesticide poisoning: atropine until the chest is dry."}
+];
+// [group, name, brands, use, dose, watch, remember]
+const D=[
+["pain","Paracetamol (acetaminophen)","Panadol, Efferalgan, Doliprane, Para","Fever, mild–moderate pain; the only safe painkiller in dengue","500 mg–1 g every 4–6 h, max 4 g/day (3 g if liver disease or alcohol). Child 15 mg/kg every 6 h","Overdose destroys the liver silently. Many cold mixes already contain it — count all sources","Fever first-line, 4 g max, 8 tablets of 500 mg a day"],
+["pain","Ibuprofen","Brufen, Advil, Nurofen","Pain, inflammation, period pain, fever (not dengue)","200–400 mg every 6–8 h with food, max 1.2 g/day (2.4 g under doctor). Child 5–10 mg/kg every 8 h","Not in dengue, stomach ulcer, kidney disease, asthma attacks, last 3 months of pregnancy","NSAID = take with food, never in dengue"],
+["pain","Diclofenac","Voltaren, Cataflam","Joint, back and muscle pain; kidney stone pain","50 mg 2–3 times/day with food, max 150 mg/day. Gel on skin 3–4 times/day","Stomach bleeding, heart and kidney risk. Injection often overused — oral works","Strong NSAID: shortest time, lowest dose"],
+["pain","Mefenamic acid","Ponstan","Period pain, toothache","500 mg 3 times/day with food, max 7 days","Diarrhoea, stomach bleeding; avoid in asthma and kidney disease","“Ponstan for period pain”"],
+["pain","Aspirin","Aspirin, Aspegic","Pain (high dose); heart attack and stroke prevention (low dose 75–100 mg)","Pain 300–600 mg every 4–6 h. Heart: 75–100 mg once daily. Suspected heart attack: 300 mg chewed","Never under 16 years (Reye syndrome); never in dengue; bleeding","Low dose saves the heart, high dose hurts the stomach"],
+["pain","Meloxicam","Mobic","Arthritis, long-term joint pain","7.5–15 mg once daily with food","Same NSAID risks; check kidneys in the elderly","Once a day NSAID for joints"],
+["pain","Celecoxib","Celebrex","Arthritis when stomach is a worry","100–200 mg twice daily","Gentler on the stomach but more heart risk; sulfa allergy","“Cele-” = celebrates the stomach"],
+["pain","Tramadol","Tramal, Tramadol","Moderate–severe pain","50–100 mg every 4–6 h, max 400 mg/day (300 mg if elderly)","Dependence, fits, dizziness, vomiting; not with antidepressants (serotonin syndrome). Controlled","Weak opioid: short course only"],
+["pain","Morphine","Morphine sulfate (oral, injection)","Severe pain, cancer pain, palliative care","Oral 5–10 mg every 4 h, adjust. IV 2.5–5 mg slowly","Slow breathing, constipation (always give a laxative), drowsiness. Antidote naloxone","Morphine → laxative + naloxone ready"],
+
+["pen","Amoxicillin","Amoxil, Ospamox, Clamoxyl","Ear, throat (strep), sinus, chest infections, pneumonia, H. pylori","500 mg 3 times/day 5–7 days (pneumonia 1 g 3 times/day). Child pneumonia 40 mg/kg twice daily 5 days","Penicillin allergy; rash; diarrhoea","Workhorse antibiotic: “amox for the chest and ear”"],
+["pen","Amoxicillin + clavulanic acid","Augmentin, Curam, Amoclav","Bites, sinusitis, resistant chest/skin infections, UTI","625 mg 3 times/day or 1 g twice daily, 5–7 days, with food","More diarrhoea; liver problems; penicillin allergy","Clav = shield against resistant bacteria"],
+["pen","Ampicillin","Ampicillin injection","Severe infections in newborns and children (with gentamicin), meningitis","IV 1–2 g every 6 h. Newborn 50 mg/kg every 8–12 h","Penicillin allergy; rash with glandular fever","Amp + gent = sick newborn"],
+["pen","Cloxacillin","Cloxacillin, Orbenin","Staph skin infections, boils, cellulitis, bone infection","500 mg–1 g 4 times/day on an empty stomach","Take 1 hour before food; allergy","Clox for staph on the skin"],
+["pen","Benzathine benzylpenicillin","Extencilline, Bicillin, Penadur","Syphilis, rheumatic fever prevention, strep throat","2.4 million units deep IM single dose (syphilis). Rheumatic: 1.2 MU every 3–4 weeks","Anaphylaxis — keep adrenaline ready; painful injection","One shot cures early syphilis"],
+["pen","Cefalexin","Keflex, Cefalexin","Skin, urinary and throat infections; safe in pregnancy","250–500 mg every 6 h (or 500 mg–1 g twice daily) 5–7 days","Mild cross-allergy with penicillin","1st-generation “cef” for skin"],
+["pen","Cefuroxime","Zinnat, Zinacef","Sinusitis, chest infections, UTI, Lyme","250–500 mg twice daily with food","Diarrhoea; allergy","2nd generation, twice a day"],
+["pen","Cefixime","Suprax, Cefixime","UTI, typhoid (child), gonorrhoea (with azithromycin), chest infections","400 mg once daily or 200 mg twice daily. Child 8–10 mg/kg/day (typhoid 20 mg/kg/day)","Diarrhoea; resistance growing","Oral 3rd generation: “fix it by mouth”"],
+["pen","Ceftriaxone","Rocephin, Ceftriaxone","Severe infections: meningitis, sepsis, typhoid, pneumonia, gonorrhoea","1–2 g IV/IM once daily (meningitis 2 g twice daily). Child 50–80 mg/kg/day (meningitis 100 mg/kg/day)","Never mix with calcium solutions in newborns; allergy","Once-a-day hospital hero"],
+["pen","Ceftazidime","Fortum, Ceftazidime","Melioidosis, Pseudomonas, febrile neutropenia","2 g IV every 8 h (melioidosis at least 10–14 days)","Kidney dose adjustment","“Taz” for melioidosis"],
+
+["abx","Azithromycin","Zithromax, Azicin","Typhoid, chlamydia, chest infection, scrub typhus in pregnancy/children, cholera, bloody diarrhoea","500 mg once daily 3 days. Typhoid 500 mg–1 g daily 7 days. Chlamydia 1 g single. Child 10 mg/kg/day","Heart rhythm (QT); diarrhoea","Z-pack: 3 days covers a week"],
+["abx","Clarithromycin","Klacid","H. pylori (with PPI + amoxicillin), chest infections, penicillin allergy","250–500 mg twice daily","Many drug interactions (statins, heart drugs); bitter taste","Clari clears H. pylori"],
+["abx","Erythromycin","Erythrocin","Penicillin allergy, acne, pregnancy-safe option, newborn eye","250–500 mg 4 times/day","Stomach upset; interactions","Old macrolide, many doses"],
+["abx","Doxycycline","Vibramycin, Doxy","Scrub typhus, leptospirosis, rickettsia, chlamydia, acne, cholera, malaria prevention","100 mg twice daily (200 mg first day) 7 days. Cholera 300 mg single","Not under 8 years or in pregnancy; take with a full glass of water and stay upright 30 min; sunburn","Doxy for fevers from rats, mites and rice fields"],
+["abx","Ciprofloxacin","Ciproxin, Ciprobay","UTI, bloody diarrhoea, prostatitis","500 mg twice daily (UTI 3 days; diarrhoea 3 days)","Tendon rupture, nerve damage; avoid in children and pregnancy; not with antacids/milk. Typhoid often resistant in Asia","“-floxacin” = protect the tendons"],
+["abx","Levofloxacin","Tavanic, Levoflox","Pneumonia, sinusitis, drug-resistant TB","500–750 mg once daily","Same as cipro; heart rhythm; blood sugar swings","Respiratory quinolone"],
+["abx","Co-trimoxazole (sulfamethoxazole + trimethoprim)","Bactrim, Septrin, Biseptol","Melioidosis maintenance, HIV prophylaxis, UTI, PCP pneumonia","960 mg twice daily. HIV prophylaxis 960 mg once daily. Melioidosis: weight-based, 12–20 weeks","Sulfa allergy, severe skin reactions, low blood counts, high potassium; avoid late pregnancy and G6PD deficiency","“Cotrim” protects HIV patients"],
+["abx","Metronidazole","Flagyl","Amoebic dysentery, giardia, BV, trichomonas, dental and abdominal infections","400–500 mg 3 times/day 5–7 days (amoebiasis 750 mg 3 times/day). Trichomonas 2 g single","No alcohol during and 48 h after (violent vomiting); metallic taste; dark urine","“Flagyl + beer = fire”"],
+["abx","Nitrofurantoin","Macrobid, Furadantin","Simple bladder infection in women","100 mg (MR) twice daily 5 days","Not if kidney function poor; not at full-term pregnancy; brown urine normal","For the bladder only, not the kidney"],
+["abx","Gentamicin","Garamycin, Gentamicin","Sepsis (with ampicillin), severe UTI, newborn infection","5–7 mg/kg IV/IM once daily. Newborn 5 mg/kg daily","Damages kidneys and hearing; monitor in the elderly","Gent hurts ears and kidneys"],
+["abx","Meropenem","Meronem","Severe melioidosis, resistant hospital infections","1 g IV every 8 h (2 g in brain infection)","Reserve antibiotic — protect it; kidney adjustment","Last line: save it"],
+["abx","Clindamycin","Dalacin","Bone and skin infections, dental, penicillin allergy, MRSA","300–450 mg 4 times/day","C. difficile severe diarrhoea","Stop if watery diarrhoea"],
+["abx","Vancomycin","Vancocin","MRSA, serious staph infections","IV 15–20 mg/kg every 8–12 h, infuse slowly","Red-man reaction if fast; kidney and ear toxicity; check levels","Vanco = slow drip, check levels"],
+
+["mal","Artesunate + mefloquine (ASMQ)","ASMQ fixed-dose","Uncomplicated P. falciparum and P. vivax — national first line in Cambodia (check CNM updates)","Adult: 2 tablets of 100/220 mg once daily for 3 days (by weight)","Mefloquine: dizziness, bad dreams; avoid with psychiatric illness or seizures","3 days, then primaquine"],
+["mal","Pyronaridine + artesunate","Pyramax","Uncomplicated malaria (used by CNM in some areas/years)","By weight once daily 3 days (adult 65 kg+: 4 tablets 180/60 mg)","Liver tests; vomiting","Alternative ACT when ASMQ not used"],
+["mal","Artemether + lumefantrine","Coartem, Riamet","Uncomplicated malaria where recommended; travellers","4 tablets (20/120) at 0, 8 h then twice daily to total 6 doses (3 days), with fatty food or milk","Must take with food to absorb","Coartem loves fatty food"],
+["mal","Artesunate injection","Artesun","Severe malaria (confusion, fits, jaundice, shock, can’t swallow)","2.4 mg/kg IV/IM at 0, 12, 24 h, then daily until able to swallow; then full 3-day ACT. Child under 20 kg 3 mg/kg","Delayed anaemia — recheck blood at 1–3 weeks","Severe = injection artesunate, never wait"],
+["mal","Primaquine","Primaquine","P. falciparum: single low dose blocks spread. P. vivax: 14 days stops relapse","P.f: 0.25 mg/kg single dose. P.v: 0.25–0.5 mg/kg daily 14 days (G6PD-deficient: 0.75 mg/kg weekly 8 weeks)","Breaks red cells in G6PD deficiency (common in Cambodia): test first for 14-day course. Not in pregnancy or under 6 months","Prima = Protect the community and stop relapse"],
+["mal","Quinine","Quinine sulfate/dihydrochloride","Severe malaria when artesunate unavailable; first-trimester malaria (with clindamycin)","10 mg/kg (salt) 3 times/day 7 days","Low blood sugar, ringing ears, heart rhythm","Quinine = check glucose"],
+
+["tb","Rifampicin (R)","Part of FDC tablets","TB, leprosy; latent TB (with rifapentine-type regimens)","10 mg/kg daily (adult 600 mg) — usually as fixed-dose tablets by weight","Orange urine, tears and sweat (harmless); liver; stops the contraceptive pill and many HIV drugs working","R = Red/orange everything"],
+["tb","Isoniazid (H)","INH; FDC","TB treatment and TB prevention (TPT, 3HP with rifapentine)","5 mg/kg daily (adult 300 mg). Always with pyridoxine (B6) 10–25 mg","Liver, numb feet (prevent with B6); alcohol increases liver risk","H needs B6"],
+["tb","Pyrazinamide (Z)","Part of FDC","First 2 months of TB treatment","25 mg/kg daily","Liver, joint pain, gout","Z = Zone of joints"],
+["tb","Ethambutol (E)","Part of FDC","First 2 months of TB treatment","15–20 mg/kg daily","Eye damage (colour vision) — report blurred vision","E = Eyes"],
+["tb","RHZE / RH fixed-dose combination","4FDC, 2FDC","Standard 6-month adult TB: 2RHZE/4RH","By weight, e.g. 55–70 kg: 4 tablets daily. Observed daily (DOTS)","Interrupting treatment creates drug-resistant TB","“2 months of 4, then 4 months of 2”"],
+["tb","Pyridoxine (vitamin B6)","Vitamin B6","Prevents isoniazid nerve damage","10–25 mg daily (50 mg in HIV/pregnancy/alcohol)","Very safe","Always with isoniazid"],
+
+["hiv","TLD (tenofovir + lamivudine + dolutegravir)","TLD fixed-dose","First-line HIV treatment, PEP","1 tablet once daily for life (PEP: 28 days, start within 72 h)","Keep 2 h before or 6 h after antacids, iron, calcium; weight gain; check kidneys","One pill, once a day, for life"],
+["hiv","TLE (tenofovir + lamivudine + efavirenz)","TLE fixed-dose","Older first-line regimen","1 tablet at bedtime","Vivid dreams, dizziness first weeks; rash","Take at night to sleep through dizziness"],
+["hiv","Tenofovir + emtricitabine (PrEP)","Truvada, generic","HIV prevention (PrEP) for people at high risk","1 tablet daily","Kidney check; works after 7 days of daily use","PrEP = Prevent before"],
+["hiv","Nevirapine (infant)","Nevirapine syrup","Prevent mother-to-child HIV transmission","Infant syrup daily for 6 weeks (dose by weight per NCHADS)","Rash, liver in adults","Baby protection after birth"],
+
+["fv","Fluconazole","Diflucan, Flucan","Vaginal thrush, oral/oesophageal thrush, cryptococcal meningitis (HIV)","Vaginal: 150 mg single. Oral thrush 100–200 mg daily 7–14 days. Crypto: high dose per protocol","Interactions (warfarin, statins); liver; avoid in pregnancy (high doses)","One capsule cures vaginal thrush"],
+["fv","Clotrimazole","Canesten","Tinea, athlete’s foot, vaginal thrush, nappy rash with yeast","Cream 2–3 times/day, continue 2 weeks after clearing. Pessary 500 mg single","Mild burning","Keep going 2 weeks after skin looks clear"],
+["fv","Ketoconazole (cream, shampoo)","Nizoral","Dandruff, pityriasis versicolor (pale patches), tinea","Shampoo: leave 5 min, 2×/week. Cream once–twice daily","Do not use tablets — liver damage","Patches on the back = keto shampoo"],
+["fv","Miconazole","Daktarin oral gel / cream","Oral thrush, skin fungus","Oral gel 2.5 ml 4 times/day after food","Increases warfarin effect","Gel for the mouth"],
+["fv","Nystatin","Mycostatin","Oral thrush in babies, denture mouth","1 ml (100,000 units) 4 times/day after feeds","Very safe","Babies’ white mouth"],
+["fv","Griseofulvin","Grisovin","Scalp ringworm (tinea capitis) in children","Adult 500 mg daily; child 10–20 mg/kg/day with fatty food, 6–8 weeks","Not in pregnancy; men avoid fathering a child for 6 months","Scalp ring in kids, with milk"],
+["fv","Terbinafine","Lamisil","Nail fungus, stubborn tinea","250 mg daily (skin 2–4 weeks, nails 6–12 weeks); cream 1–2 times/day","Liver; taste change","Nails need months"],
+["fv","Whitfield’s ointment (benzoic + salicylic acid)","Whitfield, local brands","Cheap treatment for tinea (ringworm)","Apply twice daily for 3–4 weeks","Stings broken skin; not on face","Old, cheap, works"],
+["fv","Aciclovir","Zovirax","Herpes (cold sores, genital), shingles, chickenpox in adults","Herpes 400 mg 3 times/day 7–10 days. Shingles 800 mg 5 times/day 7 days","Drink water; kidney dose adjustment","Start within 72 h"],
+["fv","Oseltamivir","Tamiflu","Influenza (severe or high-risk), avian flu","75 mg twice daily 5 days. Child by weight","Nausea — take with food","Best within 48 h"],
+
+["worm","Albendazole","Zentel, Albenza","Roundworm, hookworm, whipworm, pinworm; school and child deworming","400 mg single dose (child 1–2 years 200 mg); repeat every 6 months","Avoid first 3 months of pregnancy","Twice a year, one tablet"],
+["worm","Mebendazole","Vermox, Fugacar","Same worms as albendazole","500 mg single dose, or 100 mg twice daily 3 days","Avoid first trimester","Same job, Fugacar in Cambodia"],
+["worm","Praziquantel","Biltricide","Liver fluke (Opisthorchis, from raw fish), Schistosoma mekongi (Mekong), tapeworm","Liver fluke: 25 mg/kg 3 times in 1 day. Schisto: 40–60 mg/kg in 1 day","Dizziness, stomach pain","Raw fish = fluke = prazi"],
+["worm","Ivermectin","Stromectol, Mectizan","Strongyloides, scabies (crusted or many people), lice","200 micrograms/kg single dose (strongyloides 2 days; scabies repeat after 7 days)","Not under 15 kg or in pregnancy","One dose clears threadworm"],
+["worm","Permethrin 5% cream","Lyclear, Elimite","Scabies","Whole body neck down, leave 8–12 h, wash off; repeat after 7 days. Treat all household","Wash bedding and clothes in hot water","Treat the whole house the same night"],
+["worm","Benzyl benzoate 25%","Ascabiol","Scabies (cheap)","Apply neck down on 3 nights, wash on day 4 (dilute for children)","Burns; not on face","Cheap scabies lotion"],
+
+["gi","Oral rehydration salts (ORS)","ORS, Oralyte","Diarrhoea, dehydration, dengue (oral fluids)","After each loose stool: under 2 y 50–100 ml; 2–10 y 100–200 ml; older as much as wanted. 1 sachet in exact water stated","Wrong dilution is dangerous; mix fresh daily","ORS + zinc saves children"],
+["gi","Zinc sulfate","Zinc dispersible tablets","Child diarrhoea (shorter, less repeats)","Under 6 months 10 mg; 6 months+ 20 mg daily for 10–14 days","Vomiting if on empty stomach","10–14 days even after diarrhoea stops"],
+["gi","Omeprazole","Losec, Omez, Omepra","Ulcer, reflux, gastritis, H. pylori, stomach protection","20–40 mg once daily 30 min before breakfast","Long-term: low magnesium, B12, bone; may hide stomach cancer in older patients","“-prazole” = before breakfast"],
+["gi","Esomeprazole","Nexium","Same as omeprazole","20–40 mg once daily before breakfast","Same as omeprazole","Nex-ium = next-generation omeprazole"],
+["gi","Famotidine","Pepcid","Heartburn, ulcer","20 mg twice daily or 40 mg at night","Reduce in kidney failure","“-tidine” = acid H2 blocker"],
+["gi","Antacid (aluminium + magnesium hydroxide)","Maalox, Gelusil, Mylanta","Heartburn, indigestion","10–20 ml or 1–2 tablets after meals and at bedtime","Keep 2 h away from other medicines (blocks antibiotics, iron, HIV drugs)","Quick relief, 2-hour gap"],
+["gi","Domperidone","Motilium","Nausea, vomiting, bloating","10 mg up to 3 times/day, max 30 mg/day, up to 1 week","Heart rhythm problems; not with clarithromycin/fluconazole","Short course, low dose"],
+["gi","Metoclopramide","Primperan, Plasil","Nausea and vomiting","10 mg up to 3 times/day, max 5 days","Muscle spasms (face, neck) in young people","Watch the young for stiff neck"],
+["gi","Ondansetron","Zofran","Vomiting (gastroenteritis, chemo, after surgery)","4–8 mg every 8 h","Constipation, headache, QT","“-setron” = stop vomiting"],
+["gi","Hyoscine butylbromide","Buscopan","Stomach cramps, colic, period cramps","10–20 mg 3–4 times/day","Dry mouth, blurred vision; not in glaucoma or urine retention","Bus-co-pan for the cramps"],
+["gi","Loperamide","Imodium","Adult watery diarrhoea, travellers","4 mg then 2 mg after each loose stool, max 16 mg/day","Not with blood or fever, not in children","Not for bloody or child diarrhoea"],
+["gi","Diosmectite","Smecta","Diarrhoea (adjunct)","1 sachet 3 times/day in water","Separate from other drugs by 2 h; constipation","Smecta coats the gut"],
+["gi","Bisacodyl","Dulcolax","Constipation, bowel prep","5–10 mg at night","Cramps; not for long-term use","Tonight’s tablet, tomorrow’s result"],
+["gi","Lactulose","Duphalac","Constipation, liver encephalopathy","15 ml twice daily (liver: adjust to 2–3 soft stools)","Wind, bloating","Gentle, safe in pregnancy"],
+["gi","Simethicone","Air-X, Espumisan","Wind, bloating, infant colic","40–125 mg after meals","Very safe","Pops the bubbles"],
+
+["cv","Amlodipine","Norvasc, Amlor","High blood pressure, angina","5–10 mg once daily","Ankle swelling, flushing, headache","“-dipine” = swollen ankles"],
+["cv","Nifedipine (retard)","Adalat retard","High blood pressure, pregnancy hypertension, preterm labour","20–40 mg twice daily (slow-release only)","Never bite short-acting capsules under the tongue — dangerous drop","Retard = slow, safe"],
+["cv","Enalapril","Renitec","High blood pressure, heart failure, diabetic kidney","2.5–20 mg twice daily, max 40 mg/day","Dry cough, high potassium; never in pregnancy","“-pril” = dry cough"],
+["cv","Captopril","Capoten","High blood pressure, heart failure","12.5–50 mg 2–3 times/day","Same as enalapril; take before food","Short-acting “-pril”"],
+["cv","Losartan","Cozaar","High blood pressure when ACE inhibitor causes cough","50–100 mg once daily","High potassium; not in pregnancy","“-sartan” = ACE without the cough"],
+["cv","Hydrochlorothiazide","HCTZ, Esidrex","High blood pressure","12.5–25 mg every morning","Low potassium, gout, raised sugar","Morning water tablet"],
+["cv","Furosemide","Lasix","Fluid overload, heart failure, swelling","20–80 mg in the morning (IV 20–40 mg)","Low potassium, dehydration, kidney injury","Lasix = lasts six hours of passing urine"],
+["cv","Spironolactone","Aldactone","Heart failure, liver ascites, resistant hypertension","25–100 mg once daily","High potassium (dangerous with ACEi), breast growth in men","Keeps potassium in"],
+["cv","Atenolol","Tenormin","Hypertension, angina, fast heart rate","25–100 mg once daily","Not in asthma; slow pulse; do not stop suddenly","“-olol” = slow heart, check asthma"],
+["cv","Bisoprolol","Concor","Heart failure, angina, hypertension","1.25–10 mg once daily","Slow pulse, tiredness; avoid in asthma","Heart-failure beta blocker"],
+["cv","Propranolol","Inderal","Tremor, migraine prevention, thyroid storm, varices, anxiety","10–40 mg 2–3 times/day","Asthma attacks; hides low sugar symptoms","Non-selective “-olol”"],
+["cv","Atorvastatin","Lipitor","High cholesterol, after heart attack/stroke, diabetes over 40","10–80 mg once daily","Muscle pain (stop if severe), liver; not in pregnancy","“-statin” = check muscles"],
+["cv","Simvastatin","Zocor","High cholesterol","20–40 mg at night","Muscle pain; many interactions (clarithromycin)","Night-time statin"],
+["cv","Clopidogrel","Plavix","After heart attack, stent, stroke","75 mg once daily (loading 300–600 mg)","Bleeding; omeprazole reduces effect","Keeps stents open"],
+["cv","Isosorbide dinitrate","Isoket, Isordil","Angina","5 mg under tongue for chest pain; 10–40 mg 2–3 times/day","Headache, low BP; never with sildenafil (Viagra)","No nitrate with Viagra"],
+["cv","Digoxin","Lanoxin","Atrial fibrillation, heart failure","62.5–250 micrograms daily","Toxicity: nausea, yellow vision, slow pulse; low potassium worsens it","Yellow vision = toxic"],
+["cv","Warfarin","Coumadin","Clots, AF, valve replacement","Dose by INR (target usually 2–3)","Bleeding; many interactions (antibiotics, NSAIDs, herbal); vitamin K reverses","Check INR, ask before any new drug"],
+["cv","Methyldopa","Aldomet","High blood pressure in pregnancy","250 mg 2–3 times/day, max 3 g","Drowsiness, depression","Pregnancy BP classic"],
+
+["dm","Metformin","Glucophage, Diamet","Type 2 diabetes first line, PCOS","500 mg twice daily with meals, increase to max 2 g/day (2.55 g)","Stomach upset; stop if kidney failure (eGFR under 30), dehydration, IV contrast; low B12","Metformin first, with food"],
+["dm","Gliclazide","Diamicron","Type 2 diabetes add-on","40–160 mg twice daily (MR 30–120 mg once daily)","Low blood sugar — eat regularly","Safer sulfonylurea"],
+["dm","Glibenclamide","Daonil","Type 2 diabetes (cheap)","2.5–15 mg daily with breakfast","Strong long hypoglycaemia — avoid in elderly and kidney disease","Old and risky for elders"],
+["dm","Glimepiride","Amaryl","Type 2 diabetes","1–4 mg once daily with breakfast","Hypoglycaemia","Once daily sulfonylurea"],
+["dm","Insulin (regular / NPH / premix 30/70)","Actrapid, Insulatard, Mixtard 30","Type 1 diabetes, uncontrolled type 2, pregnancy diabetes, DKA","Premix: twice daily 30 min before breakfast and dinner, dose by sugar. DKA: IV regular insulin 0.1 unit/kg/h","Hypoglycaemia; keep unopened vials in the fridge, opened vial at room temp 28 days","Rule of 15: 15 g sugar, wait 15 min"],
+["dm","Glucose 50% / 10%","Dextrose","Low blood sugar in unconscious patients","Adult 50 ml of 50% IV (or 250 ml 10%). Child 2–5 ml/kg of 10%","50% burns veins — use a large vein","Unconscious diabetic? Give sugar first"],
+
+["resp","Salbutamol","Ventolin, Asthalin","Asthma and COPD attacks (reliever)","Inhaler 100–200 micrograms (1–2 puffs) as needed; attack: 4–10 puffs via spacer every 20 min. Nebuliser 2.5–5 mg","Shaking, fast heart, low potassium. Tablets work worse — prefer inhaler","Blue inhaler = rescue"],
+["resp","Beclomethasone inhaler","Becotide, Clenil","Asthma prevention (preventer)","100–400 micrograms twice daily every day","Oral thrush — rinse mouth after use","Brown/orange inhaler = every day"],
+["resp","Budesonide + formoterol","Symbicort","Asthma (reliever + preventer in one), COPD","1–2 puffs twice daily (+ as needed)","Thrush, tremor","Two in one"],
+["resp","Aminophylline / theophylline","Theodur, Aminophylline","Asthma/COPD when inhalers unavailable","Theophylline 200–300 mg twice daily","Narrow safe range: vomiting, fast heart, fits; interactions (cipro, erythromycin)","Old, cheap, toxic if too much"],
+["resp","Montelukast","Singulair","Asthma prevention, allergic rhinitis","10 mg at night (child 4–5 mg)","Mood changes, nightmares","Night tablet for allergy-asthma"],
+["resp","Cetirizine","Zyrtec, Cetrizin","Allergy, hives, runny nose, itching","10 mg once daily (child 2–5 y 2.5–5 mg)","Mild drowsiness","Once a day, little sleepy"],
+["resp","Loratadine","Clarityne, Lorid","Allergy without sleepiness","10 mg once daily","Very safe","Clarity = no drowsiness"],
+["resp","Chlorphenamine (chlorpheniramine)","Piriton, CTM","Allergy, itch, cold mixes","4 mg every 4–6 h, max 24 mg/day","Strong drowsiness — no driving; not in newborns","CTM = sleepy antihistamine"],
+["resp","Promethazine","Phenergan","Allergy, nausea, sedation","25 mg at night (or 10–25 mg 2–3 times/day)","Never under 2 years (breathing stops); drowsy","Not for babies"],
+["resp","Ambroxol","Mucosolvan, Ambrolex","Productive cough with sticky phlegm","30 mg 3 times/day","Mild stomach upset","Loosens phlegm"],
+["resp","Bromhexine","Bisolvon","Productive cough","8 mg 3 times/day","Stomach upset","Parent of ambroxol"],
+["resp","Carbocisteine","Rhinathiol, Mucodyne","Thick phlegm, COPD","750 mg 3 times/day","Avoid in active ulcer","Thins mucus"],
+["resp","Dextromethorphan","Robitussin DM, many syrups","Dry tickly cough","15–30 mg every 6–8 h","Not under 6 years; misused at high doses; not with antidepressants","Dry cough only"],
+
+["ster","Prednisolone","Prednisolone, Predsol","Asthma/COPD attack, allergy, autoimmune, nephrotic","Asthma: 40–50 mg once daily 5 days (child 1–2 mg/kg). Take in the morning with food","Raises sugar and BP, ulcers, infection risk; taper if more than 3 weeks","Morning, with food, taper if long"],
+["ster","Dexamethasone","Dexa, Decadron","Severe allergy, brain swelling, croup, preterm baby lungs, severe COVID","Croup 0.15–0.6 mg/kg single. Adult 4–8 mg IV/PO. Preterm: 6 mg IM every 12 h × 4","Often misused in mixed pills for “instant” relief and weight gain — causes Cushing face, diabetes, adrenal crisis","Strong — never in “bundle” packets"],
+["ster","Hydrocortisone injection","Solu-Cortef","Anaphylaxis (after adrenaline), severe asthma, adrenal crisis","100–200 mg IV, repeat every 6 h as needed","Raises sugar","Second after adrenaline"],
+["ster","Methylprednisolone","Medrol, Solu-Medrol","Severe inflammation, autoimmune flares","Oral 4–48 mg/day; IV pulse per protocol","As prednisolone","Medrol dose pack"],
+
+["vit","Ferrous sulfate + folic acid","Iron-folic, Ferro-folic, Hemofer","Anaemia, pregnancy supplement","Pregnancy: 60 mg iron + 400 micrograms folic acid daily. Anaemia: 1 tablet 2–3 times/day","Black stools (normal), constipation; take with water or vitamin C, not tea, milk or antacid","Black stool is OK"],
+["vit","Folic acid","Folic acid","Before and early pregnancy (prevents spine defects), anaemia","400 micrograms daily (5 mg if high risk or anaemia)","Very safe","Start before pregnancy"],
+["vit","Thiamine (vitamin B1)","Vitamin B1, Benerva","Infant beriberi (breathless, crying infant of B1-deficient mother), alcohol, Wernicke","Infant beriberi: 50–100 mg IV/IM, dramatic response. Alcohol: 100 mg daily; Wernicke 200–500 mg IV 3×/day","Give before glucose in alcoholics","Breathless baby, polished rice mother → B1"],
+["vit","Vitamin B complex","Neurobion, Becozyme","Nerve pain, deficiency, alcohol","1 tablet 1–3 times/day","Often given without need; injections can cause allergy","Food first"],
+["vit","Vitamin A","Vitamin A capsules","Child supplement, measles, xerophthalmia","6–11 months 100,000 IU; 1–5 years 200,000 IU every 6 months. Measles: same dose 2 days","Not high doses in pregnancy (birth defects)","Twice a year for under-5s"],
+["vit","Vitamin K (phytomenadione)","Konakion","All newborns at birth, warfarin reversal","Newborn 1 mg IM once (0.5 mg if preterm)","Slow IV only","Every baby, one injection"],
+["vit","Calcium carbonate","Caltrate, Calcium-Sandoz","Pregnancy (prevents pre-eclampsia), bone health","500–1,000 mg elemental calcium daily","Constipation; keep away from iron and antibiotics by 2 h","Calcium and iron at different times"],
+["vit","Vitamin C","Vitamin C, Redoxon","Scurvy, helps iron absorption","100–500 mg daily","Kidney stones at high doses","Pair with iron"],
+["vit","Vitamin D3","Cholecalciferol","Deficiency, bone health","800–2,000 IU daily","Too much raises calcium","Sunshine vitamin"],
+
+["neuro","Diazepam","Valium, Seduxen","Seizures (status), alcohol withdrawal, anxiety, muscle spasm, tetanus","Seizure: 10 mg IV slowly or rectally (child 0.3–0.5 mg/kg rectal). Anxiety 2–5 mg up to 3 times/day","Slow breathing, dependence; controlled","“-azepam” = calm but addictive"],
+["neuro","Phenobarbital","Gardenal, Luminal","Epilepsy (cheap), newborn seizures","60–180 mg at night. Newborn load 20 mg/kg IV","Drowsiness; dependence; interactions (pill)","Cheap and old, once at night"],
+["neuro","Carbamazepine","Tegretol","Epilepsy, trigeminal neuralgia, bipolar","100–200 mg twice daily, increase slowly to 800–1,200 mg/day","Stevens–Johnson rash (higher risk in Southeast Asians: HLA-B*1502); low sodium; stops the pill working","Any rash = stop now"],
+["neuro","Sodium valproate","Depakine, Epilim","Epilepsy (all types), bipolar","200–500 mg twice daily, max 2.5 g/day","Serious birth defects — avoid in girls and women who may become pregnant; liver, weight gain","Not for young women"],
+["neuro","Phenytoin","Dilantin","Epilepsy, status epilepticus","300 mg once daily. IV load 15–20 mg/kg slowly","Gum growth, unsteady walk, many interactions","Narrow range drug"],
+["neuro","Amitriptyline","Tryptizol, Elavil","Nerve pain, migraine prevention, sleep, depression","10–25 mg at night (depression up to 150 mg)","Dry mouth, drowsiness; deadly in overdose","Low dose at night for nerve pain"],
+["neuro","Fluoxetine","Prozac","Depression, anxiety, OCD","20 mg every morning (max 60 mg)","Nausea, sleep problems; takes 2–4 weeks to work; suicide watch in young","Wait 4 weeks before judging"],
+["neuro","Sertraline","Zoloft","Depression, anxiety, PTSD","50–200 mg once daily","As fluoxetine; preferred in heart disease","SSRI of choice in many guidelines"],
+["neuro","Haloperidol","Haldol","Psychosis, severe agitation, delirium","0.5–5 mg 2–3 times/day; IM 2.5–5 mg","Muscle stiffness/spasm (treat with biperiden), heart rhythm","Stiff neck = give anticholinergic"],
+["neuro","Risperidone","Risperdal","Schizophrenia, bipolar, behaviour problems","1–6 mg daily","Weight gain, high prolactin, stiffness","Modern antipsychotic"],
+["neuro","Flunarizine","Sibelium","Migraine prevention, vertigo","5–10 mg at night","Depression, weight gain, tremor in elderly","Not for long term in elderly"],
+["neuro","Betahistine","Betaserc","Vertigo, Ménière’s disease","8–16 mg 3 times/day with food","Avoid in asthma, peptic ulcer","Dizzy spinning = betahistine"],
+["neuro","Cinnarizine","Stugeron","Motion sickness, vertigo","25 mg 3 times/day (travel 30 mg 2 h before)","Drowsiness","Boat and bus tablet"],
+
+["wom","Oxytocin","Syntocinon","Prevent and treat bleeding after birth (PPH); induce labour","10 units IM right after baby is born. PPH: 20–40 units in 1 L saline","Store cold (2–8 °C); overdose ruptures the uterus in labour","Every birth: 10 units IM"],
+["wom","Misoprostol","Cytotec","Prevent PPH when oxytocin unavailable; miscarriage management","PPH prevention 600 micrograms by mouth after birth. PPH treatment 800 micrograms under tongue","Causes abortion — never in ongoing pregnancy unless intended; shivering, fever","Home birth backup for bleeding"],
+["wom","Magnesium sulfate","MgSO4 50%","Eclampsia and severe pre-eclampsia (fits)","Loading 4 g IV over 15–20 min + 10 g IM (5 g each buttock), then 5 g IM every 4 h (or 1 g/h IV) for 24 h","Stop if no knee reflex, breathing under 12/min, urine under 30 ml/h. Antidote: calcium gluconate 1 g IV","Check reflexes, breathing, urine"],
+["wom","Combined oral contraceptive","Microgynon, Rigevidon","Family planning, irregular periods","1 tablet daily same time; 21 days + 7 pill-free (or 28-day pack)","Clots (smokers over 35, migraine with aura); rifampicin, carbamazepine stop it working","Same time every day"],
+["wom","Medroxyprogesterone (DMPA)","Depo-Provera, Sayana Press","Contraception injection","150 mg IM every 3 months (13 weeks, grace 2 weeks)","Irregular bleeding; return of fertility delayed months","Once every 3 months"],
+["wom","Levonorgestrel emergency pill","Postinor, Norlevo","Emergency contraception","1.5 mg single dose within 72 h (best within 24 h)","Less effective with time; double dose with enzyme inducers","Sooner = better"],
+["wom","Tranexamic acid","Transamin, Cyklokapron","PPH, trauma bleeding, heavy periods","PPH/trauma 1 g IV within 3 h (repeat once). Heavy periods 1 g 3 times/day during period","Clot risk; not with active clots","Give within 3 hours"],
+["wom","Calcium gluconate 10%","Calcium gluconate","Magnesium overdose, high potassium, low calcium","10 ml (1 g) IV over 10 min","Burns if leaks from vein","MgSO4 antidote"],
+
+["skin","Hydrocortisone 1% cream","Hydrocortisone","Mild eczema, insect bites, face/child rash","Thin layer 1–2 times/day, max 1–2 weeks","Weakest steroid — OK on face short term","Mild for face and babies"],
+["skin","Betamethasone 0.1% cream","Betnovate, Diprosone","Eczema, psoriasis, severe itch","Thin layer 1–2 times/day, max 2–4 weeks","Not on face or groin; thins skin; misused as whitening cream; never on fungal infection","Strong — not for the face"],
+["skin","Fusidic acid cream","Fucidin","Impetigo, infected cuts","3 times/day for 7–10 days","Resistance if used longer","Short course only"],
+["skin","Mupirocin","Bactroban","Impetigo, nose staph carriage","3 times/day for 5–10 days","Do not use more than 10 days","Bacteria in the nose"],
+["skin","Silver sulfadiazine 1%","Flamazine, Dermazine","Burns","Apply 1–2 times/day under a dressing","Not in late pregnancy or newborns; sulfa allergy","Burns cream"],
+["skin","Calamine lotion","Calamine","Itch, chickenpox, insect bites, prickly heat","Dab on as needed","Very safe","Pink cooling lotion"],
+["skin","Tetracycline 1% eye ointment","Tetracycline eye","Newborn eye prophylaxis, bacterial conjunctivitis, trachoma","Newborn: once at birth in both eyes. Conjunctivitis: 3–4 times/day 5–7 days","Blurred vision briefly","Every newborn’s eyes"],
+["skin","Chloramphenicol eye drops","Chloromycetin, Chlorocol","Bacterial conjunctivitis (pus, sticky eye)","1 drop every 2 h for 2 days, then 4 times/day for 5 days","Red painful eye with poor vision = refer, not drops","Sticky eye = chloram"],
+["skin","Ciprofloxacin ear/eye drops","Ciloxan","Ear discharge (otitis externa, chronic perforated ear), corneal ulcer","Ear: 3–4 drops twice daily 7 days","Keep ear dry","Safe in perforated ear"],
+
+["oth","Allopurinol","Zyloric","Gout prevention, high uric acid, kidney stones","Start 100 mg daily, increase to 300 mg (max 800 mg); not during an attack","Severe skin reactions — higher risk in Asian people (HLA-B*5801); reduce in kidney disease","Start low, only after the attack"],
+["oth","Colchicine","Colchicine","Acute gout attack","1 mg, then 0.5 mg 1 h later; then 0.5 mg 2–3 times/day","Diarrhoea = too much; many interactions (clarithromycin)","Low dose works best"],
+["oth","Levothyroxine","Euthyrox, Eltroxin","Underactive thyroid","25–100 micrograms (up to 200) every morning on an empty stomach","Keep 4 h from iron and calcium; palpitations = too much","Empty stomach, same time"],
+["oth","Carbimazole / Methimazole","Neo-Mercazole, Thyrozol","Overactive thyroid","15–40 mg daily, then 5–15 mg maintenance","Sore throat + fever = check white cells (agranulocytosis)","Sore throat = stop and test"],
+["oth","Propylthiouracil (PTU)","PTU","Overactive thyroid in early pregnancy","100–150 mg 3 times/day","Liver damage","First trimester thyroid"],
+["oth","Tamsulosin","Harnal, Flomax","Enlarged prostate, ureteric stone passage","0.4 mg once daily after food","Dizziness on standing; tell eye surgeon","Men who wake to pass urine"],
+
+["em","Adrenaline (epinephrine) 1 mg/ml","Adrenaline","Anaphylaxis, cardiac arrest, severe croup (nebulised)","Anaphylaxis: 0.5 mg IM outer thigh (child 0.01 mg/kg, max 0.5 mg), repeat every 5 min. Arrest: 1 mg IV every 3–5 min","Never 1 mg/ml undiluted IV in anaphylaxis","Thigh, IM, now"],
+["em","Atropine","Atropine sulfate","Organophosphate/carbamate pesticide poisoning, slow pulse","Pesticide: 1–3 mg IV, double every 5 min until chest clear, pulse over 80, pupils not tiny. Slow pulse: 0.5 mg IV","Too much: confusion, hot dry skin","Dry the chest"],
+["em","Pralidoxime","PAM","Organophosphate poisoning (with atropine)","30 mg/kg IV over 30 min, then 8 mg/kg/h","Give early","Works with atropine"],
+["em","Naloxone","Narcan","Opioid overdose (morphine, tramadol, heroin)","0.4 mg IV/IM, repeat every 2–3 min (up to 2 mg+)","Short-acting — the opioid can return","Watch for re-sedation"],
+["em","Activated charcoal","Carbomix","Poisoning by mouth within 1 h","50 g by mouth (child 1 g/kg)","Not for corrosives, petrol, iron, alcohol; not if drowsy and cannot protect airway","Within 1 hour"],
+["em","Normal saline 0.9% / Ringer’s lactate","NSS, RL","Shock, dehydration, dengue shock, burns","Shock bolus 10–20 ml/kg; dengue per WHO stepwise plan, reassess often","Too much fluid causes lung swelling (dengue leak phase)","Give, then reassess"],
+["em","Snake antivenom","Thai Red Cross (QSMI) antivenoms","Envenoming by cobra, krait, Malayan pit viper, Russell’s viper","Only with signs (bleeding, paralysis, swelling spreading): dose per product, IV, adrenaline ready","Allergic reactions; no tourniquet, no cutting, keep still","Immobilise and go"],
+["em","Tetanus vaccine (TT/Td) + immunoglobulin","Td, Tetaglobulin","Wounds, unvaccinated pregnant women","Td 0.5 ml IM. TIG 250–500 IU IM for dirty wounds if not immune","—","Every dirty wound: ask about tetanus"],
+["em","Rabies vaccine + immunoglobulin","Verorab, Speeda; RIG","Dog, cat, monkey, bat bites (rabies is common in Cambodia)","Wash wound 15 min with soap. Vaccine days 0, 3, 7 (+ per schedule); RIG into the wound for deep bites","Do not wait to watch the dog — start now. Institut Pasteur du Cambodge","Wash, vaccine, today"]
+];
+const P=[
+["Dengue fever",["Paracetamol only for fever","NO ibuprofen, aspirin, diclofenac or steroids","Plenty of oral fluids / ORS","Danger signs day 3–7: belly pain, vomiting, bleeding, cold hands, sleepy → hospital"],1],
+["Malaria",["Test first: RDT or slide","Uncomplicated: national 3-day ACT (e.g. ASMQ) + primaquine","Severe (confused, can’t drink): artesunate injection, refer","G6PD test before 14-day primaquine"],0],
+["Child diarrhoea",["ORS after every loose stool","Zinc 10–14 days","Keep breastfeeding and eating","Antibiotic only for blood in stool (azithromycin) or cholera","No loperamide in children"],0],
+["Typhoid",["Azithromycin 7 days, or cefixime","Severe: ceftriaxone IV","Ciprofloxacin often fails in Asia"],0],
+["Melioidosis",["Suspect in rice farmers, diabetics, kidney disease with pneumonia or abscesses","IV ceftazidime or meropenem ≥ 10–14 days","Then co-trimoxazole 12–20 weeks"],1],
+["Scrub typhus & leptospirosis",["Fever after fields, floods, rats; black scab (eschar)","Doxycycline 100 mg twice daily 7 days","Pregnancy or children: azithromycin"],0],
+["Tuberculosis",["Cough over 2 weeks → sputum test","2RHZE / 4RH, daily, observed","Free at health centres (CENAT)","Isoniazid + B6"],0],
+["HIV",["TLD once daily, free at ART sites","Co-trimoxazole prophylaxis when indicated","PEP within 72 h: 28 days"],0],
+["Pneumonia (child)",["Fast breathing: amoxicillin 40 mg/kg twice daily 5 days","Chest indrawing or danger signs: refer, ampicillin + gentamicin"],0],
+["High blood pressure",["Amlodipine 5 mg daily to start","Add enalapril or losartan","Salt down; check every month","Daily for life, even if feeling well"],0],
+["Snakebite",["Keep still, splint the limb","No tourniquet, cutting, sucking or herbs","Hospital for antivenom if signs"],1],
+["Dog bite / rabies",["Wash 15 minutes with soap and water","Vaccine the same day (Institut Pasteur du Cambodge)","RIG for deep or head bites"],1],
+["Pesticide poisoning",["Remove clothes, wash skin","Atropine until chest is dry","Pralidoxime if organophosphate"],1],
+["Anaphylaxis",["Adrenaline 0.5 mg IM thigh","Lay flat, legs up; oxygen; IV fluids","Then antihistamine + hydrocortisone"],1]
+];
+const S=[
+["-cillin","Penicillin antibiotics","amoxicillin, cloxacillin","Ask about penicillin allergy"],
+["cef- / ceph-","Cephalosporin antibiotics","cefalexin, ceftriaxone","1st gen = skin, 3rd gen = serious"],
+["-mycin / -thromycin","Macrolides & aminoglycosides","azithromycin, gentamicin","-thromycin = macrolide; genta/strepto = kidneys & ears"],
+["-cycline","Tetracyclines","doxycycline","Not under 8 years or pregnancy"],
+["-floxacin","Quinolones","ciprofloxacin, levofloxacin","Tendons; avoid in children"],
+["-nidazole","Anti-anaerobe / anti-parasite","metronidazole, tinidazole","No alcohol"],
+["-azole (con-, tri-)","Antifungals","fluconazole, clotrimazole","Interactions with warfarin, statins"],
+["-bendazole","Worm medicines","albendazole, mebendazole","One dose, twice a year"],
+["-vir","Antivirals","aciclovir, oseltamivir, dolutegravir","Start early"],
+["-prazole","Proton pump inhibitors (acid)","omeprazole, esomeprazole","Before breakfast"],
+["-tidine","H2 blockers (acid)","famotidine","Cut dose in kidney disease"],
+["-setron","Anti-vomiting","ondansetron","Constipation"],
+["-pril","ACE inhibitors (BP)","enalapril, captopril","Dry cough; no pregnancy"],
+["-sartan","ARBs (BP)","losartan, telmisartan","Like -pril without cough"],
+["-dipine","Calcium channel blockers (BP)","amlodipine, nifedipine","Ankle swelling"],
+["-olol","Beta blockers","atenolol, bisoprolol, propranolol","Avoid in asthma; slow pulse"],
+["-ide (furo-, -thiazide)","Diuretics","furosemide, hydrochlorothiazide","Check potassium"],
+["-statin","Cholesterol lowering","atorvastatin, simvastatin","Muscle pain"],
+["gli- / -ide","Sulfonylureas (diabetes)","gliclazide, glibenclamide","Low sugar"],
+["-sone / -olone","Corticosteroids","prednisolone, dexamethasone, hydrocortisone","Sugar, infection, taper"],
+["-tadine / -rizine","Non-drowsy antihistamines","loratadine, cetirizine","Allergy, once daily"],
+["-azepam / -azolam","Benzodiazepines","diazepam, midazolam","Breathing, dependence"],
+["-oxetine / -traline","SSRI antidepressants","fluoxetine, sertraline","4 weeks to work"],
+["-triptyline","Tricyclic antidepressants","amitriptyline","Deadly in overdose"],
+["-quine","Antimalarials","primaquine, mefloquine, chloroquine","G6PD for primaquine"],
+["arte- / -mether","Artemisinins (malaria)","artesunate, artemether","Always as a combination (ACT)"]
+];
+const X=[
+["Ibuprofen, aspirin, diclofenac in fever season","Dengue can bleed; NSAIDs make bleeding and shock worse"],
+["Antibiotics for colds, flu, most sore throats","Viruses don’t respond; builds resistance"],
+["Mixed “bundle” packets (antibiotic + steroid + painkiller)","Hides illness; dexamethasone damage; resistance"],
+["Doxycycline / tetracycline under 8 years or in pregnancy","Stains teeth, affects bones"],
+["Ciprofloxacin / levofloxacin in children","Joint and tendon damage"],
+["Aspirin under 16 years","Reye syndrome (liver and brain)"],
+["Metronidazole with alcohol","Vomiting, flushing, fast heart"],
+["Enalapril, losartan, statins, valproate, warfarin in pregnancy","Birth defects"],
+["Primaquine without G6PD test (14-day course)","Destroys red cells in G6PD deficiency"],
+["Promethazine or codeine in small children","Stops breathing"],
+["Loperamide for bloody diarrhoea or children","Traps the infection"],
+["Two paracetamol products together","Liver failure from overdose"],
+["Strong steroid creams as whitening cream","Thin skin, stretch marks, hidden fungus"],
+["Stopping TB or HIV drugs early","Drug-resistant disease"],
+["Rifampicin + contraceptive pill","Pill stops working: use another method"],
+["Tourniquet or cutting a snakebite","More damage; no benefit"]
+];
+const R=[
+["Pain/fever","Paracetamol (pregnancy & child)","NSAIDs in 3rd trimester; aspirin in children"],
+["Antibiotics","Amoxicillin, cephalosporins, azithromycin, erythromycin; metronidazole after 1st trimester","Doxycycline, quinolones, co-trimoxazole late pregnancy, gentamicin (unless needed)"],
+["Malaria","1st trimester: quinine + clindamycin (or artemether–lumefantrine per guideline); later: ACT","Primaquine in pregnancy and under 6 months"],
+["Blood pressure","Methyldopa, nifedipine retard, labetalol","ACE inhibitors, ARBs"],
+["Diabetes","Insulin, metformin","Sulfonylureas (use with care)"],
+["Worms","Albendazole after 1st trimester; child over 1 year","Albendazole in 1st trimester; ivermectin in pregnancy and under 15 kg"],
+["Allergy","Loratadine, cetirizine","Promethazine under 2 years"],
+["Epilepsy","Lamotrigine, levetiracetam (specialist)","Valproate"],
+["Supplements","Iron + folic acid, calcium","High-dose vitamin A in pregnancy"]
+];
+
+
+const IC={
+pain:'<path d="M20 30V9a4 4 0 0 1 8 0v21a8 8 0 1 1-8 0z"/><path d="M24 33V18"/><circle cx="24" cy="36" r="3" fill="currentColor"/><path d="M34 10h5M34 16h5M34 22h5"/>',
+pen:'<g transform="rotate(-38 24 24)"><rect x="5" y="16" width="38" height="16" rx="8"/><path d="M24 16v16"/><path d="M13 16h11v16H13a8 8 0 0 1 0-16z" fill="currentColor" opacity=".45"/></g>',
+abx:'<rect x="10" y="15" width="26" height="18" rx="9"/><path d="M36 24c4 0 4-6 9-6M10 24c-4 0-4 6-8 6M18 15l-3-5M28 15l3-5M18 33l-3 5M28 33l3 5"/><circle cx="18" cy="24" r="1.6" fill="currentColor"/><circle cx="27" cy="22" r="1.6" fill="currentColor"/><circle cx="26" cy="28" r="1.6" fill="currentColor"/>',
+mal:'<ellipse cx="24" cy="13" rx="3" ry="3"/><path d="M23 11L14 4M24 16v20"/><ellipse cx="14" cy="20" rx="10" ry="4" transform="rotate(-25 14 20)"/><ellipse cx="34" cy="20" rx="10" ry="4" transform="rotate(25 34 20)"/><path d="M24 25l-9 6-3 9M24 25l9 6 3 9M24 30l-6 6-2 7M24 30l6 6 2 7"/>',
+tb:'<path d="M24 6v15M24 21l-5 4M24 21l5 4"/><path d="M19 14c-7 0-12 9-12 19 0 5 2 8 6 8 5 0 7-3 7-8V16z"/><path d="M29 14c7 0 12 9 12 19 0 5-2 8-6 8-5 0-7-3-7-8V16z"/>',
+hiv:'<path d="M24 22c-4-5-4-14 0-14s4 9 0 14zM24 22l-9 18 5 2 4-9M24 22l9 18-5 2-4-9"/>',
+fv:'<circle cx="24" cy="24" r="10"/><path d="M24 14V7M24 34v7M14 24H7M34 24h7M17 17l-5-5M31 31l5 5M31 17l5-5M17 31l-5 5"/><circle cx="24" cy="5" r="2"/><circle cx="24" cy="43" r="2"/><circle cx="5" cy="24" r="2"/><circle cx="43" cy="24" r="2"/><circle cx="21" cy="22" r="1.6" fill="currentColor"/><circle cx="27" cy="27" r="1.6" fill="currentColor"/>',
+worm:'<path d="M6 32c3-8 7-8 10 0s7 8 10 0 7-8 10 0c1 3 3 4 5 2"/><circle cx="42" cy="31" r="1.2" fill="currentColor"/><path d="M10 14h8M14 10v8"/>',
+gi:'<path d="M18 5v7c0 5-9 7-9 18 0 8 6 13 15 13 10 0 16-7 16-15 0-7-5-9-9-7-3 2-4 4-7 4s-6-4-6-8V5"/><path d="M17 33c2 2 5 3 8 3"/>',
+cv:'<path d="M24 41S7 31 7 18a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 13-17 23-17 23z"/><path d="M9 25h8l3-6 4 12 3-6h12"/>',
+dm:'<path d="M24 5s-12 14-12 23a12 12 0 0 0 24 0C36 19 24 5 24 5z"/><rect x="18" y="25" width="12" height="9" rx="1.5"/><path d="M21 29h6"/>',
+resp:'<path d="M17 5h11v17h7a4 4 0 0 1 4 4v14H17z"/><path d="M17 30h22"/><path d="M42 34h3M42 39h3M42 29h3" opacity=".7"/>',
+ster:'<path d="M24 5l15 5v12c0 10-6 17-15 21-9-4-15-11-15-21V10z"/><path d="M17 24l5 5 9-10"/>',
+vit:'<circle cx="24" cy="28" r="13"/><path d="M24 15c0-5 2-8 6-10M24 15c-3-4-8-4-11-1 3 3 8 4 11 1"/><path d="M19 27a5 5 0 0 1 5-5"/>',
+neuro:'<path d="M24 9c-3-4-12-3-12 4-6 1-7 9-2 12-2 6 2 11 8 10 2 4 6 4 6 0zM24 9c3-4 12-3 12 4 6 1 7 9 2 12 2 6-2 11-8 10-2 4-6 4-6 0z"/><path d="M24 9v26M17 19c2 0 4 1 4 3M31 19c-2 0-4 1-4 3"/>',
+wom:'<circle cx="24" cy="17" r="10"/><path d="M24 27v15M17 35h14"/><path d="M20 15a4 4 0 0 1 4-3"/>',
+skin:'<path d="M4 24s8-13 20-13 20 13 20 13-8 13-20 13S4 24 4 24z"/><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="2" fill="currentColor"/>',
+oth:'<path d="M14 9a5 5 0 0 0-5 8l4 3 15 15 3 4a5 5 0 1 0 7-5 5 5 0 1 0-5-7L18 12l-3-4a5 5 0 0 0-1 1z"/>',
+em:'<path d="M13 37V25a11 11 0 0 1 22 0v12"/><path d="M9 37h30v6H9z"/><path d="M24 4v5M8 11l4 4M40 11l-4 4M3 25h5M40 25h5"/><path d="M24 23v8M20 27h8"/>',
+snake:'<path d="M8 40c8 0 10-6 16-6s9 6 15 6c5 0 6-8 0-10s-15-2-15-8 6-10 11-10"/><circle cx="36" cy="12" r="3"/><path d="M39 12l4-1M39 12l4 2"/>',
+paw:'<circle cx="24" cy="32" r="8"/><circle cx="12" cy="21" r="3.8"/><circle cx="19" cy="12" r="3.8"/><circle cx="29" cy="12" r="3.8"/><circle cx="36" cy="21" r="3.8"/>',
+drop:'<path d="M24 5s-13 15-13 24a13 13 0 0 0 26 0C37 20 24 5 24 5z"/><path d="M18 29a6 6 0 0 0 6 6"/>',
+rice:'<path d="M24 43V17M24 27c-7 0-11-4-11-11 7 0 11 4 11 11zM24 22c7 0 11-4 11-11-7 0-11 4-11 11zM24 34c-6 0-9-3-9-8 6 0 9 3 9 8z"/>',
+warn:'<path d="M24 5L45 41H3z"/><path d="M24 18v11"/><circle cx="24" cy="35" r="1.5" fill="currentColor"/>',
+syr:'<path d="M9 39l5-5M14 34l17-17 5 5-17 17zM31 17l5-5 5 5-5 5M35 13l3-3M38 10l3 3M19 29l3 3M23 25l3 3"/>'
+};
+const FI={
+tab:['Tablet','<circle cx="20" cy="20" r="13" fill="currentColor" fill-opacity=".18"/><path d="M11 20h18"/>'],
+cap:['Capsule','<g transform="rotate(-40 20 20)"><rect x="4" y="14" width="32" height="12" rx="6"/><path d="M10 14h10v12H10a6 6 0 0 1 0-12z" fill="currentColor"/></g>'],
+inj:['Injection','<path d="M7 33l5-5M12 28l14-14 5 5-14 14zM26 14l4-4 5 5-4 4M30 10l3-3M33 7l3 3M16 25l2 2M20 21l2 2"/>'],
+tube:['Cream','<path d="M6 13h18l7 4v6l-7 4H6z" fill="currentColor" fill-opacity=".18"/><path d="M31 18h4v4h-4M6 13v14M10 18h9"/>'],
+inh:['Inhaler','<path d="M13 5h10v16h6a3 3 0 0 1 3 3v11H13z" fill="currentColor" fill-opacity=".18"/><path d="M13 27h19"/>'],
+drop:['Drops','<path d="M16 4h8v6h-8zM14 10h12l-2 14h-8z"/><path d="M20 28s-4 4-4 6a4 4 0 0 0 8 0c0-2-4-6-4-6z" fill="currentColor"/>'],
+syr:['Liquid','<path d="M16 4h8v6l4 4v22H12V14l4-4z"/><path d="M12 21h16v15H12z" fill="currentColor" fill-opacity=".35"/>'],
+sac:['Sachet','<path d="M9 9l2.75-3 2.75 3 2.75-3 2.75 3 2.75-3 2.75 3 2.75-3 2.75 3v26H9z" fill="currentColor" fill-opacity=".18"/><path d="M14 20h12M14 25h8"/>']
+};
+const FM={
+inj:["Ampicillin","Benzathine","Ceftriaxone","Ceftazidime","Gentamicin","Meropenem","Vancomycin","Artesunate injection","Insulin","Glucose","Hydrocortisone injection","Vitamin K","Oxytocin","Magnesium","Medroxyprogesterone","Calcium gluconate","Adrenaline","Atropine","Pralidoxime","Naloxone","Normal saline","Snake","Tetanus","Rabies","Tranexamic","Methylprednisolone"],
+cap:["Amoxicillin","Cloxacillin","Cefalexin","Doxycycline","Omeprazole","Esomeprazole","Fluconazole","Oseltamivir","Fluoxetine","Tamsulosin","Clindamycin","Nitrofurantoin","Vitamin A","Mefenamic","Celecoxib","Tramadol","Aciclovir"],
+tube:["Clotrimazole","Ketoconazole","Miconazole","Whitfield","Permethrin","Hydrocortisone 1%","Betamethasone","Fusidic","Mupirocin","Silver","Tetracycline 1%"],
+drop:["Chloramphenicol","Ciprofloxacin ear"],
+syr:["Nystatin","Calamine","Benzyl","Lactulose","Dextromethorphan","Antacid","Nevirapine"],
+sac:["Oral rehydration","Diosmectite","Activated charcoal"],
+inh:["Salbutamol","Beclomethasone","Budesonide"]};
+const formOf=n=>{for(const k in FM)if(FM[k].some(p=>n.startsWith(p)))return k;return"tab"};
+const PI=["mal","mal","drop","abx","rice","rice","tb","hiv","tb","cv","snake","paw","warn","syr"];
+const PC=["#e8590c","#d6336c","#1c7ed6","#3b5bdb","#2f9e44","#2f9e44","#7048e8","#6741d9","#1098ad","#e03131","#5c940d","#c2255c","#f08c00","#e03131"];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sv=(p,v=48)=>`<svg class="i" viewBox="0 0 ${v} ${v}" aria-hidden="true">${p}</svg>`;
+const gmap=Object.fromEntries(G.map(g=>[g.id,g]));
+const $=id=>document.getElementById(id);
+
+$("tabs").innerHTML=`<button class="tab" data-g="all" aria-pressed="true" style="--c:#1c2320"><span class="ic" style="background:#0b8a54">${sv('<path d="M19 6h10v13h13v10H29v13H19V29H6V19h13z"/>')}</span>All groups</button>`+G.map(g=>`<button class="tab" data-g="${g.id}" aria-pressed="false" style="--c:${g.c}"><span class="ic">${sv(IC[g.id])}</span>${esc(g.n)}</button>`).join("");
+
+$("proto").innerHTML=P.map((p,i)=>`<div class="pc" style="--c:${PC[i]}"><header><span class="pic">${sv(IC[PI[i]])}</span><h3>${esc(p[0])}</h3></header><ul>${p[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+
+$("forms").innerHTML=Object.values(FI).map(f=>`<div>${sv(f[1],40)}${f[0]}</div>`).join("");
+
+$("list").innerHTML=G.map(g=>`<section class="grp" id="g-${g.id}" style="--c:${g.c};margin-bottom:34px"><div class="gh"><span class="big">${sv(IC[g.id])}</span><div><h2>${esc(g.n)}</h2><div class="kh">${esc(g.k)}</div></div></div><p class="rule">${esc(g.t)}</p><div class="entries">${D.filter(d=>d[0]===g.id).map(d=>{const f=FI[formOf(d[1])];return `<article class="d" data-s="${esc((d[1]+" "+d[2]+" "+d[3]+" "+g.n+" "+g.k).toLowerCase())}"><div class="form"><span class="pic">${sv(f[1],40)}</span><small>${f[0]}</small></div><div><h3>${esc(d[1])}</h3><div class="br">${esc(d[2])}</div><div class="row u"><b>U</b><span>${esc(d[3])}</span></div><div class="row o"><b>D</b><span>${esc(d[4])}</span></div><div class="row w"><b>!</b><span>${esc(d[5])}</span></div><div class="note">→ ${esc(d[6])}</div></div></article>`}).join("")}</div></section>`).join("");
+
+$("suffix").innerHTML=S.map((s,i)=>`<tr style="--c:${G[i%G.length].c}"><td>${esc(s[0])}</td><td>${esc(s[1])}</td><td>${esc(s[2])}</td><td>${esc(s[3])}</td></tr>`).join("");
+$("dang").innerHTML=X.map(x=>`<tr><td><b style="color:var(--red)">${esc(x[0])}</b></td><td>${esc(x[1])}</td></tr>`).join("");
+$("preg").innerHTML=R.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
+
+let fi=0,shown=false;
+const flash=()=>{const d=D[fi],g=gmap[d[0]],f=FI[formOf(d[1])];const el=$("flash");el.style.setProperty("--c",g.c);
+el.innerHTML=`<div class="face">${sv(IC[g.id])}<h3>${esc(d[1])}</h3><div>${f[0]} · ${esc(g.n)}</div></div><div class="back"><div class="${shown?"":"hidden-ans"}" aria-hidden="${!shown}"><div class="row u"><b>U</b><span>${esc(d[3])}</span></div><div class="row w"><b>!</b><span>${esc(d[5])}</span></div><div class="note">→ ${esc(d[6])}</div></div><div class="btns"><button class="btn main" id="fs">${shown?"Hide answer":"Show answer"}</button><button class="btn" id="fn">Next card</button></div></div>`;
+$("fs").onclick=()=>{shown=!shown;flash()};$("fn").onclick=()=>{fi=Math.floor(Math.random()*D.length);shown=false;flash()};};
+fi=Math.floor(Math.random()*D.length);flash();
+
+let grp="all";
+const cards=[...document.querySelectorAll(".d")],secs=[...document.querySelectorAll(".grp")];
+const apply=()=>{const q=$("q").value.trim().toLowerCase();let n=0;
+cards.forEach(c=>c.classList.toggle("hide",!!q&&!c.dataset.s.includes(q)));
+secs.forEach(s=>{const vis=(grp==="all"||s.id==="g-"+grp)&&s.querySelector(".d:not(.hide)");s.classList.toggle("hide",!vis);if(vis)n+=s.querySelectorAll(".d:not(.hide)").length;});
+$("count").textContent=n+" of "+D.length+" medicines";$("empty").classList.toggle("hide",n>0);};
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;grp=b.dataset.g;
+document.querySelectorAll(".tab").forEach(c=>c.setAttribute("aria-pressed",c===b));apply();
+(grp==="all"?$("medicines"):$("g-"+grp)).scrollIntoView({behavior:"smooth"});});
+$("q").addEventListener("input",apply);
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter")$("medicines").scrollIntoView({behavior:"smooth"});});
+apply();
+}
+</script>
+</body>
+</html>
