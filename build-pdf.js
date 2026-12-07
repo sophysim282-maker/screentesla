@@ -20,9 +20,10 @@ body{background:#fff!important}
 #g-pain{break-before:auto}
 .d,.lc,.sgc,.pc,.ty,.tile,.st,.refs li,tr,.step,.tlbox,.lc header{break-inside:avoid}
 .gh,h2,h3,.up,.lab{break-after:avoid}
-.entries{grid-template-columns:1fr 1fr!important;column-gap:28px!important}
-.d{grid-template-columns:70px minmax(0,1fr)!important;padding:14px 0!important}
-.form .pic{width:66px!important;height:50px!important}
+.entries{grid-template-columns:1fr!important;row-gap:14px!important}
+.pans{grid-template-columns:1.1fr 1fr 1.1fr!important}.p3{grid-column:auto!important}
+.act{flex-direction:column!important;text-align:center!important;align-items:center!important}
+.d{box-shadow:none!important;padding:14px 16px!important}
 .sec{margin-bottom:0!important}
 a{color:inherit}
 .back{display:inline-flex;align-items:center;gap:4px;font:600 12px "Kantumruy Pro",sans-serif;color:#0b8a54!important;text-decoration:none;border:1.5px solid #0b8a54;border-radius:999px;padding:2px 10px;margin:0 0 8px}

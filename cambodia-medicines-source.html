@@ -231,6 +231,37 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .flash .face .mp{width:160px;height:120px}
 .forms div{width:84px}.forms .mp{width:78px;height:60px}
 @media(max-width:600px){.d{grid-template-columns:62px minmax(0,1fr)!important;gap:14px!important}.form .pic{width:60px!important;height:46px!important;border-radius:10px}.form small{font-size:11px}.stp a{width:68px}.stp a .mp{width:62px;height:48px}.flash .face .mp{width:140px;height:105px}}
+/* medicine cards v2: roomy, three picture boxes */
+.entries{grid-template-columns:1fr!important;row-gap:22px;column-gap:0!important}
+.d{display:block!important;border:2px solid color-mix(in srgb,var(--c) 28%,var(--line));border-radius:20px;padding:20px 22px!important;background:var(--bg);scroll-margin-top:90px;box-shadow:0 2px 0 color-mix(in srgb,var(--c) 18%,transparent)}
+.dtop{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.dtop .form .pic{width:84px!important;height:64px!important}
+.dname{min-width:0}.d h3{font-size:25px;line-height:1.15}.d .br{margin:2px 0 0}
+.pans{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.1fr);gap:12px}
+.pan{background:color-mix(in srgb,var(--c) 7%,var(--bg));border-radius:16px;padding:14px 16px}
+.pl{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--c);margin-bottom:10px}
+.pl i,.lg2 i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--c,var(--g));color:#fff;display:grid;place-items:center;font-size:12px;letter-spacing:0}
+.pan .row b{display:none}.pan .row{font-size:16px;margin:0;line-height:1.45}
+.pan .symrow{margin:12px 0 0!important;gap:10px}
+.act{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.act .ap{width:100px;height:100px;background:var(--bg);border-radius:50%;padding:8px;flex:none}.act .ap svg{width:100%;height:100%}
+.act p{margin:0;font-size:16px;line-height:1.45}
+.ab{display:inline-block;color:#fff;font-size:12px;border-radius:999px;padding:1px 9px;margin-right:2px;vertical-align:2px}
+.day{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}
+.sl{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--mute);padding:7px 0 5px;border-radius:12px;background:var(--bg);opacity:.4;filter:grayscale(1)}
+.sl.on{opacity:1;filter:none;box-shadow:inset 0 0 0 2.5px var(--c);color:var(--ink);font-weight:700}
+.sl svg{width:26px;height:26px}
+.xtra{font-size:13px;font-weight:700;color:var(--c);margin:-4px 0 8px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips2 span{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600;background:var(--bg);border-radius:999px;padding:3px 11px 3px 4px}
+.chips2 svg{width:22px;height:22px}
+.p3 .row.o span{font-size:15px}
+.d>.row.w{margin:12px 0 0;background:color-mix(in srgb,var(--red) 8%,var(--bg));border-radius:14px;padding:11px 14px;font-size:16px}
+.d>.note{margin:12px 4px 0}
+.lg2 span{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:1100px){.pans{grid-template-columns:1fr 1fr}.p3{grid-column:1/-1}}
+@media(max-width:700px){.pans{grid-template-columns:1fr}.p3{grid-column:auto}.act{flex-direction:row;text-align:left;align-items:flex-start}.act .ap{width:76px;height:76px;padding:6px}}
+@media(max-width:600px){.d{padding:16px 14px!important;border-radius:18px}.dtop{gap:12px}.dtop .form .pic{width:66px!important;height:50px!important}.d h3{font-size:22px}.pan{padding:12px 13px}.sl{font-size:10.5px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -276,7 +307,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
 <section class="sec" id="medicines"><h2>All medicines</h2>
 <p class="sub">Adult doses unless marked. Child doses are per kg of body weight. Each picture shows the medicine’s form (tablet, capsule, injection…); colours are examples — real products look different by brand, so always read the box.</p>
-<div class="legend"><span><b style="background:var(--g)">U</b>Used for</span><span><b style="background:#2f6fd6">D</b>Dose</span><span><b style="background:var(--red)">!</b>Watch out</span><span style="font-family:Caveat,cursive;font-size:20px;color:var(--pen)">blue pen = memory note</span></div>
+<div class="legend lg2"><span><i>1</i>What it’s for</span><span><i>2</i>How it works (picture)</span><span><i>3</i>How to take (when in the day, how long)</span><span><b style="background:var(--red)">!</b>Watch out</span><span style="font-family:Caveat,cursive;font-size:20px;color:var(--pen)">blue pen = memory trick</span></div>
 <div class="forms" id="forms"></div>
 <div id="list"></div>
 <div class="empty hide" id="empty">Nothing matches. Try the generic name (paracetamol, not Panadol) or an illness (fever, cough, diarrhoea).</div>
@@ -762,7 +793,6 @@ $("proto").innerHTML=P.map((p,i)=>`<div class="pc" style="--c:${PC[i]}"><header>
 const FX={tab:"Paracetamol",cap:"Amoxicillin",inj:"Ceftriaxone",tube:"Clotrimazole",inh:"Salbutamol",drop:"Chloramphenicol",syr:"Lactulose",sac:"Oral rehydration"};
 $("forms").innerHTML=Object.keys(FI).map(k=>{const d=D.find(d=>d[1].startsWith(FX[k]));return `<div>${medPic(d,gmap[d[0]])}${FI[k][0]}</div>`}).join("");
 
-$("list").innerHTML=G.map(g=>`<section class="grp" id="g-${g.id}" style="--c:${g.c};margin-bottom:34px"><div class="gh"><span class="big">${sv(IC[g.id])}</span><div><h2>${esc(g.n)}</h2><div class="kh">${esc(g.k)}</div></div></div><p class="rule">${esc(g.t)}</p><div class="entries">${D.filter(d=>d[0]===g.id).map(d=>{const f=FI[formOf(d[1])];return `<article class="d" data-s="${esc((d[1]+" "+d[2]+" "+d[3]+" "+g.n+" "+g.k).toLowerCase())}"><div class="form"><span class="pic">${medPic(d,g)}</span><small>${f[0]}</small></div><div><h3>${esc(d[1])}</h3><div class="br">${esc(d[2])}</div><div class="row u"><b>U</b><span>${esc(d[3])}</span></div>${symRow(d)}<div class="row o"><b>D</b><span>${esc(d[4])}</span></div><div class="row w"><b>!</b><span>${esc(d[5])}</span></div><div class="note">→ ${esc(d[6])}</div></div></article>`}).join("")}</div></section>`).join("");
 
 $("suffix").innerHTML=S.map((s,i)=>`<tr style="--c:${G[i%G.length].c}"><td>${esc(s[0])}</td><td>${esc(s[1])}</td><td>${esc(s[2])}</td><td>${esc(s[3])}</td></tr>`).join("");
 $("dang").innerHTML=X.map(x=>`<tr><td><b style="color:var(--red)">${esc(x[0])}</b></td><td>${esc(x[1])}</td></tr>`).join("");
@@ -791,6 +821,210 @@ em:[["Allergy & heart arrest","First drug in anaphylaxis","syr",["Adrenaline"]],
 const typeOf=d=>(T[d[0]]||[]).find(t=>t[3].some(p=>d[1].startsWith(p)));
 const did=n=>"m-"+n.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,40);
 const short=n=>n.replace(/\s*\(.*?\)/g,"").split(/ \+ | \/ /)[0];
+// ---- Medicine cards: what it's for / how it works / how to take ----
+const AO={
+germ:`<rect x="9" y="20" width="36" height="20" rx="10" fill="#b2f2bb" stroke="#2b8a3e" stroke-width="2"/><circle cx="19" cy="28" r="2.5" fill="#2b8a3e"/><circle cx="28" cy="33" r="2" fill="#2b8a3e"/><circle cx="36" cy="27" r="2.2" fill="#2b8a3e"/><path d="M9 30c-4 0-4 5-7 5M45 26c4-2 5 2 9 0M45 34c4 1 4 5 8 5" stroke="#2b8a3e" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
+rbc:`<circle cx="28" cy="30" r="20" fill="#ff8787" stroke="#c92a2a" stroke-width="2"/><circle cx="28" cy="30" r="9" fill="#ffa8a8"/><circle cx="21" cy="23" r="4.2" fill="none" stroke="#862e9c" stroke-width="2.4"/><circle cx="24.5" cy="20.5" r="1.7" fill="#862e9c"/><circle cx="36" cy="37" r="3.6" fill="none" stroke="#862e9c" stroke-width="2.2"/><circle cx="38.8" cy="35" r="1.4" fill="#862e9c"/>`,
+virus:`<g stroke="#7048e8" stroke-width="2.4" stroke-linecap="round"><path d="M28 8v8M28 44v8M6 30h8M42 30h8M13 15l6 6M37 39l6 6M43 15l-6 6M19 39l-6 6"/></g><g fill="#7048e8"><circle cx="28" cy="7" r="2.6"/><circle cx="28" cy="53" r="2.6"/><circle cx="5" cy="30" r="2.6"/><circle cx="51" cy="30" r="2.6"/><circle cx="12" cy="14" r="2.4"/><circle cx="44" cy="46" r="2.4"/><circle cx="44" cy="14" r="2.4"/><circle cx="12" cy="46" r="2.4"/></g><circle cx="28" cy="30" r="14" fill="#d0bfff" stroke="#7048e8" stroke-width="2.4"/><circle cx="28" cy="30" r="5" fill="#9775fa"/>`,
+fungus:`<rect x="4" y="8" width="48" height="44" rx="12" fill="#ffe8cc"/><circle cx="28" cy="30" r="14" fill="none" stroke="#e8590c" stroke-width="4" stroke-dasharray="4 2.5"/><circle cx="28" cy="30" r="7" fill="#ffd8a8"/><g fill="#e8590c"><circle cx="13" cy="15" r="1.6"/><circle cx="44" cy="17" r="1.6"/><circle cx="42" cy="45" r="1.4"/></g>`,
+worm:`<path d="M8 42c6-14 14 4 20-10s14 4 20-12" stroke="#f783ac" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M8 42c6-14 14 4 20-10s14 4 20-12" stroke="#e64980" stroke-width="1.4" fill="none" stroke-dasharray="1 4" stroke-linecap="round"/><circle cx="47" cy="19" r="1.5" fill="#212529"/>`,
+lungs:`<path d="M28 8v16" stroke="#e64980" stroke-width="3"/><path d="M26 22c-6-8-18-2-18 14 0 10 4 14 10 14 6 0 8-4 8-10z" fill="#ffc9c9" stroke="#e64980" stroke-width="2"/><path d="M30 22c6-8 18-2 18 14 0 10-4 14-10 14-6 0-8-4-8-10z" fill="#ffc9c9" stroke="#e64980" stroke-width="2"/><g fill="#862e9c"><rect x="14" y="32" width="6" height="2.6" rx="1.3"/><rect x="37" y="28" width="6" height="2.6" rx="1.3" transform="rotate(30 40 29)"/><rect x="35" y="39" width="5" height="2.4" rx="1.2"/></g>`,
+brain:`<path d="M16 42c-6 0-10-5-8-11-3-4 0-11 6-11 1-5 8-8 13-5 5-4 13-1 13 5 6 0 9 7 6 11 3 6-2 11-8 11-3 4-10 4-14 0-3 2-6 2-8 0z" fill="#fcc2d7" stroke="#d6336c" stroke-width="2"/><path d="M28 16v28M18 26c4 0 6 3 6 6M38 26c-4 0-6 3-6 6M14 36c3-2 6-1 8 1M42 36c-3-2-6-1-8 1" stroke="#d6336c" stroke-width="1.6" fill="none"/>`,
+bolt:`<path d="M44 2l-8 12h6l-5 11 12-14h-6l5-9z" fill="#fcc419" stroke="#e67700" stroke-width="1.2" stroke-linejoin="round"/>`,
+flame:`<path d="M28 54c-10 0-16-7-16-15 0-9 8-12 8-22 6 4 8 9 8 13 2-3 3-5 3-8 6 5 13 11 13 18 0 8-6 14-16 14z" fill="#ff922b" stroke="#e8590c" stroke-width="2"/><path d="M28 54c-5 0-8-3-8-7 0-5 5-6 5-11 4 3 11 6 11 11 0 4-3 7-8 7z" fill="#ffd43b"/>`,
+stomach:`<path d="M30 6v10c10 1 18 8 16 20-2 13-15 19-27 15-7-2-9-6-13-4 0-7 5-11 11-11 6 0 8-5 6-11-1-5 1-9 4-9z" fill="#ffd8a8" stroke="#e67700" stroke-width="2.2" stroke-linejoin="round"/><g fill="#f59f00"><circle cx="32" cy="34" r="2.2"/><circle cx="38" cy="27" r="1.7"/><circle cx="26" cy="41" r="1.7"/></g>`,
+gut:`<rect x="6" y="10" width="44" height="40" rx="12" fill="#fff4e6"/><path d="M14 18h28a4 4 0 0 1 0 8H18a4 4 0 0 0 0 8h24a4 4 0 0 1 0 8H20" stroke="#f08c00" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+drop:`<path d="M28 6c10 14 16 22 16 30a16 16 0 0 1-32 0c0-8 6-16 16-30z" fill="#74c0fc" stroke="#1971c2" stroke-width="2"/><path d="M20 37a8 8 0 0 0 8 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+vessel:`<rect x="4" y="21" width="48" height="18" rx="9" fill="#ffc9c9" stroke="#c92a2a" stroke-width="2"/><g fill="#e03131"><ellipse cx="15" cy="30" rx="4.5" ry="3.6"/><ellipse cx="28" cy="30" rx="4.5" ry="3.6"/><ellipse cx="41" cy="30" rx="4.5" ry="3.6"/></g>`,
+fat:`<rect x="4" y="21" width="48" height="18" rx="9" fill="#ffc9c9" stroke="#c92a2a" stroke-width="2"/><path d="M14 23c4 5 10 5 14 0M30 37c4-5 10-5 14 0" fill="#ffd43b" stroke="#f08c00" stroke-width="1.5"/><ellipse cx="22" cy="31" rx="4" ry="3" fill="#e03131"/>`,
+heart:`<path d="M28 52S8 39 8 24c0-7 5-12 11-12 4 0 7 2 9 6 2-4 5-6 9-6 6 0 11 5 11 12 0 15-20 28-20 28z" fill="#ff6b6b" stroke="#c92a2a" stroke-width="2"/><path d="M12 31h8l3-6 4 12 3-6h12" stroke="#fff" stroke-width="2.4" fill="none" stroke-linejoin="round"/>`,
+kidney:`<path d="M32 8c-14 0-22 10-22 24s9 22 19 22c8 0 10-6 6-12-3-4-3-10 2-14 6-4 5-12-5-20z" fill="#e599f7" stroke="#9c36b5" stroke-width="2"/><path d="M37 32c6 0 9 2 11 6" stroke="#1971c2" stroke-width="3" fill="none"/><path d="M47 42c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z" fill="#74c0fc"/>`,
+sugar:`<path d="M28 6c10 14 16 22 16 30a16 16 0 0 1-32 0c0-8 6-16 16-30z" fill="#ff8787" stroke="#c92a2a" stroke-width="2"/><g fill="#fff" stroke="#adb5bd"><rect x="18" y="31" width="9" height="9" rx="1.5"/><rect x="29" y="35" width="8" height="8" rx="1.5"/><rect x="25" y="23" width="7" height="7" rx="1.5"/></g>`,
+key:`<circle cx="36" cy="30" r="17" fill="#ffe3e3" stroke="#a61e4d" stroke-width="2"/><g fill="#fff" stroke="#adb5bd"><rect x="33" y="22" width="7" height="7" rx="1.5"/><rect x="38" y="32" width="7" height="7" rx="1.5"/></g><circle cx="9" cy="30" r="6" fill="none" stroke="#f59f00" stroke-width="3.4"/><path d="M15 30h14M24 30v5M28 30v4" stroke="#f59f00" stroke-width="3.4"/>`,
+airway:`<path d="M28 6v18M28 24c-4 6-12 8-14 18M28 24c4 6 12 8 14 18M19 33c-4 1-7 4-8 9M37 33c4 1 7 4 8 9" stroke="#1098ad" stroke-width="5.5" fill="none" stroke-linecap="round"/>`,
+allergy:`<rect x="4" y="30" width="48" height="22" rx="8" fill="#ffe8cc"/><g fill="#ff8787"><circle cx="15" cy="41" r="4.4"/><circle cx="29" cy="45" r="3.8"/><circle cx="40" cy="39" r="4.4"/></g><g fill="#fab005" stroke="#e67700" stroke-width=".8"><circle cx="15" cy="13" r="3.4"/><circle cx="30" cy="9" r="3.8"/><circle cx="42" cy="17" r="3.2"/><circle cx="24" cy="21" r="2.6"/></g>`,
+mucus:`<path d="M14 40c-7 0-9-9-2-11-2-9 9-13 13-6 5-6 15-4 15 4 7 0 9 9 2 13z" fill="#c0eb75" stroke="#5c940d" stroke-width="2"/><path d="M18 45v6M28 45v9M38 45v5" stroke="#94d82d" stroke-width="3.4" stroke-linecap="round"/>`,
+blood:`<g stroke="#c92a2a" stroke-width="2"><ellipse cx="18" cy="22" rx="12" ry="9" fill="#ff8787"/><ellipse cx="38" cy="26" rx="12" ry="9" fill="#ff6b6b"/><ellipse cx="26" cy="40" rx="12" ry="9" fill="#fa5252"/></g><g fill="#ffa8a8"><ellipse cx="18" cy="22" rx="5" ry="3.5"/><ellipse cx="38" cy="26" rx="5" ry="3.5"/><ellipse cx="26" cy="40" rx="5" ry="3.5"/></g>`,
+bleed:`<path d="M28 6c10 14 16 22 16 30a16 16 0 0 1-32 0c0-8 6-16 16-30z" fill="#fa5252" stroke="#c92a2a" stroke-width="2"/><path d="M18 36l20-6M20 42l18-4M24 30l12 10" stroke="#ffe066" stroke-width="2" stroke-linecap="round"/>`,
+bone:`<path d="M14 15a5 5 0 1 1 6-4l22 22a5 5 0 1 1 4 6 5 5 0 1 1-6 4L18 21a5 5 0 1 1-4-6z" fill="#f8f9fa" stroke="#868e96" stroke-width="2"/>`,
+womb:`<path d="M6 16c8-3 10 4 14 4h16c4 0 6-7 14-4" stroke="#d6336c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="6" cy="17" r="3" fill="#fcc2d7" stroke="#d6336c" stroke-width="1.5"/><circle cx="50" cy="17" r="3" fill="#fcc2d7" stroke="#d6336c" stroke-width="1.5"/><path d="M18 20h20c2 12-3 20-10 22-7-2-12-10-10-22z" fill="#fcc2d7" stroke="#d6336c" stroke-width="2"/><rect x="25" y="41" width="6" height="11" rx="2" fill="#fcc2d7" stroke="#d6336c" stroke-width="2"/>`,
+egg:`<circle cx="28" cy="30" r="16" fill="#fff3bf" stroke="#f08c00" stroke-width="2"/><circle cx="28" cy="30" r="6" fill="#ffd43b"/><path d="M4 12c4 0 5 3 9 3" stroke="#74c0fc" stroke-width="2" fill="none"/><ellipse cx="14.5" cy="15" rx="2.6" ry="2" fill="#74c0fc"/>`,
+skin:`<rect x="4" y="16" width="48" height="12" fill="#ffd8a8"/><rect x="4" y="28" width="48" height="12" fill="#ffc9c9"/><rect x="4" y="40" width="48" height="10" fill="#fff3bf"/><path d="M8 17c6-7 14-7 20-3s14 3 20-4" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+eye:`<path d="M4 32c8-12 16-16 24-16s16 4 24 16c-8 12-16 16-24 16S12 44 4 32z" fill="#fff" stroke="#495057" stroke-width="2"/><circle cx="28" cy="32" r="9" fill="#4dabf7"/><circle cx="28" cy="32" r="4" fill="#212529"/><path d="M28 2c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z" fill="#74c0fc"/>`,
+crystal:`<path d="M6 48c0-10 6-16 18-16h14c8 0 12 4 12 10v6z" fill="#ffd8a8" stroke="#e8590c" stroke-width="2"/><circle cx="42" cy="38" r="7" fill="#ff8787" opacity=".7"/><path d="M34 10l3 9 3-9 3 9M16 14l3 8 3-8" stroke="#4dabf7" stroke-width="2.6" fill="none" stroke-linejoin="round"/>`,
+thyroid:`<rect x="25" y="6" width="6" height="48" rx="3" fill="#f1f3f5" stroke="#adb5bd" stroke-width="1.5"/><path d="M28 24c-4-8-16-10-18 0-2 10 6 18 14 14 2-1 3-3 4-6 1 3 2 5 4 6 8 4 16-4 14-14-2-10-14-8-18 0z" fill="#d0bfff" stroke="#6741d9" stroke-width="2"/>`,
+bladder:`<path d="M28 8c12 0 18 8 18 18s-8 14-18 14-18-4-18-14 6-18 18-18z" fill="#ffec99" stroke="#f08c00" stroke-width="2"/><path d="M28 40v14" stroke="#f08c00" stroke-width="4" stroke-linecap="round"/>`,
+poison:`<rect x="17" y="17" width="22" height="34" rx="5" fill="#b2f2bb" stroke="#2b8a3e" stroke-width="2"/><rect x="22" y="8" width="12" height="10" rx="2" fill="#868e96"/><circle cx="28" cy="31" r="5.5" fill="#fff"/><circle cx="26" cy="31" r="1.2"/><circle cx="30" cy="31" r="1.2"/><path d="M23 41l10 5M33 41l-10 5" stroke="#fff" stroke-width="2.2"/>`,
+antibody:`<g stroke="#1c7ed6" stroke-width="3.4" stroke-linecap="round" fill="none"><path d="M14 50V38l-7-8M14 38l7-8M36 52V40l-7-8M36 40l7-8M24 30V18l-7-8M24 18l7-8"/></g>`,
+dizzy:`<circle cx="28" cy="30" r="22" fill="#e7f5ff"/><path d="M28 30m-3 0a3 3 0 1 1 6 0a7 7 0 1 1-14 0a11 11 0 1 1 22 0a15 15 0 1 1-30 0" stroke="#364fc7" stroke-width="2.6" fill="none"/>`,
+sun:`<circle cx="44" cy="12" r="6" fill="#ffd43b" stroke="#f08c00" stroke-width="1.4"/><path d="M44 1v3M44 20v3M33 12h3M52 12h3M36 4l2 2M50 18l2 2M52 4l-2 2" stroke="#f08c00" stroke-width="1.6"/>`
+};
+const vitL=n=>/Thiamine/.test(n)?"B1":/Pyridoxine/.test(n)?"B6":/B complex/.test(n)?"B":(n.match(/Vitamin ([A-Z]\d?)/)||[])[1]||"V";
+AO.vit=n=>`<circle cx="28" cy="30" r="17" fill="#ffd43b" stroke="#f08c00" stroke-width="2"/><g stroke="#f08c00" stroke-width="2"><path d="M28 4v5M28 51v5M2 30h5M49 30h5M10 12l4 4M42 44l4 4M46 12l-4 4M14 44l-4 4"/></g><text x="28" y="36" text-anchor="middle" font-size="${vitL(n).length>1?14:17}" font-weight="800" font-family="sans-serif" fill="#a85d00">${vitL(n)}</text>`;
+const AB={
+kill:["#e03131",`<path d="M-5-5l10 10M5-5l-10 10"/>`,"Kills"],
+stop:["#f08c00",`<path d="M-3.5-5.5v11M3.5-5.5v11"/>`,"Stops growth"],
+down:["#1c7ed6",`<path d="M0-6.5v12M-5.5 0l5.5 5.5 5.5-5.5"/>`,"Lowers"],
+up:["#2b8a3e",`<path d="M0 6.5v-12M-5.5 0l5.5-5.5 5.5 5.5"/>`,"Gives / raises"],
+shield:["#2b8a3e",`<path d="M0-7l6 2.5v4c0 4-3 6.5-6 8-3-1.5-6-4-6-8v-4z" fill="#fff" stroke="none"/>`,"Protects"],
+open:["#0c8599",`<path d="M-7 0h14M-3-4l-4 4 4 4M3-4l4 4-4 4"/>`,"Opens / relaxes"],
+calm:["#5f3dc4",`<path d="M-7 0c2.3-3.5 4.7-3.5 7 0s4.7 3.5 7 0"/>`,"Calms"]};
+const actPic=(o,b,n)=>{const ob=typeof AO[o]==="function"?AO[o](n):(o==="brainpain"?AO.brain+AO.bolt:o==="brainsun"?AO.brain+AO.sun:AO[o]);const B=AB[b];
+ return `<svg viewBox="0 0 64 64" aria-hidden="true">${ob}<g transform="translate(50 50)"><circle r="12" fill="${B[0]}" stroke="#fff" stroke-width="2.5"/><g stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round">${B[1]}</g></g></svg>`};
+const TA={
+"Simple painkiller":["brainpain","down","Turns down pain and fever signals in the brain."],
+"NSAIDs":["flame","down","Calms swelling (inflammation) where it hurts, so pain and fever go down."],
+"Opioids":["brainpain","calm","Blocks strong pain in the brain. Also slows breathing."],
+"Penicillins (-cillin)":["germ","kill","Breaks the germ’s wall, so the germ bursts and dies."],
+"Cephalosporins (cef-)":["germ","kill","Breaks the germ’s wall, so the germ bursts and dies."],
+"Macrolides (-thromycin)":["germ","stop","Stops germs making the proteins they need, so they cannot grow."],
+"Tetracycline":["germ","stop","Stops germs growing, even germs hiding inside cells (scrub typhus, lepto)."],
+"Quinolones (-floxacin)":["germ","kill","Stops the germ copying its DNA, so it dies."],
+"Sulfa":["germ","stop","Starves germs of folate, so they cannot multiply."],
+"Anti-anaerobe":["germ","kill","Kills germs and amoebas that live without air (gut, teeth, abscess, vagina)."],
+"Bladder only":["bladder","kill","Collects in the urine and kills germs in the bladder only."],
+"Hospital / reserve":["germ","kill","Strong germ-killer kept for serious infections in hospital."],
+"ACT tablets (3 days)":["rbc","kill","Two drugs kill the malaria parasite inside red blood cells: one fast, one slow."],
+"Severe malaria":["rbc","kill","Kills the malaria parasite in the blood very fast."],
+"Stop spread & relapse":["rbc","shield","Kills the hidden liver stage and the stage mosquitoes pick up, so malaria does not come back or spread."],
+"First-line TB drugs (R H Z E)":["lungs","kill","Kill TB germs slowly together, so the course is 6 months and no dose can be missed."],
+"Helper vitamin":["vit","shield","Protects nerves from the tingling that isoniazid causes."],
+"Treatment (ART)":["virus","stop","Stops HIV copying itself, so the body’s defence (CD4) grows back."],
+"Prevention":["virus","shield","Stops HIV taking hold if it gets into the body."],
+"Azole antifungals (-azole)":["fungus","kill","Breaks the fungus’s cell wall, so it stops growing."],
+"Other antifungals":["fungus","kill","Kills fungus on the skin, mouth, scalp or nails."],
+"Antivirals (-vir)":["virus","stop","Stops the virus copying. Works best in the first 1–2 days."],
+"Gut worms (-bendazole)":["worm","kill","Starves gut worms so they die and pass out in the stool."],
+"Flukes":["worm","kill","Paralyses flukes (liver fluke, schisto) so the body clears them."],
+"Scabies & lice":["skin","kill","Kills the tiny mites and lice living in the skin."],
+"Diarrhoea":["drop","up","Puts back the water and salt lost in diarrhoea."],
+"Acid reducers":["stomach","down","Lowers stomach acid so ulcers and burning can heal."],
+"Anti-vomiting":["stomach","calm","Calms the vomiting signal and helps the stomach empty."],
+"Cramps & wind":["gut","calm","Relaxes cramping gut muscle."],
+"Constipation":["gut","up","Brings water into the bowel and makes it move."],
+"Calcium blockers (-dipine)":["vessel","open","Relaxes artery walls, so blood pressure goes down."],
+"ACE inhibitors & ARBs (-pril, -sartan)":["vessel","open","Blocks a hormone that squeezes arteries. Protects heart and kidneys."],
+"Water tablets (diuretics)":["kidney","down","Kidneys pass more salt and water, so pressure and swelling go down."],
+"Beta blockers (-olol)":["heart","calm","Slows and calms the heart, so pressure goes down."],
+"Cholesterol (-statin)":["fat","down","Liver makes less cholesterol, so fat stops building up in arteries."],
+"Blood thinners & heart":["vessel","shield","Stops blood clots forming in arteries (heart attack, stroke)."],
+"Pregnancy BP":["vessel","down","Lowers blood pressure through the brain. Safe in pregnancy."],
+"Diabetes tablets":["sugar","down","Lowers blood sugar."],
+"Insulin":["key","down","Opens the body’s cells like a key, so sugar moves out of the blood."],
+"Low sugar rescue":["sugar","up","Puts sugar straight into the blood."],
+"Asthma relievers":["airway","open","Relaxes tight airways within minutes."],
+"Asthma preventers":["airway","shield","Calms swelling inside the airways day by day, to prevent attacks."],
+"Antihistamines":["allergy","stop","Blocks histamine, the chemical that causes itch, sneezing and hives."],
+"Cough medicines":["mucus","down","Makes thick phlegm thinner, so it is easy to cough up."],
+"Steroid tablets":["flame","down","Strongly calms inflammation and allergy all over the body."],
+"Strong / injection steroids":["flame","down","Strongly and quickly calms inflammation and allergy."],
+"Blood builders":["blood","up","Gives what the body needs to make new red blood cells."],
+"Vitamins":["vit","up","Fills a missing vitamin."],
+"Minerals":["bone","up","Gives calcium for strong bones, and in pregnancy."],
+"Anti-seizure":["brain","calm","Calms over-active brain signals that cause fits."],
+"Antidepressants":["brainsun","up","Slowly lifts mood chemicals in the brain. Takes 2–4 weeks to work."],
+"Antipsychotics":["brain","calm","Calms the brain signals behind voices, fear and agitation."],
+"Dizziness & vertigo":["dizzy","calm","Calms the balance organ in the inner ear."],
+"Birth & bleeding":["womb","up","Makes the womb squeeze hard, so bleeding after birth stops."],
+"Eclampsia":["brain","calm","Stops and prevents fits in pregnancy."],
+"Family planning":["egg","shield","Stops the egg being released, so pregnancy cannot start."],
+"Steroid creams":["skin","down","Calms itchy, red, swollen skin (eczema)."],
+"Antibiotic & burn creams":["skin","kill","Kills germs on the skin surface and in burns."],
+"Soothing":["skin","calm","Cools and soothes itchy skin."],
+"Eye & ear":["eye","kill","Kills germs in the eye or ear."],
+"Gout":["crystal","down","Lowers uric acid, so gout crystals stop forming."],
+"Thyroid":["thyroid","down","Stops the thyroid making too much hormone."],
+"Prostate":["bladder","open","Relaxes the prostate muscle, so urine flows better."],
+"Allergy & heart arrest":["heart","up","Tightens blood vessels and opens airways in seconds. Reverses anaphylaxis."],
+"Poison antidotes":["poison","stop","Blocks the poison’s effect."],
+"IV fluids":["drop","up","Fills the blood vessels with water and salt (shock, dehydration, dengue)."],
+"Bites & wounds":["antibody","shield","Antibodies that fight the venom or germ."]};
+const MA=[
+["Clindamycin","germ","stop","Stops germs making proteins. Good for bone, skin and teeth."],
+["Zinc","gut","shield","Helps the gut wall heal: shorter diarrhoea and less for 3 months."],
+["Loperamide","gut","calm","Slows the gut so stool comes less often. Not for blood in stool."],
+["Diosmectite","gut","shield","Coats the gut and holds on to germs and toxins."],
+["Antacid","stomach","down","Neutralises acid already in the stomach. Fast, but short."],
+["Simethicone","gut","calm","Breaks up gas bubbles so wind passes easily."],
+["Hyoscine","gut","calm","Relaxes cramping muscle in the gut and womb."],
+["Dextromethorphan","brain","calm","Calms the cough centre in the brain (dry cough only)."],
+["Montelukast","airway","shield","Blocks allergy chemicals that tighten the airways."],
+["Clopidogrel","vessel","shield","Stops platelets sticking, so clots cannot form in arteries."],
+["Warfarin","bleed","down","Slows blood clotting. Needs INR blood checks."],
+["Isosorbide","heart","open","Opens the heart’s arteries quickly to ease chest pain."],
+["Digoxin","heart","calm","Makes the heart beat stronger and slower."],
+["Metformin","sugar","down","Liver makes less sugar and the body uses insulin better."],
+["Glic","sugar","down","Makes the pancreas release more insulin. Can drop sugar too low."],
+["Glib","sugar","down","Makes the pancreas release more insulin. Can drop sugar too low."],
+["Glim","sugar","down","Makes the pancreas release more insulin. Can drop sugar too low."],
+["Vitamin C","vit","up","Helps the gut take up iron. Heals gums."],
+["Thiamine","vit","up","Gives vitamin B1 for the heart and nerves (beriberi)."],
+["Vitamin B complex","vit","up","Gives B vitamins for nerves."],
+["Vitamin A","vit","shield","Protects the eyes and helps fight infection (measles)."],
+["Vitamin K","bleed","shield","Helps blood clot. Stops bleeding in newborns."],
+["Vitamin D3","vit","up","Helps bones take up calcium."],
+["Amitriptyline","brainsun","up","Lifts mood and calms nerve pain. Small doses at night."],
+["Tranexamic","bleed","shield","Stops blood clots breaking down, so bleeding stops."],
+["Calcium gluconate","heart","shield","Antidote: reverses magnesium overdose and protects the heart."],
+["Colchicine","flame","down","Calms the swelling of a gout attack in the joint."],
+["Levothyroxine","thyroid","up","Replaces the thyroid hormone the body lacks."],
+["Atropine","poison","stop","Blocks pesticide poisoning: dries the chest and raises the heart rate."],
+["Pralidoxime","poison","up","Frees the nerve enzyme that the pesticide blocked."],
+["Naloxone","brain","up","Pushes opioids off the brain, so breathing comes back."],
+["Activated charcoal","stomach","shield","Soaks up poison in the stomach before it is absorbed."],
+["Snake","antibody","shield","Antibodies grab snake venom and stop it working."],
+["Tetanus","antibody","shield","Vaccine trains the body to make antibodies; immunoglobulin gives ready-made ones."],
+["Rabies","antibody","shield","Vaccine trains the body; immunoglobulin protects the wound right away."],
+["Nevirapine","virus","shield","Protects the baby from HIV in the first weeks."]];
+const actOf=d=>{const m=MA.find(x=>d[1].startsWith(x[0]));if(m)return m.slice(1);const t=typeOf(d);return t&&TA[t[0]]||["germ","kill",""]};
+
+// How to take: read the adult part of the dose text.
+const SL=[["Morning",`<circle cx="12" cy="13" r="5" fill="#ffd43b" stroke="#f08c00"/><path d="M3 20h18" stroke="#f08c00" stroke-width="2"/>`],
+["Noon",`<circle cx="12" cy="12" r="5" fill="#fcc419" stroke="#f08c00"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M5 19l2-2" stroke="#f08c00" stroke-width="1.6"/>`],
+["Evening",`<circle cx="12" cy="16" r="5" fill="#ff922b" stroke="#e8590c"/><path d="M3 20h18" stroke="#e8590c" stroke-width="2"/>`],
+["Night",`<path d="M15 4a8 8 0 1 0 5 12 7 7 0 0 1-5-12z" fill="#748ffc" stroke="#4263eb"/>`]];
+const RT={tab:["Swallow","mouth"],cap:["Swallow","mouth"],syr:["Drink","mouth"],sac:["Mix in water, drink","cup"],inj:["Injection","inj"],tube:["Put on skin","skin"],drop:["Drops","drop"],inh:["Breathe in","inh"]};
+const RI={mouth:`<path d="M4 12c3-4 13-4 16 0-3 5-13 5-16 0z" fill="#ff8787" stroke="#c92a2a"/><path d="M5 12h14" stroke="#c92a2a"/>`,
+cup:`<path d="M5 6h14l-2 14H7z" fill="#a5d8ff" stroke="#1971c2"/><path d="M6 10h12" stroke="#1971c2"/>`,
+inj:`<path d="M5 19l3-3M8 16l9-9 2 2-9 9zM17 7l2-2M18 4l2 2" stroke="#495057" stroke-width="1.6" fill="none"/>`,
+skin:`<path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10z" fill="#fff3bf" stroke="#f08c00"/>`,
+drop:`<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" fill="#74c0fc" stroke="#1971c2"/>`,
+inh:`<path d="M7 4h7v11H7zM7 15h11v5H7z" fill="#74c0fc" stroke="#1971c2"/>`,
+cal:`<rect x="3" y="5" width="18" height="16" rx="2" fill="#fff" stroke="#495057"/><path d="M3 9h18M8 3v4M16 3v4" stroke="#495057"/>`,
+food:`<circle cx="12" cy="13" r="8" fill="#fff" stroke="#495057"/><circle cx="12" cy="13" r="4" fill="#ffd8a8"/>`,
+empty:`<circle cx="12" cy="12" r="8" fill="#fff" stroke="#495057"/><path d="M6 18L18 6" stroke="#e03131" stroke-width="1.8"/>`,
+one:`<circle cx="12" cy="12" r="9" fill="#e7f5ff" stroke="#1971c2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#1971c2" font-family="sans-serif">1</text>`,
+iv:`<path d="M8 3h8v9H8z" fill="#a5d8ff" stroke="#1971c2"/><path d="M12 12v8" stroke="#1971c2"/>`};
+const ri=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${RI[k]}</svg>`;
+function howTo(d){const f=formOf(d[1]);let a=d[4].split(/Child|child|Newborn|newborn|Infant/)[0].toLowerCase();if(a.trim().length<4)a=d[4].toLowerCase();let sl=null,extra="",one=false;
+ const FQ=[[/single|one dose|once only|\bstat\b/,"one"],[/twice a year|every 6 months|every 3 months|weekly|once a week|every 3.4 weeks/,null],[/every (\d+)(?:\s*[–-]\s*(\d+))? ?h(?:ours?)?\b/,null],[/4 times|four times|qds/,[1,1,1,1]],[/3 times|three times|tds/,[1,1,0,1]],[/twice|2 times|bd\b/,[1,0,0,1]],[/at night|bedtime|evening/,[0,0,0,1]],[/once daily|once a day|daily|a day|each day|every day|every morning|in the morning/,[1,0,0,0]]];
+ let best=null;FQ.forEach(([re,v])=>{const m=a.match(re);if(m&&(!best||m.index<best[0].index))best=[m,v,re];});
+ if(best&&best[1]==="one"){one=true;best=null;}
+ if(best){const m=best[0];if(best[2]===FQ[2][0]){const h=+m[1];sl=h>=24?[1,0,0,0]:h>=12?[1,0,0,1]:h>=8?[1,1,0,1]:[1,1,1,1];if(h<6||m[2])extra=m[0].replace(/hours?|h$/,"h");}else sl=best[1];}
+ const ch=[];const r=RT[f]||RT.tab;let rt=r;
+ if(f==="inj"){const iv=/\biv\b|drip|infus/.test(a),im=/\bim\b|muscle/.test(a),sc=/subcut|under the skin|\bsc\b/.test(a);rt=[sc?"Under the skin":iv&&im?"IV or IM injection":iv?"IV drip or injection":im?"Injection in muscle":"Injection","inj"];}
+ if(f==="drop"&&/eye/i.test(d[1]+d[4]))rt=["Eye drops","drop"];
+ if(/^Insulin/.test(d[1]))rt=["Under the skin","inj"];if(/saline/i.test(d[1]))rt=["IV drip","iv"];
+ if(/oral gel|after feeds/.test(a))rt=["In the mouth","mouth"];else if(f!=="inj"&&/apply|dab on|neck down|on skin|thin layer/.test(a))rt=["Put on skin","skin"];
+ if(f==="tube"&&/eye/i.test(d[1]))rt=["Into the eye","skin"];
+ ch.push(`<span>${ri(rt[1])}${rt[0]}</span>`);
+ if(/after each loose stool/.test(a))ch.push(`<span>${ri("drop")}After each loose stool</span>`);
+ else if(one)ch.push(`<span>${ri("one")}One dose</span>`);
+ const tw=!sl&&!one&&a.match(/twice a year|every 6 months|every 3 months|weekly|once a week|every 3.4 weeks/);if(tw)ch.push(`<span>${ri("cal")}${tw[0][0].toUpperCase()+tw[0].slice(1)}</span>`);
+ const life=/for life|lifelong/.test(a+d[3].toLowerCase()+d[6].toLowerCase());
+ const du=[...a.matchAll(/(\d+(?:\s*[–-]\s*\d+)?)\s*(days?|weeks?|months?)(?![+\w]| old)/g)].find(m=>!/(under|over|aged?|from|after|within|up to)\s*$/.test(a.slice(0,m.index)));if(du&&!tw&&!life)ch.push(`<span>${ri("cal")}For ${du[1].replace(/\s/g,"")} ${du[2]}</span>`);
+ if(life)ch.push(`<span>${ri("cal")}For life</span>`);
+ if(/with food|after food|after meals|with meals|with milk/.test(a))ch.push(`<span>${ri("food")}With food</span>`);
+ if(/empty stomach|before food|before breakfast|before meals/.test(a))ch.push(`<span>${ri("empty")}${/empty stomach/.test(a)?"Empty stomach":"Before food"}</span>`);
+ const day=sl?`<div class="day">${SL.map((s,i)=>`<span class="sl${sl[i]?" on":""}"><svg viewBox="0 0 24 24" aria-hidden="true">${s[1]}</svg>${s[0]}</span>`).join("")}</div>${extra?`<div class="xtra">${extra}</div>`:""}`:"";
+ return day+`<div class="chips2">${ch.join("")}</div>`;}
+
+$("list").innerHTML=G.map(g=>`<section class="grp" id="g-${g.id}" style="--c:${g.c};margin-bottom:34px"><div class="gh"><span class="big">${sv(IC[g.id])}</span><div><h2>${esc(g.n)}</h2><div class="kh">${esc(g.k)}</div></div></div><p class="rule">${esc(g.t)}</p><div class="entries">${D.filter(d=>d[0]===g.id).map(d=>{const f=FI[formOf(d[1])],A=actOf(d);return `<article class="d" data-s="${esc((d[1]+" "+d[2]+" "+d[3]+" "+g.n+" "+g.k).toLowerCase())}">
+<div class="dtop"><div class="form"><span class="pic">${medPic(d,g)}</span><small>${f[0]}</small></div><div class="dname"><h3>${esc(d[1])}</h3><div class="br">${esc(d[2])}</div></div></div>
+<div class="pans"><div class="pan p1"><div class="pl"><i>1</i>What it’s for</div><div class="row u"><b>U</b><span>${esc(d[3])}</span></div>${symRow(d)}</div>
+<div class="pan p2"><div class="pl"><i>2</i>How it works</div><div class="act"><span class="ap">${actPic(A[0],A[1],d[1])}</span><p><b class="ab" style="background:${AB[A[1]][0]}">${AB[A[1]][2]}</b> ${esc(A[2])}</p></div></div>
+<div class="pan p3"><div class="pl"><i>3</i>How to take</div>${howTo(d)}<div class="row o"><b>D</b><span>${esc(d[4])}</span></div></div></div>
+<div class="row w"><b>!</b><span>${esc(d[5])}</span></div><div class="note">→ ${esc(d[6])}</div></article>`}).join("")}</div></section>`).join("");
 document.querySelectorAll(".grp").forEach(sec=>{const gid=sec.id.slice(2);const ds=D.filter(d=>d[0]===gid);
  sec.querySelectorAll(".d").forEach((el,i)=>{const t=typeOf(ds[i]);el.id=did(ds[i][1]);if(t)el.querySelector("h3").insertAdjacentHTML("beforebegin",`<span class="ttag">${esc(t[0])}</span><br>`);});
  const tl=T[gid]||[];
